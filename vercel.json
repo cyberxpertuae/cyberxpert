@@ -2,7 +2,9 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     { "source": "/en", "destination": "/index.html" },
-    { "source": "/ar", "destination": "/index.html" }
+    { "source": "/ar", "destination": "/index.html" },
+    { "source": "/services", "destination": "https://cyberxpert-services.vercel.app/" },
+    { "source": "/services/", "destination": "https://cyberxpert-services.vercel.app/" }
   ],
   "headers": [
     {
