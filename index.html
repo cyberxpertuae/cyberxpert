@@ -459,25 +459,37 @@ header.scrolled .logo-img, header.menu-open .logo-img{ filter:brightness(0) inve
 .hero-card:hover{ transform:scale(1.06); box-shadow:0 26px 60px rgba(22,22,24,.16); }
 .hero-card img{ display:block; width:100%; height:auto; aspect-ratio:240/150; object-fit:cover; border-radius:12px; }
 .hero-card figcaption{ margin-top:8px; font-size:.8125rem; font-weight:600; color:var(--ink); text-align:center; }
-.hero-card:nth-child(1){ inset-inline-end:2%; top:2%; animation-delay:.6s,2s; }
-.hero-card:nth-child(2){ inset-inline-end:64%; top:0; animation-delay:.75s,2.6s; animation-duration:.9s,8s; }
-.hero-card:nth-child(3){ inset-inline-end:33%; top:30%; animation-delay:.9s,3.1s; animation-duration:.9s,6.5s; }
-.hero-card:nth-child(4){ inset-inline-end:0; top:57%; animation-delay:1.05s,2.2s; animation-duration:.9s,7.6s; }
-.hero-card:nth-child(5){ inset-inline-end:66%; top:51%; animation-delay:1.2s,3.4s; animation-duration:.9s,8.4s; }
-.hero-card:nth-child(6){ inset-inline-end:35%; top:77%; animation-delay:1.35s,2.8s; }
+.hero-card:nth-child(1){ inset-inline-end:4%; top:4%; animation-delay:.6s,2s; }
+.hero-card:nth-child(2){ inset-inline-end:58%; top:10%; animation-delay:.75s,2.6s; animation-duration:.9s,8s; }
+.hero-card:nth-child(3){ inset-inline-end:10%; top:50%; animation-delay:.9s,3.1s; animation-duration:.9s,6.5s; }
+.hero-card:nth-child(4){ inset-inline-end:62%; top:58%; animation-delay:1.05s,2.2s; animation-duration:.9s,7.6s; }
+.hero-card{ width:36%; }
+.hero .hero-name{ font-family:var(--font-display); font-size:clamp(3rem,7.4vw,6.4rem); line-height:1; letter-spacing:-0.02em; color:var(--deep); white-space:nowrap; text-align:start; }
+[dir="rtl"] .hero .hero-name{ text-align:right; }
+.hero-name .hl{ display:inline-block; animation:hlRise .9s cubic-bezier(.2,.8,.2,1) backwards; }
+@keyframes hlRise{ from{ opacity:0; transform:translateY(38px); filter:blur(6px); } to{ opacity:1; transform:none; filter:none; } }
+.sectors{ background:var(--deep); color:var(--sand); padding:22px 0; overflow:hidden; }
+.sectors-track{ display:flex; width:max-content; animation:secMove 40s linear infinite; }
+[dir="rtl"] .sectors-track{ animation-name:secMoveRtl; }
+.sectors:hover .sectors-track{ animation-play-state:paused; }
+.sectors ul{ display:flex; gap:0; margin:0; padding:0; list-style:none; }
+.sectors li{ display:flex; align-items:center; gap:28px; padding-inline-end:28px; font-size:1rem; letter-spacing:.06em; white-space:nowrap; opacity:.85; }
+.sectors li::after{ content:""; width:6px; height:6px; border-radius:50%; background:#1E7BEA; }
+@keyframes secMove{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+@keyframes secMoveRtl{ from{ transform:translateX(0); } to{ transform:translateX(50%); } }
 @keyframes hcIn{ from{ opacity:0; transform:translateY(30px) scale(.94); } to{ opacity:1; transform:none; } }
 @keyframes hcFloat{ 0%,100%{ translate:0 0; } 50%{ translate:0 -12px; } }
 @media (max-width:900px){
   .hero-split{ text-align:center; }
   .hero-split .hero-inner{ text-align:center; }
-  .hero-split .hero-logo{ margin:0 auto 20px; }
+  .hero .hero-name, [dir="rtl"] .hero .hero-name{ text-align:center; }
   .hero-split .hero-ctas, .hero-split .agents-ctas, .hero-split .agents-chips{ justify-content:center; }
   .hero-split .hero-agents{ margin-inline:auto; text-align:center; }
   .hero-cards{ min-height:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
   .hero-card{ position:static; width:auto; animation:hcIn .9s cubic-bezier(.2,.8,.2,1) backwards; }
 }
 @media (prefers-reduced-motion: reduce){
-  .hero-card, .hero-traces .tr-base path{ animation:none; }
+  .hero-card, .hero-traces .tr-base path, .hero-name .hl, .sectors-track{ animation:none; }
   .hero-traces .tr-pulse{ display:none; }
 }
 
@@ -884,10 +896,9 @@ document.addEventListener('click', function(e){
   </svg>
   <div class="hero-split">
   <div class="hero-inner">
-    <img src="assets/logo.png" alt="Cyber Xpert" class="hero-logo js-logo" width="640" height="81">
-    <span class="tracked tagline" data-i18n="hero.tagline">AI &amp; App Development · UAE</span>
-    <h1 data-i18n="hero.h1">Intelligence,<br><span class="accent-txt">Engineered.</span></h1>
-    <p data-i18n="hero.sub">Cyber Xpert designs and builds AI agents, machine-learning systems and mobile apps for businesses in the UAE, from the first idea to launch and long after.</p>
+    <span class="tracked tagline" data-i18n="hero.tagline">Abu Dhabi · UAE</span>
+    <h1 class="hero-name" dir="ltr" aria-label="CyberXpert"><span class="hl" style="animation-delay:0.05s">C</span><span class="hl" style="animation-delay:0.10s">y</span><span class="hl" style="animation-delay:0.15s">b</span><span class="hl" style="animation-delay:0.20s">e</span><span class="hl" style="animation-delay:0.25s">r</span><span class="hl" style="animation-delay:0.38s">X</span><span class="hl" style="animation-delay:0.43s">p</span><span class="hl" style="animation-delay:0.48s">e</span><span class="hl" style="animation-delay:0.53s">r</span><span class="hl" style="animation-delay:0.58s">t</span></h1>
+    <p data-i18n="hero.sub">Advanced systems that work for your business, from the first message to the final payment.</p>
     <div class="hero-ctas">
       <a href="#" class="btn btn-primary js-wa" data-wa-key="hero.cta1" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>
@@ -923,10 +934,16 @@ document.addEventListener('click', function(e){
       <figure class="hero-card"><img src="assets/hero-card-websites.webp" alt="" width="240" height="150" loading="eager" decoding="async"><figcaption data-i18n="hero.card1">Websites</figcaption></figure>
       <figure class="hero-card"><img src="assets/hero-card-apps.webp" alt="" width="240" height="150" loading="eager" decoding="async"><figcaption data-i18n="hero.card2">Apps</figcaption></figure>
       <figure class="hero-card"><img src="assets/hero-card-agent.webp" alt="" width="240" height="150" loading="eager" decoding="async"><figcaption data-i18n="hero.card3">Advanced System</figcaption></figure>
-      <figure class="hero-card"><img src="assets/hero-card-medical.webp" alt="" width="240" height="150" loading="eager" decoding="async"><figcaption data-i18n="hero.card4">Healthcare</figcaption></figure>
-      <figure class="hero-card"><img src="assets/hero-card-industrial.webp" alt="" width="240" height="150" loading="eager" decoding="async"><figcaption data-i18n="hero.card5">Industrial</figcaption></figure>
       <figure class="hero-card"><img src="assets/hero-card-automation.webp" alt="" width="240" height="150" loading="eager" decoding="async"><figcaption data-i18n="hero.card6">Automation</figcaption></figure>
   </div>
+  </div>
+</section>
+
+<!-- ================= SECTORS STRIP | شريط القطاعات ================= -->
+<section class="sectors" aria-label="Sectors we serve">
+  <div class="sectors-track">
+    <ul><li data-i18n="sec.1">Clinics</li><li data-i18n="sec.2">Restaurants & Cafés</li><li data-i18n="sec.3">Real Estate</li><li data-i18n="sec.4">Salons & Beauty</li><li data-i18n="sec.5">Factories & Industry</li><li data-i18n="sec.6">Retail & E-commerce</li><li data-i18n="sec.7">Schools & Training</li><li data-i18n="sec.8">Law Firms</li><li data-i18n="sec.9">Logistics</li><li data-i18n="sec.10">Hotels & Tourism</li></ul>
+    <ul aria-hidden="true"><li data-i18n="sec.1">Clinics</li><li data-i18n="sec.2">Restaurants & Cafés</li><li data-i18n="sec.3">Real Estate</li><li data-i18n="sec.4">Salons & Beauty</li><li data-i18n="sec.5">Factories & Industry</li><li data-i18n="sec.6">Retail & E-commerce</li><li data-i18n="sec.7">Schools & Training</li><li data-i18n="sec.8">Law Firms</li><li data-i18n="sec.9">Logistics</li><li data-i18n="sec.10">Hotels & Tourism</li></ul>
   </div>
 </section>
 
@@ -1238,16 +1255,24 @@ const I18N_AR = {
   "agents.chip1": "واتساب",
   "agents.chip2": "إنستغرام",
   "agents.chip3": "عربي وإنجليزي",
-  "hero.tagline": "تطوير الذكاء الاصطناعي والتطبيقات · الإمارات",
+  "hero.tagline": "أبوظبي · الإمارات",
   "hero.h1": "ذكاءٌ اصطناعي<br><span class=\"accent-txt\">بهندسة دقيقة.</span>",
-  "hero.sub": "تصمم سايبر إكسبرت وتبني وكلاء الذكاء الاصطناعي وأنظمة تعلّم الآلة وتطبيقات الجوال للشركات في الإمارات، من الفكرة الأولى حتى الإطلاق وما بعده.",
+  "hero.sub": "منظومات متطورة تعمل عن شركتك، من أول رسالة حتى إتمام الدفع.",
   "hero.cta1": "استشارة مجانية",
   "hero.cta2": "استكشف خدماتنا",
   "hero.card1": "مواقع إلكترونية",
+  "sec.1": "العيادات",
+  "sec.2": "المطاعم والمقاهي",
+  "sec.3": "العقارات",
+  "sec.4": "الصالونات والتجميل",
+  "sec.5": "المصانع والصناعة",
+  "sec.6": "المتاجر والتجارة الإلكترونية",
+  "sec.7": "المدارس والتدريب",
+  "sec.8": "مكاتب المحاماة",
+  "sec.9": "النقل والخدمات اللوجستية",
+  "sec.10": "الفنادق والسياحة",
   "hero.card2": "تطبيقات",
   "hero.card3": "منظومة متطورة",
-  "hero.card4": "القطاع الطبي",
-  "hero.card5": "القطاع الصناعي",
   "hero.card6": "أتمتة",
 
 
