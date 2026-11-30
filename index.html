@@ -392,7 +392,18 @@ header.scrolled .logo-img, header.menu-open .logo-img{ filter:brightness(0) inve
 .nav-desktop a.hdr-login{ font-weight:600; }
 .hdr-start{ display:inline-flex; align-items:center; min-height:44px; padding:0 20px; border-radius:var(--radius-pill); background:var(--deep); color:var(--sand) !important; opacity:1 !important; font-weight:600; font-size:.875rem; white-space:nowrap; transition:transform 250ms ease; }
 .hdr-start:hover{ transform:translateY(-1px); color:var(--sand) !important; }
-@media(max-width:380px){ .header-right .hdr-start{ padding:0 14px; font-size:.8125rem; } }
+
+.hdr-login-icon{ display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:50%; border:1px solid currentColor; color:inherit; opacity:.85; }
+.hdr-login-icon svg{ width:20px; height:20px; }
+.header-right{ gap:6px; }
+@media(max-width:480px){
+  #siteHeader .container{ padding-inline:14px; }
+  .logo-img{ height:14px; }
+  .hdr-login-icon{ width:40px; height:40px; }
+  .hdr-login-icon svg{ width:18px; height:18px; }
+  .header-right .hdr-start{ padding:0 12px; font-size:.8125rem; min-height:40px; }
+  #langToggleMobile{ padding:6px 9px; min-height:40px; letter-spacing:.08em; }
+}
 @media(min-width:1024px){ .header-right{ display:none; } }
 .hamburger{ width:44px; height:44px; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:6px; }
 .hamburger span{ width:22px; height:1.5px; background:currentColor; border-radius:2px; transition:transform 250ms ease, opacity 250ms ease; }
@@ -877,6 +888,7 @@ document.addEventListener('click', function(e){
       <button class="lang-toggle" id="langToggleDesktop" type="button">العربية</button>
     </nav>
     <div class="header-right">
+      <a class="hdr-login-icon js-agents" href="#" aria-label="Sign in" title="Sign in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
       <a class="hdr-start js-agents" href="#" data-i18n="nav.start">Start free</a>
       <button class="lang-toggle" id="langToggleMobile" type="button" aria-label="Switch language">AR</button>
       <button class="hamburger" id="hamburgerBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menuOverlay">
