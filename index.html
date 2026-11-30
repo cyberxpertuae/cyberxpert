@@ -103,7 +103,7 @@ const CONFIG = {
 
   // منصة الوكلاء الأذكياء — رابط تسجيل الدخول وإنشاء وكيل
   // AI agents platform — the login / sign-up address
-  agentsUrl: "https://agent.cyberxpert.ae",
+  agentsUrl: "https://agent.cyberxpert.ae/login",
 
   // ===== أعمالنا | OUR WORKS =====
   // أضف أو احذف سطراً لإضافة أو حذف عمل. الصورة في مجلد assets.
@@ -1086,10 +1086,12 @@ document.addEventListener('click', function(e){
       <a href="#faq" data-i18n="nav.faq">FAQ</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
       <a class="hdr-login js-agents" href="#" data-i18n="nav.login">Sign in</a>
+      <a class="hdr-start js-agents" href="#" data-i18n="nav.try">Try the system</a>
       <button class="lang-toggle" id="langToggleDesktop" type="button">العربية</button>
     </nav>
     <div class="header-right">
       <a class="hdr-login-icon js-agents" href="#" aria-label="Sign in" title="Sign in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
+      <a class="hdr-start js-agents" href="#" data-i18n="nav.try">Try the system</a>
       <button class="lang-toggle" id="langToggleMobile" type="button" aria-label="Switch language">AR</button>
       <button class="hamburger" id="hamburgerBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menuOverlay">
         <span></span><span></span><span></span>
@@ -1360,6 +1362,7 @@ const I18N_AR = {
   "hero.sub": "منظومات متطورة تعمل عن شركتك، من أول رسالة حتى إتمام الدفع.",
   "hero.title": "<span class=\"t1\">حلول تقنية <span class=\"hl-u\">متكاملة</span>… لكل الأعمال.</span>",
   "hero.lead": "تطبيقات، منظومات متطورة، أتمتة ومواقع… تحت سقف واحد.",
+  "nav.try": "جرّب المنظومة",
   "hero.cta1": "ابدأ مشروعك",
   "hero.cta2": "استكشف خدماتنا",
   "hero.card1": "مواقع إلكترونية",
