@@ -6,7 +6,7 @@
 <title>ابدأ مشروعك | سايبر إكسبرت</title>
 <meta name="description" content="أخبرنا بالمشكلة التي تريد حلّها، وسيتواصل معك فريق سايبر إكسبرت في أبوظبي.">
 <link rel="canonical" href="https://www.cyberxpert.ae/start">
-<meta name="theme-color" content="#161618">
+<meta name="theme-color" content="#E9EAEC">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:title" content="ابدأ مشروعك | سايبر إكسبرت">
@@ -119,6 +119,35 @@ dialog::backdrop{ background:rgba(11,11,12,.7); }
 dialog h3{ font-size:1.25rem; margin-bottom:14px; }
 dialog p{ font-size:.9375rem; line-height:1.7; margin-bottom:12px; opacity:.88; }
 dialog .close{ margin-top:8px; min-height:44px; padding:0 20px; border-radius:999px; background:var(--deep); color:#fff; font-weight:700; }
+
+/* ---------- light theme (site greys + charcoal + gold) ---------- */
+html{ background:#DCDFE3; }
+body{ color:var(--deep); min-height:100svh; background:linear-gradient(180deg, #F6F7F8 0%, #E9EAEC 45%, #DCDFE3 100%); }
+.brand b, h1, .opt span.t{ color:var(--deep); }
+.brand small, .eyebrow, .field label{ color:var(--gold-lo); }
+.sub, .count{ color:#4A4E55; }
+.chip-btn{ color:var(--deep); border-color:rgba(169,126,37,.5); background:rgba(255,255,255,.55); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
+.chip-btn:hover{ color:var(--deep); border-color:var(--gold-lo); }
+.bar{ background:rgba(22,22,24,.08); }
+.opt{ background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.55)); border:1px solid rgba(22,22,24,.08); box-shadow:0 6px 18px rgba(22,22,24,.06); }
+.opt:hover{ border-color:rgba(169,126,37,.55); background:#fff; }
+.opt[aria-pressed="true"]{ border-color:var(--gold-lo); background:#fff; box-shadow:0 0 0 1px rgba(169,126,37,.45), 0 12px 28px rgba(22,22,24,.12); }
+.opt .ic{ background:var(--deep); box-shadow:none; }
+.opt .ic svg{ stroke:var(--gold-hi); }
+.back{ color:#4A4E55; } .back:hover{ color:var(--deep); }
+.field input, .field select, .field textarea{ color:var(--deep); background:rgba(255,255,255,.8); border:1px solid rgba(22,22,24,.14); }
+.field input::placeholder, .field textarea::placeholder{ color:rgba(22,22,24,.4); }
+.field input:focus, .field select:focus, .field textarea:focus{ background:#fff; border-color:var(--gold-lo); }
+.field select{ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23A97E25' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 16px center; }
+[dir="rtl"] .field select{ background-position:left 16px center; }
+.consent{ color:#3A3E45; }
+.consent a{ color:var(--gold-lo); }
+.err{ color:#B3412F; }
+.send{ box-shadow:0 14px 30px rgba(22,22,24,.25); }
+.ghost{ color:var(--deep); border-color:var(--gold-lo); background:rgba(255,255,255,.6); }
+.ghost svg{ stroke:var(--gold-lo); }
+.home{ color:#4A4E55; }
+:focus-visible{ outline-color:var(--gold-lo); }
 @media (prefers-reduced-motion: reduce){ .step{ animation:none; } .send::before{ animation:none; } .bar i{ transition:none; } }
 </style>
 </head>
