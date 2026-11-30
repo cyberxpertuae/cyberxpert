@@ -1909,5 +1909,30 @@ const UI_EN = { "form.error": "Please add your name and a few project details." 
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit); fit(); setTimeout(fit,400);
 })();
 </script>
+
+<script>
+(function(){
+  /* centre the hero buttons between the background line above and the one below (desktop) */
+  var svg=document.querySelector('.hero-traces'), ctas=document.querySelector('.hero .hero-ctas'); if(!svg||!ctas) return;
+  var paths=[].slice.call(svg.querySelectorAll('.tr-base path'));
+  function place(){
+    ctas.style.transform='';
+    if(innerWidth<900) return;
+    var m=svg.getScreenCTM(); if(!m) return;
+    var b=ctas.getBoundingClientRect(), cx=b.left+b.width/2, cy=b.top+b.height/2;
+    var above=-1e9, below=1e9, pt=svg.createSVGPoint();
+    paths.forEach(function(p){
+      var L=p.getTotalLength(), step=L/400;
+      var prev=null;
+      for(var t=0;t<=L;t+=step){ var q=p.getPointAtLength(t); var flat=prev&&Math.abs(q.y-prev.y)<0.01; prev=q; if(!flat) continue;
+        pt.x=q.x; pt.y=q.y; var sp=pt.matrixTransform(m);
+        if(Math.abs(sp.x-cx)<b.width*0.3){ if(sp.y<cy&&sp.y>above) above=sp.y; if(sp.y>cy&&sp.y<below) below=sp.y; } }
+    });
+    if(above>-1e9&&below<1e9){ var d=(above+below)/2-cy; if(Math.abs(d)<200) ctas.style.transform='translateY('+d.toFixed(1)+'px)'; }
+  }
+  window.addEventListener('resize',place); window.addEventListener('load',place);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(place); setTimeout(place,300); setTimeout(place,1200);
+})();
+</script>
 </body>
 </html>
