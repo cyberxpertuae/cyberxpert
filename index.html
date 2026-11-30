@@ -1005,6 +1005,7 @@ header.scrolled .lang-toggle, header.scrolled .hdr-login-icon{ color:#fff !impor
 .hero .hero-title{ font-size:clamp(1.45rem,2.4vw,2.15rem) !important; }
 [dir="ltr"] .hero .hero-title{ font-size:clamp(1.4rem,2.2vw,2rem) !important; }
 .hero .hero-title .t1{ white-space:nowrap; }
+.hero .hero-title{ white-space:nowrap; max-width:none !important; }
 .hl-u{ position:relative; display:inline-block; }
 .hl-u::before{ content:""; position:absolute; left:0; right:0; bottom:-.08em; height:2px; border-radius:2px; background:#D9AE45; box-shadow:0 0 8px rgba(217,174,69,.35); }
 .hl-u::after{ content:""; position:absolute; left:0; right:0; bottom:-.08em; height:2px; border-radius:2px; overflow:hidden;
@@ -1094,7 +1095,7 @@ document.addEventListener('click', function(e){
   </svg>
   <div class="hero-split">
   <div class="hero-inner">
-    <h1 class="hero-title" data-i18n="hero.title"><span class="t1"><span class="hl-u">Integrated</span> tech solutions…</span><br>for every business.</h1>
+    <h1 class="hero-title" data-i18n="hero.title"><span class="t1"><span class="hl-u">Integrated</span> tech solutions… for every business.</span></h1>
     <p class="hero-lead" data-i18n="hero.lead">Apps, advanced systems, automation and websites… under one roof.</p>
     <div class="hero-ctas">
       <a href="#" class="btn btn-primary js-wa" target="_blank" rel="noopener">
@@ -1381,7 +1382,7 @@ const I18N_AR = {
   "footer.legal": "سايبر اكسبرت خدمات تطوير الذكاء الاصطناعي - ذ.م.م - ش.ش.و",
   "hero.h1": "ذكاءٌ اصطناعي<br><span class=\"accent-txt\">بهندسة دقيقة.</span>",
   "hero.sub": "منظومات متطورة تعمل عن شركتك، من أول رسالة حتى إتمام الدفع.",
-  "hero.title": "<span class=\"t1\">حلول تقنية <span class=\"hl-u\">متكاملة</span>…</span><br>لكل الأعمال.",
+  "hero.title": "<span class=\"t1\">حلول تقنية <span class=\"hl-u\">متكاملة</span>… لكل الأعمال.</span>",
   "hero.lead": "تطبيقات، منظومات متطورة، أتمتة ومواقع… تحت سقف واحد.",
   "hero.cta1": "ابدأ مشروعك",
   "hero.cta2": "استكشف خدماتنا",
@@ -1866,6 +1867,22 @@ const UI_EN = { "form.error": "Please add your name and a few project details." 
     box.hidden=false; strip.classList.add('is-open');
   });
   document.getElementById('secInfoX').addEventListener('click',function(){ box.hidden=true; strip.classList.remove('is-open'); cur=null; });
+})();
+</script>
+
+<script>
+(function(){
+  var h=document.querySelector('.hero .hero-title'); if(!h) return;
+  function fit(){
+    h.style.fontSize='';
+    var box=h.parentElement.clientWidth, w=h.scrollWidth;
+    var cs=parseFloat(getComputedStyle(h).fontSize);
+    var max=(document.documentElement.dir==='rtl')?36:32;
+    var size=Math.min(max, cs*box/Math.max(w,1)*0.98);
+    h.style.setProperty('font-size', Math.max(14,size)+'px','important');
+  }
+  window.addEventListener('resize',fit); new MutationObserver(fit).observe(h,{childList:true,subtree:true,characterData:true});
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit); fit(); setTimeout(fit,400);
 })();
 </script>
 </body>
