@@ -1919,16 +1919,17 @@ const UI_EN = { "form.error": "Please add your name and a few project details." 
     ctas.style.transform='';
     if(innerWidth<900) return;
     var m=svg.getScreenCTM(); if(!m) return;
-    var b=ctas.getBoundingClientRect(), cx=b.left+b.width/2, cy=b.top+b.height/2;
-    var above=-1e9, below=1e9, pt=svg.createSVGPoint();
+    var b=ctas.getBoundingClientRect(), cy=b.top+b.height/2, ys=[], pt=svg.createSVGPoint();
     paths.forEach(function(p){
-      var L=p.getTotalLength(), step=L/400;
-      var prev=null;
+      var L=p.getTotalLength(), step=L/500, prev=null;
       for(var t=0;t<=L;t+=step){ var q=p.getPointAtLength(t); var flat=prev&&Math.abs(q.y-prev.y)<0.01; prev=q; if(!flat) continue;
         pt.x=q.x; pt.y=q.y; var sp=pt.matrixTransform(m);
-        if(Math.abs(sp.x-cx)<b.width*0.3){ if(sp.y<cy&&sp.y>above) above=sp.y; if(sp.y>cy&&sp.y<below) below=sp.y; } }
+        if(sp.x>b.left-12&&sp.x<b.right+12&&Math.abs(sp.y-cy)<260) ys.push(Math.round(sp.y)); }
     });
-    if(above>-1e9&&below<1e9){ var d=(above+below)/2-cy; if(Math.abs(d)<200) ctas.style.transform='translateY('+d.toFixed(1)+'px)'; }
+    ys=ys.filter(function(v,i,a){return a.indexOf(v)===i;}).sort(function(x,y){return x-y;});
+    var best=null;
+    for(var i=0;i<ys.length-1;i++){ var g=ys[i+1]-ys[i]; if(g<b.height+24) continue; var mid=(ys[i]+ys[i+1])/2; var sc=g-Math.abs(mid-cy)*0.6; if(!best||sc>best.sc) best={sc:sc,mid:mid}; }
+    if(best){ var d=best.mid-cy; if(Math.abs(d)<220) ctas.style.transform='translateY('+d.toFixed(1)+'px)'; }
   }
   window.addEventListener('resize',place); window.addEventListener('load',place);
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(place); setTimeout(place,300); setTimeout(place,1200);
