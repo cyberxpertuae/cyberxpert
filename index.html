@@ -1116,7 +1116,6 @@ document.addEventListener('click', function(e){
   <div class="hero-split">
   <div class="hero-inner">
     <h1 class="hero-title" data-i18n="hero.title"><span class="t1"><span class="hl-u">Integrated</span> tech solutions… for every business.</span></h1>
-    <p class="hero-lead" data-i18n="hero.lead">Apps, advanced systems, automation and websites… under one roof.</p>
     <div class="hero-ctas">
       <a href="#" class="btn btn-primary js-wa" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>
@@ -1895,13 +1894,25 @@ const UI_EN = { "form.error": "Please add your name and a few project details." 
   function fit(){
     h.style.fontSize='';
     var t=h.querySelector('.t1')||h;
-    var box=Math.min(h.parentElement.clientWidth, document.documentElement.clientWidth-32);
+    var box=Math.min(h.parentElement.clientWidth, document.documentElement.clientWidth-48);
     var w=t.getBoundingClientRect().width;
     var cs=parseFloat(getComputedStyle(h).fontSize);
-    var max=(document.documentElement.dir==='rtl')?36:32;
-    var size=Math.min(max, cs*box/Math.max(w,1)*0.97);
+    var max=(document.documentElement.dir==='rtl')?30:26;
+    var size=Math.min(max, cs*box/Math.max(w,1)*0.86);
     h.style.setProperty('font-size', Math.max(14,size)+'px','important');
   }
+  /* sit the title on the background circuit line (desktop) */
+  var inner=h.closest('.hero-inner'), svg=document.querySelector('.hero-traces');
+  function sit(){
+    if(!inner||!svg) return; inner.style.transform='';
+    if(innerWidth<900) return;
+    var m=svg.getScreenCTM(); if(!m) return;
+    var rtl=document.documentElement.dir==='rtl'; var pt=svg.createSVGPoint(); pt.x=rtl?1100:260; pt.y=rtl?460:420; var lineY=pt.matrixTransform(m).y;
+    var r=document.createRange(); r.selectNodeContents(h.querySelector('.t1')||h); var rr=r.getBoundingClientRect();
+    var fs=parseFloat(getComputedStyle(h).fontSize); var base=rr.bottom-fs*0.28;
+    var d=lineY-base-3; if(Math.abs(d)<220) inner.style.transform='translateY('+d.toFixed(1)+'px)';
+  }
+  var _fit=fit; fit=function(){ _fit(); sit(); };
   window.addEventListener('resize',fit); new MutationObserver(fit).observe(h,{childList:true,subtree:true,characterData:true});
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit); fit(); setTimeout(fit,400);
 })();
