@@ -808,28 +808,39 @@ dialog#privacyDialog::backdrop{ background:rgba(11,11,12,0.7); }
 
 /* utility */
 .text-center{ text-align:center; }
+
+/* consent banner (PDPL) */
+.consent{ position:fixed; z-index:200; left:50%; bottom:16px; transform:translateX(-50%); width:min(640px, calc(100% - 32px)); padding:18px 20px; background:var(--deep); color:var(--sand); border-radius:20px; box-shadow:0 20px 50px rgba(0,0,0,.28); display:flex; flex-wrap:wrap; align-items:center; gap:12px 16px; }
+.consent[hidden]{ display:none; }
+.consent p{ margin:0; flex:1 1 280px; font-size:.875rem; line-height:1.6; opacity:.9; }
+.consent .c-actions{ display:flex; gap:8px; flex-wrap:wrap; }
+.consent button{ min-height:44px; padding:0 18px; border-radius:999px; font:inherit; font-size:.875rem; cursor:pointer; }
+.consent .c-yes{ background:var(--sand); color:var(--deep); border:1px solid var(--sand); font-weight:600; }
+.consent .c-no{ background:transparent; color:var(--sand); border:1px solid rgba(231,230,228,.35); }
+.consent .c-more{ background:none; border:0; color:var(--sand); text-decoration:underline; padding:0 6px; }
 </style>
-<!-- Meta Pixel Code -->
+<!-- Meta Pixel Code — loads ONLY after the visitor accepts (PDPL consent) | يعمل فقط بعد موافقة الزائر -->
 <script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1439602994512402');
-fbq('track', 'PageView');
-/* a tap on any WhatsApp button counts as a Contact */
+window.cxLoadPixel = function(){
+  if(window.fbq) return;
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1439602994512402');
+  fbq('track', 'PageView');
+};
+(function(){ try{ if(localStorage.getItem('cx_consent')==='yes') window.cxLoadPixel(); }catch(e){} })();
+/* a tap on any WhatsApp button counts as a Contact (only if the pixel is on) */
 document.addEventListener('click', function(e){
   var a = e.target.closest && e.target.closest('a[href*="wa.me"]');
   if(a && window.fbq) fbq('track', 'Contact');
 }, true);
 </script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1439602994512402&ev=PageView&noscript=1"
-/></noscript>
 <!-- End Meta Pixel Code -->
 </head>
 <body>
@@ -1173,6 +1184,25 @@ src="https://www.facebook.com/tr?id=1439602994512402&ev=PageView&noscript=1"
 </main>
 
 <!-- ================= PRIVACY NOTICE ================= -->
+<div class="consent" id="consentBar" role="region" aria-label="Cookies" hidden>
+  <p data-i18n="consent.text">We use the Meta Pixel to measure visits and show our ads to people who visited. Do you agree?</p>
+  <div class="c-actions">
+    <button type="button" class="c-yes" id="consentYes" data-i18n="consent.yes">Accept</button>
+    <button type="button" class="c-no" id="consentNo" data-i18n="consent.no">Decline</button>
+    <button type="button" class="c-more" id="consentMore" data-i18n="consent.more">Privacy Policy</button>
+  </div>
+</div>
+<script>
+(function(){
+  var bar=document.getElementById('consentBar'), v=null;
+  try{ v=localStorage.getItem('cx_consent'); }catch(e){}
+  if(!v) bar.hidden=false;
+  function done(ans){ try{ localStorage.setItem('cx_consent', ans); }catch(e){} bar.hidden=true; if(ans==='yes') window.cxLoadPixel(); }
+  document.getElementById('consentYes').onclick=function(){ done('yes'); };
+  document.getElementById('consentNo').onclick=function(){ done('no'); };
+  document.getElementById('consentMore').onclick=function(){ var o=document.getElementById('privacyOpen'); if(o) o.click(); };
+})();
+</script>
 <dialog id="privacyDialog" aria-labelledby="privacyTitle">
   <div class="privacy-inner">
     <button type="button" class="privacy-close" id="privacyClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -1328,6 +1358,10 @@ const I18N_AR = {
 
   "footer.rights": "جميع الحقوق محفوظة.",
   "footer.privacy": "سياسة الخصوصية",
+  "consent.text": "نستخدم بكسل ميتا لقياس الزيارات وعرض إعلاناتنا لمن زار الموقع. هل توافق؟",
+  "consent.yes": "أوافق",
+  "consent.no": "لا أوافق",
+  "consent.more": "سياسة الخصوصية",
   "privacy.h": "سياسة الخصوصية",
   "privacy.p1": "نجمع فقط ما تختار إرساله إلينا: اسمك وهاتفك وبريدك وتفاصيل مشروعك عند التواصل معنا، إضافة إلى بيانات استخدام أساسية. ويستخدم هذا الموقع بكسل ميتا لقياس الزيارات وعرض إعلاناتنا لمن زار الموقع، ما يعني أن ميتا تستلم معلومات عن زيارتك.",
   "privacy.p2": "نستخدمها للرد عليك وإعداد العروض وتقديم الخدمات التي تطلبها. لا نبيع بياناتك الشخصية ولا نؤجرها أبداً، ولا نشاركها إلا مع مزودي خدمات يساعدوننا في إدارة أعمالنا، أو عندما يتطلب القانون ذلك.",
