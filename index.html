@@ -1827,7 +1827,7 @@ const UI_EN = { "form.error": "Please add your name, phone number and a few proj
     if(window.fbq) fbq('track', 'Lead');  /* contact form sent */
     if(CONFIG.leadEndpoint){  /* agent/lead sheet endpoint — set in CONFIG when ready */
       const btn = f.querySelector('button[type=submit]'); btn.disabled = true;
-      fetch(CONFIG.leadEndpoint, { method:'POST', headers:{'Content-Type':'application/json'},
+      fetch(CONFIG.leadEndpoint, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},  /* simple request: Apps Script has no CORS preflight */
         body: JSON.stringify({ date:new Date().toISOString(), name, phone, company, service, message:msg, source:'website', lang: ar ? 'ar' : 'en' }) })
         .then(r => { if(!r.ok) throw 0; f.reset(); const ok = document.createElement('p'); ok.className='form-ok'; ok.setAttribute('role','status'); ok.textContent = plain(t('form.ok')); btn.replaceWith(ok); })
         .catch(() => { btn.disabled = false; window.open('https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(lines.filter(Boolean).join('\n')), '_blank', 'noopener'); });
