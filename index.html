@@ -1006,6 +1006,7 @@ header.scrolled .lang-toggle, header.scrolled .hdr-login-icon{ color:#fff !impor
 [dir="ltr"] .hero .hero-title{ font-size:clamp(1.4rem,2.2vw,2rem) !important; }
 .hero .hero-title .t1{ white-space:nowrap; }
 .hero .hero-title{ white-space:nowrap; max-width:none !important; }
+.hero-split .hero-inner{ min-width:0; max-width:100%; }
 .hl-u{ position:relative; display:inline-block; }
 .hl-u::before{ content:""; position:absolute; left:0; right:0; bottom:-.08em; height:2px; border-radius:2px; background:#D9AE45; box-shadow:0 0 8px rgba(217,174,69,.35); }
 .hl-u::after{ content:""; position:absolute; left:0; right:0; bottom:-.08em; height:2px; border-radius:2px; overflow:hidden;
@@ -1875,10 +1876,12 @@ const UI_EN = { "form.error": "Please add your name and a few project details." 
   var h=document.querySelector('.hero .hero-title'); if(!h) return;
   function fit(){
     h.style.fontSize='';
-    var box=h.parentElement.clientWidth, w=h.scrollWidth;
+    var t=h.querySelector('.t1')||h;
+    var box=Math.min(h.parentElement.clientWidth, document.documentElement.clientWidth-32);
+    var w=t.getBoundingClientRect().width;
     var cs=parseFloat(getComputedStyle(h).fontSize);
     var max=(document.documentElement.dir==='rtl')?36:32;
-    var size=Math.min(max, cs*box/Math.max(w,1)*0.98);
+    var size=Math.min(max, cs*box/Math.max(w,1)*0.97);
     h.style.setProperty('font-size', Math.max(14,size)+'px','important');
   }
   window.addEventListener('resize',fit); new MutationObserver(fit).observe(h,{childList:true,subtree:true,characterData:true});
