@@ -436,6 +436,51 @@ header.scrolled .logo-img, header.menu-open .logo-img{ filter:brightness(0) inve
 .hero p{ max-width:34rem; margin:24px auto 0; color:var(--ink); opacity:0.8; font-size:1.0625rem; }
 .hero-ctas{ display:flex; flex-wrap:wrap; gap:16px; justify-content:center; margin-top:30px; }
 
+/* ---------- hero v2: split layout, circuit traces, floating work cards (2026-11-30) ---------- */
+.hero-split{ position:relative; z-index:1; width:100%; max-width:var(--container); margin:0 auto; padding:0 24px 64px; display:flex; flex-wrap:wrap; align-items:center; gap:40px; }
+.hero-split .hero-inner{ flex:1 1 440px; max-width:40rem; padding:0; text-align:start; }
+.hero-split .hero-logo{ margin:0 0 20px; }
+.hero-split .hero p{ margin-inline:0; }
+.hero-split p{ margin-inline-start:0 !important; }
+.hero-split .hero-ctas, .hero-split .agents-ctas, .hero-split .agents-chips{ justify-content:flex-start; }
+.hero-split .hero-agents{ margin-inline:0; text-align:start; }
+.hero-traces{ position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; }
+.hero-traces .tr-base path{ stroke-dasharray:100; stroke-dashoffset:0; animation:trDraw 2.4s cubic-bezier(.65,0,.35,1) .3s backwards; }
+.hero-traces .tr-pulse path{ stroke-dasharray:5 95; stroke-dashoffset:100; animation:trPulse 6s linear infinite; }
+.hero-traces .tr-pulse path:nth-child(2){ animation-duration:7.5s; animation-delay:1.2s; }
+.hero-traces .tr-pulse path:nth-child(3){ animation-duration:8.5s; animation-delay:2.4s; }
+.hero-traces .tr-pulse path:nth-child(4){ animation-duration:6.8s; animation-delay:.6s; }
+.hero-traces .tr-pulse path:nth-child(5){ animation-duration:7.2s; animation-delay:3.1s; }
+.hero-traces .tr-pulse path:nth-child(6){ animation-duration:5.6s; animation-delay:1.8s; }
+@keyframes trDraw{ from{ stroke-dashoffset:100; opacity:0; } to{ stroke-dashoffset:0; opacity:1; } }
+@keyframes trPulse{ from{ stroke-dashoffset:100; } to{ stroke-dashoffset:-12; } }
+.hero-cards{ position:relative; flex:1 1 460px; min-height:560px; }
+.hero-card{ position:absolute; width:31%; margin:0; padding:8px 8px 10px; background:#fff; border-radius:18px; box-shadow:0 18px 40px rgba(22,22,24,.10),0 2px 6px rgba(22,22,24,.06); animation:hcIn .9s cubic-bezier(.2,.8,.2,1) backwards, hcFloat 7s ease-in-out infinite; transition:transform .35s var(--ease), box-shadow .35s; }
+.hero-card:hover{ transform:scale(1.06); box-shadow:0 26px 60px rgba(22,22,24,.16); }
+.hero-card img{ display:block; width:100%; height:auto; aspect-ratio:240/150; object-fit:cover; border-radius:12px; }
+.hero-card figcaption{ margin-top:8px; font-size:.8125rem; font-weight:600; color:var(--ink); text-align:center; }
+.hero-card:nth-child(1){ inset-inline-end:2%; top:2%; animation-delay:.6s,2s; }
+.hero-card:nth-child(2){ inset-inline-end:64%; top:0; animation-delay:.75s,2.6s; animation-duration:.9s,8s; }
+.hero-card:nth-child(3){ inset-inline-end:33%; top:30%; animation-delay:.9s,3.1s; animation-duration:.9s,6.5s; }
+.hero-card:nth-child(4){ inset-inline-end:0; top:57%; animation-delay:1.05s,2.2s; animation-duration:.9s,7.6s; }
+.hero-card:nth-child(5){ inset-inline-end:66%; top:51%; animation-delay:1.2s,3.4s; animation-duration:.9s,8.4s; }
+.hero-card:nth-child(6){ inset-inline-end:35%; top:77%; animation-delay:1.35s,2.8s; }
+@keyframes hcIn{ from{ opacity:0; transform:translateY(30px) scale(.94); } to{ opacity:1; transform:none; } }
+@keyframes hcFloat{ 0%,100%{ translate:0 0; } 50%{ translate:0 -12px; } }
+@media (max-width:900px){
+  .hero-split{ text-align:center; }
+  .hero-split .hero-inner{ text-align:center; }
+  .hero-split .hero-logo{ margin:0 auto 20px; }
+  .hero-split .hero-ctas, .hero-split .agents-ctas, .hero-split .agents-chips{ justify-content:center; }
+  .hero-split .hero-agents{ margin-inline:auto; text-align:center; }
+  .hero-cards{ min-height:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  .hero-card{ position:static; width:auto; animation:hcIn .9s cubic-bezier(.2,.8,.2,1) backwards; }
+}
+@media (prefers-reduced-motion: reduce){
+  .hero-card, .hero-traces .tr-base path{ animation:none; }
+  .hero-traces .tr-pulse{ display:none; }
+}
+
 /* ---------- AI agents platform panel (inside the hero) ---------- */
 .hero-agents{
   margin:38px auto 0; max-width:36rem; padding:30px 28px 26px;
@@ -822,25 +867,11 @@ src="https://www.facebook.com/tr?id=1439602994512402&ev=PageView&noscript=1"
 
 <!-- ================= HERO ================= -->
 <section class="hero" id="hero">
-  <div class="hero-pattern" aria-hidden="true"></div>
-  <svg class="hero-skyline" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <g fill="var(--deep)">
-      <rect x="0" y="180" width="60" height="80"/><rect x="70" y="150" width="50" height="110"/>
-      <rect x="130" y="190" width="70" height="70"/><rect x="210" y="130" width="45" height="130"/>
-      <rect x="265" y="170" width="60" height="90"/><rect x="335" y="110" width="40" height="150"/>
-      <rect x="385" y="160" width="55" height="100"/><rect x="450" y="140" width="48" height="120"/>
-      <rect x="505" y="185" width="65" height="75"/><rect x="575" y="155" width="40" height="105"/>
-      <rect x="600" y="200" width="170" height="60"/><rect x="620" y="140" width="130" height="60"/>
-      <rect x="645" y="90" width="80" height="50"/><rect x="668" y="45" width="38" height="45"/>
-      <rect x="683" y="5" width="10" height="40"/>
-      <rect x="780" y="170" width="55" height="90"/><rect x="845" y="140" width="42" height="120"/>
-      <rect x="895" y="185" width="60" height="75"/><rect x="965" y="120" width="48" height="140"/>
-      <rect x="1020" y="165" width="55" height="95"/><rect x="1085" y="145" width="40" height="115"/>
-      <rect x="1135" y="180" width="65" height="80"/><rect x="1210" y="110" width="45" height="150"/>
-      <rect x="1265" y="160" width="58" height="100"/><rect x="1335" y="140" width="50" height="120"/>
-      <rect x="1395" y="175" width="45" height="85"/>
-    </g>
+  <svg class="hero-traces" viewBox="0 0 1440 810" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g class="tr-base" fill="none" stroke="#161618" stroke-opacity="0.12" stroke-width="1.4"><path pathLength="100" d="M1440 140 H1100 L1060 180 H700 L660 220 H380"/><path pathLength="100" d="M1440 260 H1220 L1180 300 H860 L820 340 H520"/><path pathLength="100" d="M1440 420 H1300 L1260 460 H980 L940 500 H600 L560 540 H240"/><path pathLength="100" d="M1440 600 H1180 L1140 640 H760 L720 680 H420"/><path pathLength="100" d="M0 90 H240 L280 130 H520"/><path pathLength="100" d="M0 380 H160 L200 420 H330"/></g>
+    <g class="tr-pulse" fill="none" stroke="#1E7BEA" stroke-width="2.2" stroke-linecap="round"><path pathLength="100" d="M1440 140 H1100 L1060 180 H700 L660 220 H380"/><path pathLength="100" d="M1440 260 H1220 L1180 300 H860 L820 340 H520"/><path pathLength="100" d="M1440 420 H1300 L1260 460 H980 L940 500 H600 L560 540 H240"/><path pathLength="100" d="M1440 600 H1180 L1140 640 H760 L720 680 H420"/><path pathLength="100" d="M0 90 H240 L280 130 H520"/><path pathLength="100" d="M0 380 H160 L200 420 H330"/></g>
   </svg>
+  <div class="hero-split">
   <div class="hero-inner">
     <img src="assets/logo.png" alt="Cyber Xpert" class="hero-logo js-logo" width="640" height="81">
     <span class="tracked tagline" data-i18n="hero.tagline">AI &amp; App Development · UAE</span>
@@ -876,6 +907,15 @@ src="https://www.facebook.com/tr?id=1439602994512402&ev=PageView&noscript=1"
         <span class="agents-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"/></svg><span data-i18n="agents.chip3">Arabic &amp; English</span></span>
       </div>
     </div>
+  </div>
+  <div class="hero-cards" aria-label="Our work">
+      <figure class="hero-card"><img src="assets/hero-card-websites.webp" alt="" width="240" height="150" loading="eager" decoding="async"><figcaption data-i18n="hero.card1">Websites</figcaption></figure>
+      <figure class="hero-card"><img src="assets/hero-card-apps.webp" alt="" width="240" height="150" loading="eager" decoding="async"><figcaption data-i18n="hero.card2">Apps</figcaption></figure>
+      <figure class="hero-card"><img src="assets/hero-card-agent.webp" alt="" width="240" height="150" loading="eager" decoding="async"><figcaption data-i18n="hero.card3">Advanced System</figcaption></figure>
+      <figure class="hero-card"><img src="assets/hero-card-medical.webp" alt="" width="240" height="150" loading="eager" decoding="async"><figcaption data-i18n="hero.card4">Healthcare</figcaption></figure>
+      <figure class="hero-card"><img src="assets/hero-card-industrial.webp" alt="" width="240" height="150" loading="eager" decoding="async"><figcaption data-i18n="hero.card5">Industrial</figcaption></figure>
+      <figure class="hero-card"><img src="assets/hero-card-automation.webp" alt="" width="240" height="150" loading="eager" decoding="async"><figcaption data-i18n="hero.card6">Automation</figcaption></figure>
+  </div>
   </div>
 </section>
 
@@ -1173,6 +1213,12 @@ const I18N_AR = {
   "hero.sub": "تصمم سايبر إكسبرت وتبني وكلاء الذكاء الاصطناعي وأنظمة تعلّم الآلة وتطبيقات الجوال للشركات في الإمارات، من الفكرة الأولى حتى الإطلاق وما بعده.",
   "hero.cta1": "استشارة مجانية",
   "hero.cta2": "استكشف خدماتنا",
+  "hero.card1": "مواقع إلكترونية",
+  "hero.card2": "تطبيقات",
+  "hero.card3": "منظومة متطورة",
+  "hero.card4": "القطاع الطبي",
+  "hero.card5": "القطاع الصناعي",
+  "hero.card6": "أتمتة",
 
 
   "works.eyebrow": "أعمالنا",
