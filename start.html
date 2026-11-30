@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ابدأ مشروعك | سايبر إكسبرت</title>
+<meta name="description" content="أخبرنا بالمشكلة التي تريد حلّها، وسيتواصل معك فريق سايبر إكسبرت في أبوظبي.">
+<link rel="canonical" href="https://www.cyberxpert.ae/start">
+<meta name="theme-color" content="#161618">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:title" content="ابدأ مشروعك | سايبر إكسبرت">
+<meta property="og:image" content="https://www.cyberxpert.ae/assets/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Jost:wght@400;500&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+/* ============================================================
+   CONFIG — same values as index.html
+   leadEndpoint: Google Apps Script web-app URL (lead sheet).
+   Empty = the request is sent as a ready WhatsApp message.
+   ============================================================ */
+const CONFIG = {
+  whatsapp: "971541323331",
+  leadEndpoint: ""
+};
+</script>
+<style>
+:root{
+  --deep:#161618; --deep-soft:#212124; --sand:#E7E6E4; --ink:#1E251E;
+  --gold:#D9AE45; --gold-hi:#F5D78A; --gold-lo:#A97E25;
+  --font:'Jost','Cairo',sans-serif; --font-ar:'Cairo',sans-serif;
+}
+*{ box-sizing:border-box; margin:0; padding:0; }
+html,body{ min-height:100%; }
+body{ font-family:var(--font); color:var(--sand); background:radial-gradient(120% 80% at 80% -10%, #2A2A2E 0%, var(--deep) 55%) fixed, var(--deep); -webkit-font-smoothing:antialiased; }
+[dir="rtl"] body{ font-family:var(--font-ar); }
+a{ color:inherit; text-decoration:none; }
+button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
+:focus-visible{ outline:2px solid var(--gold-hi); outline-offset:3px; border-radius:12px; }
+
+.top{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:18px 20px; max-width:880px; margin:0 auto; }
+.brand{ display:flex; flex-direction:column; line-height:1.2; }
+.brand b{ font-size:1.15rem; font-weight:800; color:#fff; }
+.brand small{ font-size:.75rem; color:var(--gold); }
+.top-actions{ display:flex; gap:10px; align-items:center; }
+.chip-btn{ display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:0 14px; border-radius:999px; font-size:.8125rem; border:1px solid rgba(217,174,69,.45); color:var(--sand); }
+.chip-btn:hover{ border-color:var(--gold-hi); color:#fff; }
+
+main{ max-width:720px; margin:0 auto; padding:12px 20px 64px; }
+.progress{ display:flex; align-items:center; gap:14px; margin:10px 0 28px; }
+.bar{ flex:1; height:4px; border-radius:4px; background:rgba(255,255,255,.08); overflow:hidden; }
+.bar i{ display:block; height:100%; width:25%; background:linear-gradient(90deg,var(--gold-lo),var(--gold-hi)); border-radius:4px; transition:width .5s cubic-bezier(.22,1,.36,1); }
+[dir="rtl"] .bar i{ margin-inline-start:0; }
+.count{ font-size:.8125rem; color:rgba(231,230,228,.7); white-space:nowrap; }
+
+.step{ display:none; animation:in .45s cubic-bezier(.22,1,.36,1); }
+.step.on{ display:block; }
+@keyframes in{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:none; } }
+.eyebrow{ color:var(--gold); font-size:.8125rem; font-weight:700; letter-spacing:.08em; }
+h1{ font-size:clamp(1.6rem,4.6vw,2.25rem); line-height:1.3; color:#fff; margin:8px 0 8px; font-weight:800; }
+.sub{ color:rgba(231,230,228,.72); font-size:1rem; margin-bottom:24px; }
+
+.opts{ display:grid; grid-template-columns:1fr; gap:12px; }
+@media(min-width:640px){ .opts{ grid-template-columns:1fr 1fr; } }
+.opt{ display:flex; align-items:center; gap:14px; width:100%; min-height:64px; padding:14px 16px; border-radius:18px; text-align:start;
+  background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.09);
+  transition:border-color .25s ease, background .25s ease, transform .15s ease; }
+.opt:hover{ border-color:rgba(217,174,69,.6); background:rgba(217,174,69,.06); }
+.opt:active{ transform:scale(.985); }
+.opt[aria-pressed="true"]{ border-color:var(--gold-hi); background:rgba(217,174,69,.12); box-shadow:0 0 0 1px rgba(245,215,138,.35), 0 10px 26px rgba(0,0,0,.25); }
+.opt .ic{ flex:none; width:42px; height:42px; border-radius:12px; display:grid; place-items:center; background:rgba(217,174,69,.1); box-shadow:inset 0 0 0 1px rgba(217,174,69,.35); }
+.opt .ic svg{ width:22px; height:22px; stroke:var(--gold-hi); fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+.opt span.t{ font-size:1rem; font-weight:600; color:#fff; line-height:1.45; }
+
+.nav{ display:flex; justify-content:space-between; align-items:center; margin-top:26px; gap:12px; }
+.back{ min-height:44px; padding:0 6px; color:rgba(231,230,228,.75); font-size:.9375rem; display:inline-flex; align-items:center; gap:8px; }
+.back:hover{ color:#fff; }
+.back svg{ width:18px; height:18px; stroke:currentColor; fill:none; stroke-width:1.8; }
+[dir="rtl"] .back svg{ transform:scaleX(-1); }
+
+.form{ display:grid; grid-template-columns:1fr; gap:16px; }
+@media(min-width:640px){ .form{ grid-template-columns:1fr 1fr; } .full{ grid-column:1 / -1; } }
+.field{ display:flex; flex-direction:column; gap:8px; }
+.field label{ font-size:.875rem; color:var(--gold); font-weight:600; }
+.field input, .field select, .field textarea{ width:100%; min-height:52px; padding:14px 16px; font:inherit; font-size:16px; color:#fff; border-radius:14px;
+  background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.14); }
+.field textarea{ min-height:96px; resize:vertical; }
+.field input::placeholder, .field textarea::placeholder{ color:rgba(231,230,228,.45); }
+.field input:focus, .field select:focus, .field textarea:focus{ outline:none; border-color:var(--gold); background:rgba(255,255,255,.07); }
+.field select{ appearance:none; -webkit-appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23D9AE45' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 16px center; padding-inline-end:40px; }
+[dir="rtl"] .field select{ background-position:left 16px center; }
+.field select option{ color:#161618; }
+.field.bad input{ border-color:#E07A6B; }
+.consent{ display:flex; gap:12px; align-items:flex-start; font-size:.875rem; color:rgba(231,230,228,.82); line-height:1.6; }
+.consent input{ flex:none; width:22px; height:22px; margin-top:2px; accent-color:var(--gold); }
+.consent a{ color:var(--gold-hi); text-decoration:underline; text-underline-offset:3px; }
+.err{ color:#F0A396; font-size:.875rem; min-height:1.2em; }
+.hp{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+
+@property --ang{ syntax:'<angle>'; inherits:false; initial-value:0deg; }
+.send{ position:relative; isolation:isolate; display:inline-flex; align-items:center; justify-content:center; gap:10px; width:100%; min-height:58px; border-radius:999px; font-weight:800; font-size:1.05rem; color:#fff; background:#0F0F11; }
+.send::before{ content:""; position:absolute; inset:-2px; border-radius:inherit; z-index:-1; background:conic-gradient(from var(--ang), rgba(217,174,69,.35) 0 40%, #A97E25 52%, #F5D78A 70%, #fff 74%, #D9AE45 80%, rgba(217,174,69,.35) 94%); animation:ring 3.2s linear infinite; filter:drop-shadow(0 0 8px rgba(245,215,138,.6)); }
+.send::after{ content:""; position:absolute; inset:0; border-radius:inherit; background:#0F0F11; z-index:-1; }
+.send[disabled]{ opacity:.6; cursor:wait; }
+@keyframes ring{ to{ --ang:360deg; } }
+
+.done{ text-align:center; padding-top:30px; }
+.done .badge{ width:84px; height:84px; margin:0 auto 22px; border-radius:50%; display:grid; place-items:center; background:radial-gradient(circle at 30% 25%, #FFF1C8, var(--gold) 45%, var(--gold-lo) 100%); box-shadow:0 0 0 8px rgba(217,174,69,.14), 0 0 36px rgba(245,215,138,.45); }
+.done .badge svg{ width:38px; height:38px; stroke:#161618; fill:none; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+.done .sub{ max-width:30rem; margin:0 auto 26px; }
+.ghost{ display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:52px; padding:0 26px; border-radius:999px; border:1px solid rgba(217,174,69,.6); color:#fff; font-weight:700; }
+.ghost:hover{ background:rgba(217,174,69,.08); }
+.ghost svg{ width:20px; height:20px; stroke:var(--gold-hi); fill:none; stroke-width:1.6; }
+.home{ display:block; margin-top:18px; color:rgba(231,230,228,.7); font-size:.9375rem; }
+
+dialog{ border:0; border-radius:20px; max-width:560px; width:calc(100% - 32px); padding:32px 24px; background:var(--sand); color:var(--ink); }
+dialog::backdrop{ background:rgba(11,11,12,.7); }
+dialog h3{ font-size:1.25rem; margin-bottom:14px; }
+dialog p{ font-size:.9375rem; line-height:1.7; margin-bottom:12px; opacity:.88; }
+dialog .close{ margin-top:8px; min-height:44px; padding:0 20px; border-radius:999px; background:var(--deep); color:#fff; font-weight:700; }
+@media (prefers-reduced-motion: reduce){ .step{ animation:none; } .send::before{ animation:none; } .bar i{ transition:none; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="/" aria-label="Cyber Xpert">
+    <b data-t="brand">سايبر اكسبرت</b>
+    <small data-t="place">أبوظبي · الإمارات</small>
+  </a>
+  <div class="top-actions">
+    <button class="chip-btn" id="langBtn" type="button">English</button>
+    <a class="chip-btn" href="/" data-t="homeShort">الرئيسية</a>
+  </div>
+</header>
+
+<main>
+  <div class="progress" id="progress">
+    <div class="bar"><i id="barFill"></i></div>
+    <span class="count" id="count"></span>
+  </div>
+
+  <!-- STEP 1: the problem -->
+  <section class="step on" data-step="1" aria-labelledby="h1">
+    <p class="eyebrow" data-t="eyebrow">ابدأ مشروعك</p>
+    <h1 id="h1" data-t="q1">ما المشكلة التي تريد حلّها؟</h1>
+    <p class="sub" data-t="q1sub">اختر الأقرب لوضعك، ونحن نقترح الحل المناسب.</p>
+    <div class="opts" data-group="problem">
+      <button type="button" class="opt" data-v="p1" data-svc="websites"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><span class="t" data-t="p1">العملاء لا يجدونني على الإنترنت</span></button>
+      <button type="button" class="opt" data-v="p2" data-svc="system"><span class="ic"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg></span><span class="t" data-t="p2">رسائل وحجوزات العملاء تضيع أو تتأخر</span></button>
+      <button type="button" class="opt" data-v="p3" data-svc="automation"><span class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></span><span class="t" data-t="p3">أعمال يدوية متكررة تأخذ وقت فريقي</span></button>
+      <button type="button" class="opt" data-v="p4" data-svc="apps"><span class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><span class="t" data-t="p4">أحتاج تطبيقاً لعملائي أو لفريقي</span></button>
+      <button type="button" class="opt" data-v="p5" data-svc="websites"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><span class="t" data-t="p5">مبيعاتي من الإنترنت أقل مما أريد</span></button>
+      <button type="button" class="opt" data-v="p6" data-svc="other"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5h.01"/></svg></span><span class="t" data-t="p6">شيء آخر</span></button>
+    </div>
+  </section>
+
+  <!-- STEP 2: business type -->
+  <section class="step" data-step="2" aria-labelledby="h2">
+    <p class="eyebrow" data-t="eyebrow">ابدأ مشروعك</p>
+    <h1 id="h2" data-t="q2">ما نوع نشاطك؟</h1>
+    <p class="sub" data-t="q2sub">حتى نفهم طبيعة عملك وعملائك.</p>
+    <div class="opts" data-group="sector">
+      <button type="button" class="opt" data-v="s1"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span class="t" data-t="s1">عيادة أو مركز طبي</span></button>
+      <button type="button" class="opt" data-v="s2"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 3v8a3 3 0 0 0 6 0V3M8 3v18M16 3c-1.7 0-3 2-3 5s1.3 4 3 4v9"/></svg></span><span class="t" data-t="s2">مطعم أو مقهى</span></button>
+      <button type="button" class="opt" data-v="s3"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></span><span class="t" data-t="s3">عقارات</span></button>
+      <button type="button" class="opt" data-v="s4"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1L20 20M20 4L8.1 15.9"/></svg></span><span class="t" data-t="s4">صالون أو تجميل</span></button>
+      <button type="button" class="opt" data-v="s5"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 2h12l1 6H5z"/><path d="M5 8v13h14V8"/><path d="M10 21v-6h4v6"/></svg></span><span class="t" data-t="s5">متجر أو تجارة إلكترونية</span></button>
+      <button type="button" class="opt" data-v="s6"><span class="ic"><svg viewBox="0 0 24 24"><path d="M2 20h20M4 20V10l5 3V10l5 3V6l6 4v10"/></svg></span><span class="t" data-t="s6">مصنع أو صناعة</span></button>
+      <button type="button" class="opt" data-v="s7"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span><span class="t" data-t="s7">شركة خدمات</span></button>
+      <button type="button" class="opt" data-v="s8"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5h.01"/></svg></span><span class="t" data-t="s8">نشاط آخر</span></button>
+    </div>
+    <div class="nav"><button type="button" class="back" data-back><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span data-t="back">رجوع</span></button></div>
+  </section>
+
+  <!-- STEP 3: timing -->
+  <section class="step" data-step="3" aria-labelledby="h3">
+    <p class="eyebrow" data-t="eyebrow">ابدأ مشروعك</p>
+    <h1 id="h3" data-t="q3">متى تريد البدء؟</h1>
+    <p class="sub" data-t="q3sub">حتى نرتّب وقت التواصل معك.</p>
+    <div class="opts" data-group="timing">
+      <button type="button" class="opt" data-v="t1"><span class="ic"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><span class="t" data-t="t1">في أقرب وقت</span></button>
+      <button type="button" class="opt" data-v="t2"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="t" data-t="t2">خلال شهر</span></button>
+      <button type="button" class="opt" data-v="t3"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="t" data-t="t3">خلال ٣ أشهر</span></button>
+      <button type="button" class="opt" data-v="t4"><span class="ic"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="t" data-t="t4">أستكشف الخيارات فقط</span></button>
+    </div>
+    <div class="nav"><button type="button" class="back" data-back><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span data-t="back">رجوع</span></button></div>
+  </section>
+
+  <!-- STEP 4: contact details -->
+  <section class="step" data-step="4" aria-labelledby="h4">
+    <p class="eyebrow" data-t="eyebrow">ابدأ مشروعك</p>
+    <h1 id="h4" data-t="q4">كيف نتواصل معك؟</h1>
+    <p class="sub" data-t="q4sub">خطوة أخيرة، ويتواصل معك فريقنا.</p>
+    <form class="form" id="leadForm" novalidate>
+      <div class="field"><label for="fName" data-t="name">الاسم</label><input id="fName" name="name" type="text" autocomplete="name" required maxlength="80" data-ph="namePh" placeholder="اسمك"></div>
+      <div class="field"><label for="fPhone" data-t="phone">رقم الواتساب</label><input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="+971" dir="ltr"></div>
+      <div class="field"><label for="fEmirate" data-t="emirate">الإمارة</label>
+        <select id="fEmirate" name="emirate">
+          <option value="" data-t="emSel">اختر</option>
+          <option data-t="em1">أبوظبي</option><option data-t="em2">دبي</option><option data-t="em3">الشارقة</option><option data-t="em4">عجمان</option>
+          <option data-t="em5">أم القيوين</option><option data-t="em6">رأس الخيمة</option><option data-t="em7">الفجيرة</option><option data-t="em8">خارج الإمارات</option>
+        </select></div>
+      <div class="field"><label for="fCompany" data-t="company">اسم الشركة (اختياري)</label><input id="fCompany" name="company" type="text" autocomplete="organization" maxlength="100" data-ph="companyPh" placeholder="اسم شركتك"></div>
+      <div class="field full"><label for="fMsg" data-t="msg">أخبرنا أكثر (اختياري)</label><textarea id="fMsg" name="message" maxlength="1500" data-ph="msgPh" placeholder="بضعة أسطر عن مشكلتك أو فكرتك"></textarea></div>
+      <div class="hp" aria-hidden="true"><label for="fWeb">Website</label><input id="fWeb" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <label class="consent full"><input type="checkbox" id="fConsent" required><span><span data-t="consent">أوافق على تواصل سايبر إكسبرت معي بخصوص طلبي، وتُستخدم بياناتي فقط للرد عليّ.</span> <a href="#" id="privacyLink" data-t="privacy">سياسة الخصوصية</a></span></label>
+      <p class="err full" id="err" role="alert"></p>
+      <div class="full"><button class="send" type="submit" id="sendBtn"><span data-t="send">أرسل الطلب</span></button></div>
+    </form>
+    <div class="nav"><button type="button" class="back" data-back><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span data-t="back">رجوع</span></button></div>
+  </section>
+
+  <!-- DONE -->
+  <section class="step done" data-step="5" aria-labelledby="h5">
+    <div class="badge"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h1 id="h5" data-t="doneH">تم استلام طلبك</h1>
+    <p class="sub" data-t="doneP">شكراً لك. سيتواصل معك فريق سايبر إكسبرت قريباً على رقمك.</p>
+    <a class="ghost" id="waBtn" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg><span data-t="doneWa">تحدّث معنا على واتساب الآن</span></a>
+    <a class="home" href="/" data-t="home">العودة إلى الصفحة الرئيسية</a>
+  </section>
+</main>
+
+<dialog id="privacy" aria-labelledby="pvH">
+  <h3 id="pvH" data-t="pvH">سياسة الخصوصية</h3>
+  <p data-t="pv1">نجمع فقط ما تختار إرساله: اسمك ورقمك وإمارتك وتفاصيل طلبك.</p>
+  <p data-t="pv2">نستخدمها للرد عليك وإعداد العروض وتقديم الخدمة التي تطلبها. لا نبيع بياناتك، ولا نشاركها إلا مع مزوّدي التقنية اللازمين لتشغيل الخدمة أو عندما يطلب القانون ذلك.</p>
+  <p data-t="pv3">يمكنك في أي وقت أن تطلب الاطلاع على بياناتك أو تصحيحها أو حذفها عبر واتساب أو البريد info@cyberxpert.ae.</p>
+  <button class="close" type="button" id="pvClose" data-t="close">إغلاق</button>
+</dialog>
+
+<script>
+(function(){
+  const T = {
+    ar:{ brand:"سايبر اكسبرت", place:"أبوظبي · الإمارات", homeShort:"الرئيسية", eyebrow:"ابدأ مشروعك",
+      q1:"ما المشكلة التي تريد حلّها؟", q1sub:"اختر الأقرب لوضعك، ونحن نقترح الحل المناسب.",
+      p1:"العملاء لا يجدونني على الإنترنت", p2:"رسائل وحجوزات العملاء تضيع أو تتأخر", p3:"أعمال يدوية متكررة تأخذ وقت فريقي", p4:"أحتاج تطبيقاً لعملائي أو لفريقي", p5:"مبيعاتي من الإنترنت أقل مما أريد", p6:"شيء آخر",
+      q2:"ما نوع نشاطك؟", q2sub:"حتى نفهم طبيعة عملك وعملائك.",
+      s1:"عيادة أو مركز طبي", s2:"مطعم أو مقهى", s3:"عقارات", s4:"صالون أو تجميل", s5:"متجر أو تجارة إلكترونية", s6:"مصنع أو صناعة", s7:"شركة خدمات", s8:"نشاط آخر",
+      q3:"متى تريد البدء؟", q3sub:"حتى نرتّب وقت التواصل معك.", t1:"في أقرب وقت", t2:"خلال شهر", t3:"خلال ٣ أشهر", t4:"أستكشف الخيارات فقط",
+      q4:"كيف نتواصل معك؟", q4sub:"خطوة أخيرة، ويتواصل معك فريقنا.",
+      name:"الاسم", namePh:"اسمك", phone:"رقم الواتساب", emirate:"الإمارة", emSel:"اختر",
+      em1:"أبوظبي", em2:"دبي", em3:"الشارقة", em4:"عجمان", em5:"أم القيوين", em6:"رأس الخيمة", em7:"الفجيرة", em8:"خارج الإمارات",
+      company:"اسم الشركة (اختياري)", companyPh:"اسم شركتك", msg:"أخبرنا أكثر (اختياري)", msgPh:"بضعة أسطر عن مشكلتك أو فكرتك",
+      consent:"أوافق على تواصل سايبر إكسبرت معي بخصوص طلبي، وتُستخدم بياناتي فقط للرد عليّ.", privacy:"سياسة الخصوصية",
+      send:"أرسل الطلب", back:"رجوع", step:"الخطوة {n} من 4",
+      errName:"يرجى كتابة اسمك.", errPhone:"يرجى كتابة رقم واتساب صحيح.", errConsent:"يرجى الموافقة على التواصل معك.", errSend:"تعذّر الإرسال، سنفتح لك واتساب لإكمال الطلب.",
+      doneH:"تم استلام طلبك", doneP:"شكراً لك. سيتواصل معك فريق سايبر إكسبرت قريباً على رقمك.", doneWa:"تحدّث معنا على واتساب الآن", home:"العودة إلى الصفحة الرئيسية",
+      pvH:"سياسة الخصوصية", pv1:"نجمع فقط ما تختار إرساله: اسمك ورقمك وإمارتك وتفاصيل طلبك.",
+      pv2:"نستخدمها للرد عليك وإعداد العروض وتقديم الخدمة التي تطلبها. لا نبيع بياناتك، ولا نشاركها إلا مع مزوّدي التقنية اللازمين لتشغيل الخدمة أو عندما يطلب القانون ذلك.",
+      pv3:"يمكنك في أي وقت أن تطلب الاطلاع على بياناتك أو تصحيحها أو حذفها عبر واتساب أو البريد info@cyberxpert.ae.", close:"إغلاق",
+      title:"ابدأ مشروعك | سايبر إكسبرت", lang:"English" },
+    en:{ brand:"Cyber Xpert", place:"Abu Dhabi · UAE", homeShort:"Home", eyebrow:"Start your project",
+      q1:"What problem do you want to solve?", q1sub:"Pick the closest one and we will suggest the right solution.",
+      p1:"Customers can't find me online", p2:"Customer messages and bookings get lost or delayed", p3:"Repetitive manual work takes my team's time", p4:"I need an app for my customers or team", p5:"My online sales are lower than I want", p6:"Something else",
+      q2:"What kind of business do you run?", q2sub:"So we understand your work and your customers.",
+      s1:"Clinic or medical centre", s2:"Restaurant or café", s3:"Real estate", s4:"Salon or beauty", s5:"Shop or e-commerce", s6:"Factory or industry", s7:"Services company", s8:"Other",
+      q3:"When do you want to start?", q3sub:"So we can plan when to reach you.", t1:"As soon as possible", t2:"Within a month", t3:"Within 3 months", t4:"Just exploring options",
+      q4:"How can we reach you?", q4sub:"Last step, then our team will contact you.",
+      name:"Name", namePh:"Your name", phone:"WhatsApp number", emirate:"Emirate", emSel:"Select",
+      em1:"Abu Dhabi", em2:"Dubai", em3:"Sharjah", em4:"Ajman", em5:"Umm Al Quwain", em6:"Ras Al Khaimah", em7:"Fujairah", em8:"Outside the UAE",
+      company:"Company (optional)", companyPh:"Your company name", msg:"Tell us more (optional)", msgPh:"A few lines about your problem or idea",
+      consent:"I agree that Cyber Xpert may contact me about my request, and my details are used only to reply to me.", privacy:"Privacy Policy",
+      send:"Send request", back:"Back", step:"Step {n} of 4",
+      errName:"Please add your name.", errPhone:"Please add a valid WhatsApp number.", errConsent:"Please agree to be contacted.", errSend:"Couldn't send, we'll open WhatsApp so you can finish your request.",
+      doneH:"We received your request", doneP:"Thank you. The Cyber Xpert team will contact you soon on your number.", doneWa:"Chat with us on WhatsApp now", home:"Back to the home page",
+      pvH:"Privacy Policy", pv1:"We only collect what you choose to send: your name, number, emirate and request details.",
+      pv2:"We use them to reply to you, prepare proposals and deliver the service you ask for. We never sell your data, and share it only with the technology providers needed to run the service, or when the law requires it.",
+      pv3:"You can ask at any time to see, correct or delete your data via WhatsApp or info@cyberxpert.ae.", close:"Close",
+      title:"Start your project | Cyber Xpert", lang:"العربية" }
+  };
+  /* Arabic labels written to the lead sheet (same values as its dropdowns) */
+  const SHEET = { svc:{ websites:"مواقع إلكترونية", system:"منظومة متطورة", automation:"أتمتة", apps:"تطبيقات", other:"شيء آخر" } };
+
+  const $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s));
+  const html = document.documentElement;
+  let lang = 'ar';
+  try{ const q = new URLSearchParams(location.search).get('lang'); const s = localStorage.getItem('cyberxpert_lang'); lang = (q==='en'||q==='ar') ? q : (s==='en'||s==='ar') ? s : 'ar'; }catch(e){}
+  const tt = k => T[lang][k] || k;
+
+  function applyLang(){
+    html.lang = lang; html.dir = lang==='ar' ? 'rtl' : 'ltr';
+    document.title = tt('title');
+    $$('[data-t]').forEach(el => el.textContent = tt(el.dataset.t));
+    $$('[data-ph]').forEach(el => el.placeholder = tt(el.dataset.ph));
+    $('#langBtn').textContent = tt('lang');
+    setProgress();
+  }
+  $('#langBtn').addEventListener('click', () => { lang = lang==='ar' ? 'en' : 'ar'; try{ localStorage.setItem('cyberxpert_lang', lang); }catch(e){} applyLang(); });
+
+  const answers = {};
+  let step = 1;
+  function setProgress(){
+    const shown = Math.min(step,4);
+    $('#barFill').style.width = (shown*25) + '%';
+    $('#count').textContent = tt('step').replace('{n}', shown);
+    $('#progress').style.visibility = step>4 ? 'hidden' : 'visible';
+  }
+  function go(n){
+    step = n;
+    $$('.step').forEach(s => s.classList.toggle('on', +s.dataset.step === n));
+    setProgress();
+    window.scrollTo({ top:0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    const h = document.querySelector('.step.on h1'); if(h){ h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); }
+  }
+  $$('.opts').forEach(group => {
+    group.addEventListener('click', e => {
+      const b = e.target.closest('.opt'); if(!b) return;
+      group.querySelectorAll('.opt').forEach(o => o.setAttribute('aria-pressed', o===b ? 'true' : 'false'));
+      answers[group.dataset.group] = b;
+      setTimeout(() => go(step+1), 220);
+    });
+  });
+  $$('[data-back]').forEach(b => b.addEventListener('click', () => go(Math.max(1, step-1))));
+
+  const dlg = $('#privacy');
+  $('#privacyLink').addEventListener('click', e => { e.preventDefault(); dlg.showModal ? dlg.showModal() : dlg.setAttribute('open',''); });
+  $('#pvClose').addEventListener('click', () => dlg.close ? dlg.close() : dlg.removeAttribute('open'));
+
+  const ar = k => T.ar[k];
+  function lead(f){
+    const p = answers.problem, s = answers.sector, t = answers.timing;
+    const params = new URLSearchParams(location.search);
+    const src = (params.get('utm_source') || params.get('src') || '').toLowerCase();
+    const SRC = { instagram:"إنستغرام", ig:"إنستغرام", tiktok:"تيك توك", facebook:"فيسبوك", fb:"فيسبوك", google:"Google", whatsapp:"واتساب" };
+    return {
+      date: new Date().toISOString(),
+      name: f.name.value.trim(), phone: f.phone.value.trim(),
+      emirate: f.emirate.selectedIndex > 0 ? T.ar['em'+f.emirate.selectedIndex] : "",
+      source: SRC[src] || "الموقع",
+      service: p ? SHEET.svc[p.dataset.svc] : "",
+      status: "مهتم جديد",
+      company: f.company.value.trim(),
+      details: [p ? "المشكلة: "+ar(p.dataset.v) : "", s ? "النشاط: "+ar(s.dataset.v) : "", t ? "البدء: "+ar(t.dataset.v) : "", f.message.value.trim() ? "ملاحظة: "+f.message.value.trim() : ""].filter(Boolean).join(" | "),
+      lang: lang==='ar' ? "عربي" : "English",
+      utm: params.toString()
+    };
+  }
+  function waText(L){
+    return lang==='ar'
+      ? ["مرحباً سايبر إكسبرت،", "الاسم: "+L.name, "الرقم: "+L.phone, L.emirate ? "الإمارة: "+L.emirate : "", L.company ? "الشركة: "+L.company : "", L.details].filter(Boolean).join("\n")
+      : ["Hi Cyber Xpert,", "Name: "+L.name, "Number: "+L.phone, L.emirate ? "Emirate: "+T.en['em'+document.getElementById('fEmirate').selectedIndex] : "", L.company ? "Company: "+L.company : "",
+         [answers.problem ? "Problem: "+T.en[answers.problem.dataset.v] : "", answers.sector ? "Business: "+T.en[answers.sector.dataset.v] : "", answers.timing ? "Start: "+T.en[answers.timing.dataset.v] : ""].filter(Boolean).join(" | ")].filter(Boolean).join("\n");
+  }
+  const waLink = txt => 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(txt);
+
+  $('#leadForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target, err = $('#err');
+    if(f.website.value) return;                       /* honeypot */
+    $$('.field').forEach(x => x.classList.remove('bad'));
+    if(!f.name.value.trim()){ err.textContent = tt('errName'); f.name.parentNode.classList.add('bad'); f.name.focus(); return; }
+    if(!/^\+?[0-9\s-]{7,20}$/.test(f.phone.value.trim())){ err.textContent = tt('errPhone'); f.phone.parentNode.classList.add('bad'); f.phone.focus(); return; }
+    if(!$('#fConsent').checked){ err.textContent = tt('errConsent'); $('#fConsent').focus(); return; }
+    err.textContent = '';
+    const L = lead(f), text = waText(L);
+    $('#waBtn').href = waLink(text);
+    if(window.fbq) fbq('track','Lead');
+    if(!CONFIG.leadEndpoint){ window.open(waLink(text), '_blank', 'noopener'); go(5); return; }
+    const btn = $('#sendBtn'); btn.disabled = true;
+    fetch(CONFIG.leadEndpoint, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: JSON.stringify(L) })
+      .then(r => { if(!r.ok) throw 0; go(5); })
+      .catch(() => { err.textContent = tt('errSend'); window.open(waLink(text), '_blank', 'noopener'); btn.disabled = false; });
+  });
+
+  applyLang();
+})();
+</script>
+</body>
+</html>
