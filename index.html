@@ -883,6 +883,12 @@ dialog#privacyDialog::backdrop{ background:rgba(11,11,12,0.7); }
 header.scrolled .lang-toggle, header.scrolled .hdr-login-icon{ color:#fff !important; background:rgba(255,255,255,.08) !important; }
 @media (prefers-reduced-motion: reduce){ .hero-ctas .btn-primary::before, .hdr-start::before{ animation:none; } }
 
+
+/* ---------- Nav: gold dot follows the current section ---------- */
+.nav-desktop a[href^="#"]:not([href="#"]){ position:relative; }
+.nav-desktop a[href^="#"]:not([href="#"])::before{ content:""; position:absolute; top:50%; inset-inline-start:-12px; width:6px; height:6px; margin-top:-3px; border-radius:50%; background:#D9AE45; box-shadow:0 0 0 3px rgba(217,174,69,.18), 0 0 10px rgba(245,215,138,.9); opacity:0; transform:scale(.3); transition:opacity .35s ease, transform .35s cubic-bezier(.2,.8,.2,1); }
+.nav-desktop a.is-current{ opacity:1; font-weight:700; }
+.nav-desktop a.is-current[href^="#"]:not([href="#"])::before{ opacity:1; transform:scale(1); }
 </style>
 <!-- Meta Pixel Code — loads ONLY after the visitor accepts (PDPL consent) | يعمل فقط بعد موافقة الزائر -->
 <script>
@@ -1723,6 +1729,20 @@ const UI_EN = { "form.error": "Please add your name and a few project details." 
     if(window.fbq) fbq('track', 'Lead');  /* contact form sent */
     window.open('https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(lines.filter(Boolean).join('\n')), '_blank', 'noopener');
   });
+})();
+</script>
+
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.nav-desktop a[href^="#"]')).filter(function(a){return a.getAttribute('href').length>1;});
+  var map={}; links.forEach(function(a){ var sec=document.querySelector(a.getAttribute('href')); if(sec) map[sec.id]=a; });
+  if(!('IntersectionObserver' in window)) return;
+  var current=null;
+  function set(id){ if(current===id) return; current=id; links.forEach(function(a){ a.classList.toggle('is-current', map[id]===a); }); }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ set(map[e.target.id]?e.target.id:null); } });
+  },{ rootMargin:'-45% 0px -50% 0px' });
+  document.querySelectorAll('section[id]').forEach(function(sec){ io.observe(sec); });
 })();
 </script>
 </body>
