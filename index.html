@@ -215,10 +215,11 @@ const CONFIG = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type":"Question","name":"What does the advanced system do for my business?","acceptedAnswer":{"@type":"Answer","text":"It answers your customers on WhatsApp and Instagram around the clock, books appointments, sends payment links and passes confirmed orders to your team, in Arabic and English."}},
+    {"@type":"Question","name":"What does the advanced system do for my business?","acceptedAnswer":{"@type":"Answer","text":"It answers your customers on WhatsApp and Instagram around the clock, books appointments, sends payment links and passes confirmed orders to your team. It works in Arabic and English and is set up on your own products, prices and policies."}},
+    {"@type":"Question","name":"How much does a project cost?","acceptedAnswer":{"@type":"Answer","text":"It depends on the size of the project and what you need. We first understand your problem, then give you a clear written quote before we start."}},
     {"@type":"Question","name":"How long does a project take?","acceptedAnswer":{"@type":"Answer","text":"A ready advanced system can be live within days. Apps and custom systems usually take one to four months depending on scope, and you get a clear timeline before we start."}},
     {"@type":"Question","name":"Do you build iOS and Android apps?","acceptedAnswer":{"@type":"Answer","text":"Yes. We build apps for iOS and Android with the control panel behind them, and we handle publishing on the App Store and Google Play."}},
-    {"@type":"Question","name":"Does the system speak Arabic?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every system we deliver works in Arabic and English and is set up on your own products, prices and policies."}},
+    {"@type":"Question","name":"Is my data and my customers' data safe?","acceptedAnswer":{"@type":"Answer","text":"We handle your data in line with the UAE Personal Data Protection Law, use it only to run your project and never share it with any other party."}},
     {"@type":"Question","name":"What happens after launch?","acceptedAnswer":{"@type":"Answer","text":"We stay with you: monitoring, updates and new features under an ongoing support plan, with a direct line to the team that built your project."}}
   ]
 }
@@ -1227,23 +1228,27 @@ document.addEventListener('click', function(e){
     <div class="faq-list reveal" id="faqList">
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false"><h3 data-i18n="faq.q1">What does the advanced system do for my business?</h3><span class="plus"></span></button>
-        <div class="faq-a"><p data-i18n="faq.a1">It answers your customers on WhatsApp and Instagram around the clock, books appointments, sends payment links and passes confirmed orders to your team, in Arabic and English.</p></div>
+        <div class="faq-a"><p data-i18n="faq.a1">It answers your customers on WhatsApp and Instagram around the clock, books appointments, sends payment links and passes confirmed orders to your team. It works in Arabic and English and is set up on your own products, prices and policies.</p></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" type="button" aria-expanded="false"><h3 data-i18n="faq.q2">How long does a project take?</h3><span class="plus"></span></button>
-        <div class="faq-a"><p data-i18n="faq.a2">A ready advanced system can be live within days. Apps and custom systems usually take one to four months depending on scope, and you get a clear timeline before we start.</p></div>
+        <button class="faq-q" type="button" aria-expanded="false"><h3 data-i18n="faq.q2">How much does a project cost?</h3><span class="plus"></span></button>
+        <div class="faq-a"><p data-i18n="faq.a2">It depends on the size of the project and what you need. We first understand your problem, then give you a clear written quote before we start.</p></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" type="button" aria-expanded="false"><h3 data-i18n="faq.q3">Do you build iOS and Android apps?</h3><span class="plus"></span></button>
-        <div class="faq-a"><p data-i18n="faq.a3">Yes. We build apps for iOS and Android with the control panel behind them, and we handle publishing on the App Store and Google Play.</p></div>
+        <button class="faq-q" type="button" aria-expanded="false"><h3 data-i18n="faq.q3">How long does a project take?</h3><span class="plus"></span></button>
+        <div class="faq-a"><p data-i18n="faq.a3">A ready advanced system can be live within days. Apps and custom systems usually take one to four months depending on scope, and you get a clear timeline before we start.</p></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" type="button" aria-expanded="false"><h3 data-i18n="faq.q4">Does the system speak Arabic?</h3><span class="plus"></span></button>
-        <div class="faq-a"><p data-i18n="faq.a4">Yes. Every system we deliver works in Arabic and English and is set up on your own products, prices and policies.</p></div>
+        <button class="faq-q" type="button" aria-expanded="false"><h3 data-i18n="faq.q4">Do you build iOS and Android apps?</h3><span class="plus"></span></button>
+        <div class="faq-a"><p data-i18n="faq.a4">Yes. We build apps for iOS and Android with the control panel behind them, and we handle publishing on the App Store and Google Play.</p></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" type="button" aria-expanded="false"><h3 data-i18n="faq.q5">What happens after launch?</h3><span class="plus"></span></button>
-        <div class="faq-a"><p data-i18n="faq.a5">We stay with you: monitoring, updates and new features under an ongoing support plan, with a direct line to the team that built your project.</p></div>
+        <button class="faq-q" type="button" aria-expanded="false"><h3 data-i18n="faq.q5">Is my data and my customers' data safe?</h3><span class="plus"></span></button>
+        <div class="faq-a"><p data-i18n="faq.a5">We handle your data in line with the UAE Personal Data Protection Law, use it only to run your project and never share it with any other party.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false"><h3 data-i18n="faq.q6">What happens after launch?</h3><span class="plus"></span></button>
+        <div class="faq-a"><p data-i18n="faq.a6">We stay with you: monitoring, updates and new features under an ongoing support plan, with a direct line to the team that built your project.</p></div>
       </div>
     </div>
   </div>
@@ -1515,15 +1520,17 @@ const I18N_AR = {
   "faq.eyebrow": "أسئلة",
   "faq.h2": "الأسئلة الشائعة",
   "faq.q1": "ما الذي تقدمه المنظومة المتطورة لشركتي؟",
-  "faq.a1": "ترد على عملائك في واتساب وانستقرام على مدار الساعة، وتحجز المواعيد، وترسل روابط الدفع، وتحوّل الطلبات المؤكدة إلى فريقك، بالعربية والإنجليزية.",
-  "faq.q2": "كم يستغرق تنفيذ المشروع؟",
-  "faq.a2": "المنظومة الجاهزة تعمل خلال أيام. أما التطبيقات والأنظمة المخصصة فتستغرق عادة من شهر إلى أربعة أشهر حسب حجم المشروع، ونحدد لك جدولاً واضحاً قبل البدء.",
-  "faq.q3": "هل تطورون تطبيقات iOS وأندرويد؟",
-  "faq.a3": "نعم. نطور تطبيقات iOS وأندرويد مع لوحة التحكم الخاصة بها، ونتولى نشرها على آب ستور وجوجل بلاي.",
-  "faq.q4": "هل تتحدث المنظومة العربية؟",
-  "faq.a4": "نعم. كل منظومة نسلّمها تعمل بالعربية والإنجليزية، ونجهّزها على منتجاتك وأسعارك وسياساتك.",
-  "faq.q5": "ماذا يحدث بعد الإطلاق؟",
-  "faq.a5": "نبقى معك: متابعة وتحديثات وميزات جديدة ضمن خطة دعم مستمرة، مع تواصل مباشر مع الفريق الذي بنى مشروعك.",
+  "faq.a1": "ترد على عملائك في واتساب وانستقرام على مدار الساعة، وتحجز المواعيد، وترسل روابط الدفع، وتحوّل الطلبات المؤكدة إلى فريقك. وتعمل بالعربية والإنجليزية، ونجهّزها على منتجاتك وأسعارك وسياساتك.",
+  "faq.q2": "كم تكلفة المشروع؟",
+  "faq.a2": "تختلف التكلفة حسب حجم المشروع واحتياجك. نفهم مشكلتك أولاً، ثم نعطيك عرضاً واضحاً ومكتوباً قبل البدء.",
+  "faq.q3": "كم يستغرق تنفيذ المشروع؟",
+  "faq.a3": "المنظومة الجاهزة تعمل خلال أيام. أما التطبيقات والأنظمة المخصصة فتستغرق عادة من شهر إلى أربعة أشهر حسب حجم المشروع، ونحدد لك جدولاً واضحاً قبل البدء.",
+  "faq.q4": "هل تطورون تطبيقات iOS وأندرويد؟",
+  "faq.a4": "نعم. نطور تطبيقات iOS وأندرويد مع لوحة التحكم الخاصة بها، ونتولى نشرها على آب ستور وجوجل بلاي.",
+  "faq.q5": "هل بياناتي وبيانات عملائي آمنة؟",
+  "faq.a5": "نتعامل مع بياناتك وفق قانون حماية البيانات الشخصية في الإمارات، ولا نستخدمها إلا لتشغيل مشروعك، ولا نشاركها مع أي جهة أخرى.",
+  "faq.q6": "ماذا يحدث بعد الإطلاق؟",
+  "faq.a6": "نبقى معك: متابعة وتحديثات وميزات جديدة ضمن خطة دعم مستمرة، مع تواصل مباشر مع الفريق الذي بنى مشروعك.",
 
   "contact.eyebrow": "لنتحدث",
   "contact.h2": "أخبرنا ماذا<br>تريد أن تبني",
