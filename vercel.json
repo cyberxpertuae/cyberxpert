@@ -10,22 +10,6 @@
       "destination": "/index.html"
     },
     {
-      "source": "/yasmeen/EN",
-      "destination": "/yasmeen/index.html"
-    },
-    {
-      "source": "/yasmeen/AR",
-      "destination": "/yasmeen/index.html"
-    },
-    {
-      "source": "/yasmeen/en",
-      "destination": "/yasmeen/index.html"
-    },
-    {
-      "source": "/yasmeen/ar",
-      "destination": "/yasmeen/index.html"
-    },
-    {
       "source": "/start",
       "destination": "/start.html"
     },
@@ -76,6 +60,23 @@
           "value": "public, max-age=31536000, immutable"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/yasmeen",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/yasmeen/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/YASMEEN/:path*",
+      "destination": "/",
+      "permanent": false
     }
   ]
 }
