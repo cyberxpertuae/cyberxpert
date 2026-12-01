@@ -10,6 +10,22 @@
       "destination": "/index.html"
     },
     {
+      "source": "/yasmeen/EN",
+      "destination": "/yasmeen/index.html"
+    },
+    {
+      "source": "/yasmeen/AR",
+      "destination": "/yasmeen/index.html"
+    },
+    {
+      "source": "/yasmeen/en",
+      "destination": "/yasmeen/index.html"
+    },
+    {
+      "source": "/yasmeen/ar",
+      "destination": "/yasmeen/index.html"
+    },
+    {
       "source": "/start",
       "destination": "/start.html"
     },
@@ -48,7 +64,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.facebook.com https://*.facebook.com; connect-src 'self' https://www.facebook.com https://*.facebook.com https://script.google.com https://script.googleusercontent.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.facebook.com https://*.facebook.com; connect-src 'self' https://www.facebook.com https://*.facebook.com https://script.google.com https://script.googleusercontent.com; frame-src https://maps.google.com https://www.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
         }
       ]
     },
