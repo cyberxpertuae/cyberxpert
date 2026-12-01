@@ -1,16 +1,47 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
-    { "source": "/en", "destination": "/index.html" },
-    { "source": "/ar", "destination": "/index.html" },
-    { "source": "/services", "destination": "https://cyberxpert-services.vercel.app/" },
-    { "source": "/services/", "destination": "https://cyberxpert-services.vercel.app/" }
+    {
+      "source": "/en",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/ar",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/yasmeen/ar",
+      "destination": "/yasmeen/index.html"
+    },
+    {
+      "source": "/yasmeen/en",
+      "destination": "/yasmeen/index.html"
+    },
+    {
+      "source": "/yasmeen/AR",
+      "destination": "/yasmeen/index.html"
+    },
+    {
+      "source": "/yasmeen/EN",
+      "destination": "/yasmeen/index.html"
+    },
+    {
+      "source": "/services",
+      "destination": "https://cyberxpert-services.vercel.app/"
+    },
+    {
+      "source": "/services/",
+      "destination": "https://cyberxpert-services.vercel.app/"
+    }
   ],
   "headers": [
     {
       "source": "/assets/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     }
   ]
