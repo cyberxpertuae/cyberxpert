@@ -1069,12 +1069,26 @@ window.cxLoadPixel = function(){
   'https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', '1439602994512402');
   fbq('track', 'PageView');
+  window.cxLoadGA();
+};
+/* Google Analytics 4 — also loads ONLY after the visitor accepts | يعمل فقط بعد الموافقة */
+window.cxLoadGA = function(){
+  if(window.gtag) return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){ dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', 'G-GGLM2GP3YX');
+  var s=document.createElement('script'); s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id=G-GGLM2GP3YX';
+  document.head.appendChild(s);
 };
 (function(){ try{ if(localStorage.getItem('cx_consent')==='yes') window.cxLoadPixel(); }catch(e){} })();
-/* a tap on any WhatsApp button counts as a Contact (only if the pixel is on) */
+/* a tap on any WhatsApp or call button counts as a Contact / lead (only if tracking is on) */
 document.addEventListener('click', function(e){
-  var a = e.target.closest && e.target.closest('a[href*="wa.me"]');
-  if(a && window.fbq) fbq('track', 'Contact');
+  var a = e.target.closest && e.target.closest('a[href*="wa.me"], a[href^="tel:"], a.js-phone');
+  if(!a) return;
+  var kind = (a.href||'').indexOf('wa.me')>-1 ? 'whatsapp' : 'call';
+  if(window.fbq) fbq('track', 'Contact');
+  if(window.gtag) gtag('event', 'generate_lead', { method: kind });
 }, true);
 </script>
 <!-- End Meta Pixel Code -->
@@ -1314,7 +1328,7 @@ document.addEventListener('click', function(e){
 
 <!-- ================= PRIVACY NOTICE ================= -->
 <div class="consent" id="consentBar" role="region" aria-label="Cookies" hidden>
-  <p data-i18n="consent.text">We use the Meta Pixel to measure visits and show our ads to people who visited. Do you agree?</p>
+  <p data-i18n="consent.text">We use Google Analytics and the Meta Pixel to measure visits and show our ads to people who visited. Do you agree?</p>
   <div class="c-actions">
     <button type="button" class="c-yes" id="consentYes" data-i18n="consent.yes">Accept</button>
     <button type="button" class="c-no" id="consentNo" data-i18n="consent.no">Decline</button>
@@ -1336,7 +1350,7 @@ document.addEventListener('click', function(e){
   <div class="privacy-inner">
     <button type="button" class="privacy-close" id="privacyClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <h3 id="privacyTitle" data-i18n="privacy.h">Privacy Policy</h3>
-    <p data-i18n="privacy.p1">We only collect what you choose to send us: your name, phone, email and project details when you contact us, plus basic usage data. This site uses the Meta Pixel to measure visits and to show our ads to people who visited, which means Meta receives information about your visit.</p>
+    <p data-i18n="privacy.p1">We only collect what you choose to send us: your name, phone, email and project details when you contact us, plus basic usage data. If you accept cookies, this site uses Google Analytics and the Meta Pixel to measure visits and to show our ads to people who visited, which means Google and Meta receive information about your visit.</p>
     <p data-i18n="privacy.p2">We use it to reply to you, prepare proposals and deliver the services you request. We never sell or rent your personal data, and share it only with providers that help us run our business, or when the law requires it.</p>
     <p data-i18n="privacy.p3">This site remembers your language choice in your browser. You can ask us at any time to see, correct or delete the data we hold about you using the contact details on this page.</p>
   </div>
@@ -1512,12 +1526,12 @@ const I18N_AR = {
 
   "footer.rights": "جميع الحقوق محفوظة.",
   "footer.privacy": "سياسة الخصوصية",
-  "consent.text": "نستخدم بكسل ميتا لقياس الزيارات وعرض إعلاناتنا لمن زار الموقع. هل توافق؟",
+  "consent.text": "نستخدم إحصاءات جوجل وبكسل ميتا لقياس الزيارات وعرض إعلاناتنا لمن زار الموقع. هل توافق؟",
   "consent.yes": "أوافق",
   "consent.no": "لا أوافق",
   "consent.more": "سياسة الخصوصية",
   "privacy.h": "سياسة الخصوصية",
-  "privacy.p1": "نجمع فقط ما تختار إرساله إلينا: اسمك وهاتفك وبريدك وتفاصيل مشروعك عند التواصل معنا، إضافة إلى بيانات استخدام أساسية. ويستخدم هذا الموقع بكسل ميتا لقياس الزيارات وعرض إعلاناتنا لمن زار الموقع، ما يعني أن ميتا تستلم معلومات عن زيارتك.",
+  "privacy.p1": "نجمع فقط ما تختار إرساله إلينا: اسمك وهاتفك وبريدك وتفاصيل مشروعك عند التواصل معنا، إضافة إلى بيانات استخدام أساسية. وعند موافقتك على ملفات تعريف الارتباط، يستخدم هذا الموقع إحصاءات جوجل وبكسل ميتا لقياس الزيارات وعرض إعلاناتنا لمن زار الموقع، ما يعني أن جوجل وميتا تستلمان معلومات عن زيارتك.",
   "privacy.p2": "نستخدمها للرد عليك وإعداد العروض وتقديم الخدمات التي تطلبها. لا نبيع بياناتك الشخصية ولا نؤجرها أبداً، ولا نشاركها إلا مع مزودي خدمات يساعدوننا في إدارة أعمالنا، أو عندما يتطلب القانون ذلك.",
   "privacy.p3": "يتذكر هذا الموقع اختيارك للغة داخل متصفحك. يمكنك أن تطلب منا في أي وقت الاطلاع على بياناتك أو تصحيحها أو حذفها عبر وسائل التواصل في هذه الصفحة.",
   "float.cta": "ابدأ مشروعك",

@@ -154,6 +154,14 @@ body{ color:var(--deep); min-height:100svh; background:linear-gradient(180deg, #
 :focus-visible{ outline-color:var(--gold-lo); }
 @media (prefers-reduced-motion: reduce){ .step{ animation:none; } .send::before{ animation:none; } .bar i{ transition:none; } }
 </style>
+<!-- Google Analytics 4 — loads ONLY if the visitor already accepted cookies on the home page | فقط بعد الموافقة -->
+<script>
+(function(){ try{ if(localStorage.getItem('cx_consent')!=='yes') return; }catch(e){ return; }
+  window.dataLayer = window.dataLayer || []; window.gtag = function(){ dataLayer.push(arguments); };
+  gtag('js', new Date()); gtag('config', 'G-GGLM2GP3YX');
+  var s=document.createElement('script'); s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id=G-GGLM2GP3YX'; document.head.appendChild(s);
+})();
+</script>
 </head>
 <body>
 
@@ -415,6 +423,7 @@ body{ color:var(--deep); min-height:100svh; background:linear-gradient(180deg, #
     const L = lead(f), text = waText(L);
     $('#waBtn').href = waLink(text);
     if(window.fbq) fbq('track','Lead');
+    if(window.gtag) gtag('event','generate_lead',{ method:'start_form' });
     if(!CONFIG.leadEndpoint){ window.open(waLink(text), '_blank', 'noopener'); go(5); return; }
     const btn = $('#sendBtn'); btn.disabled = true;
     fetch(CONFIG.leadEndpoint, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: JSON.stringify(L) })
