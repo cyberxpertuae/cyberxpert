@@ -355,6 +355,27 @@ body{ color:var(--deep); min-height:100svh; background:linear-gradient(180deg, #
   $('#privacyLink').addEventListener('click', e => { e.preventDefault(); dlg.showModal ? dlg.showModal() : dlg.setAttribute('open',''); });
   $('#pvClose').addEventListener('click', () => dlg.close ? dlg.close() : dlg.removeAttribute('open'));
 
+  /* --- visitor source (first page of the visit; kept for this tab) --- */
+  function cxSource(){
+    try{ var s=sessionStorage.getItem('cx_src'); if(s) return JSON.parse(s); }catch(e){}
+    var p=new URLSearchParams(location.search), u=(p.get('utm_source')||p.get('src')||'').toLowerCase(), m=(p.get('utm_medium')||'').toLowerCase(), r='';
+    try{ r=document.referrer ? new URL(document.referrer).hostname.toLowerCase() : ''; }catch(e){}
+    if(r===location.hostname.toLowerCase() || /(^|\.)cyberxpert\.ae$/.test(r)) r='';
+    var code='WEB', name='الموقع - مباشر';
+    if(p.get('gclid')||p.get('gbraid')||p.get('wbraid')||(/google/.test(u)&&/cpc|ppc|paid|ads/.test(m))){ code='WEB-ADS'; name='إعلان Google'; }
+    else if(/^(gbp|gmb|google_business|googlebusiness|maps)$/.test(u)){ code='WEB-GB'; name='Google Business'; }
+    else if(/google/.test(u)||/(^|\.)google\./.test(r)){ code='WEB-GG'; name='بحث Google'; }
+    else if(/instagram/.test(u)||u==='ig'||/(^|\.)instagram\.com$/.test(r)){ code='WEB-IG'; name='إنستغرام'; }
+    else if(/tiktok/.test(u)||u==='tt'||/(^|\.)tiktok\.com$/.test(r)){ code='WEB-TT'; name='تيك توك'; }
+    else if(/facebook/.test(u)||u==='fb'||p.get('fbclid')||/(^|\.)facebook\.com$/.test(r)){ code='WEB-FB'; name='فيسبوك'; }
+    else if(/bing|yahoo|duckduckgo|yandex/.test(u+' '+r)){ code='WEB-SE'; name='محرك بحث آخر'; }
+    else if(u||r){ code='WEB-OT'; name='أخرى: '+(u||r); }
+    var o={code:code, name:name, utm:p.toString(), ref:r};
+    try{ sessionStorage.setItem('cx_src', JSON.stringify(o)); }catch(e){}
+    return o;
+  }
+  
+  const CX_SRC = cxSource();
   const ar = k => T.ar[k];
   function lead(f){
     const p = answers.problem, s = answers.sector, t = answers.timing;
@@ -365,20 +386,20 @@ body{ color:var(--deep); min-height:100svh; background:linear-gradient(180deg, #
       date: new Date().toISOString(),
       name: f.name.value.trim(), phone: f.phone.value.trim(),
       emirate: f.emirate.selectedIndex > 0 ? T.ar['em'+f.emirate.selectedIndex] : "",
-      source: SRC[src] || "الموقع",
+      source: CX_SRC.name + " [" + CX_SRC.code + "]",
       service: p ? SHEET.svc[p.dataset.svc] : "",
       status: "مهتم جديد",
       company: f.company.value.trim(),
       details: [p ? "المشكلة: "+ar(p.dataset.v) : "", s ? "النشاط: "+ar(s.dataset.v) : "", t ? "البدء: "+ar(t.dataset.v) : "", f.message.value.trim() ? "ملاحظة: "+f.message.value.trim() : ""].filter(Boolean).join(" | "),
       lang: lang==='ar' ? "عربي" : "English",
-      utm: params.toString()
+      utm: [params.toString() || CX_SRC.utm, CX_SRC.ref ? "ref=" + CX_SRC.ref : ""].filter(Boolean).join(" | ")
     };
   }
   function waText(L){
     return lang==='ar'
-      ? ["مرحباً سايبر إكسبرت،", "الاسم: "+L.name, "الرقم: "+L.phone, L.emirate ? "الإمارة: "+L.emirate : "", L.company ? "الشركة: "+L.company : "", L.details].filter(Boolean).join("\n")
+      ? ["مرحباً سايبر إكسبرت،", "الاسم: "+L.name, "الرقم: "+L.phone, L.emirate ? "الإمارة: "+L.emirate : "", L.company ? "الشركة: "+L.company : "", L.details, "["+CX_SRC.code+"]"].filter(Boolean).join("\n")
       : ["Hi Cyber Xpert,", "Name: "+L.name, "Number: "+L.phone, L.emirate ? "Emirate: "+T.en['em'+document.getElementById('fEmirate').selectedIndex] : "", L.company ? "Company: "+L.company : "",
-         [answers.problem ? "Problem: "+T.en[answers.problem.dataset.v] : "", answers.sector ? "Business: "+T.en[answers.sector.dataset.v] : "", answers.timing ? "Start: "+T.en[answers.timing.dataset.v] : ""].filter(Boolean).join(" | ")].filter(Boolean).join("\n");
+         [answers.problem ? "Problem: "+T.en[answers.problem.dataset.v] : "", answers.sector ? "Business: "+T.en[answers.sector.dataset.v] : "", answers.timing ? "Start: "+T.en[answers.timing.dataset.v] : ""].filter(Boolean).join(" | ")].filter(Boolean).join("\n") + "\n[" + CX_SRC.code + "]";
   }
   const waLink = txt => 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(txt);
 

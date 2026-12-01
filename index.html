@@ -1550,6 +1550,27 @@ const UI_EN = { "form.error": "Please add your name, phone number and a few proj
   const t = key => (isAr() && I18N_AR[key] !== undefined) ? I18N_AR[key] : (EN[key] !== undefined ? EN[key] : (UI_EN[key] || key));
   const plain = s => { const d = document.createElement('div'); d.innerHTML = s; return d.textContent.trim(); };
 
+  /* --- visitor source (first page of the visit; kept for this tab) --- */
+  function cxSource(){
+    try{ var s=sessionStorage.getItem('cx_src'); if(s) return JSON.parse(s); }catch(e){}
+    var p=new URLSearchParams(location.search), u=(p.get('utm_source')||p.get('src')||'').toLowerCase(), m=(p.get('utm_medium')||'').toLowerCase(), r='';
+    try{ r=document.referrer ? new URL(document.referrer).hostname.toLowerCase() : ''; }catch(e){}
+    if(r===location.hostname.toLowerCase() || /(^|\.)cyberxpert\.ae$/.test(r)) r='';
+    var code='WEB', name='الموقع - مباشر';
+    if(p.get('gclid')||p.get('gbraid')||p.get('wbraid')||(/google/.test(u)&&/cpc|ppc|paid|ads/.test(m))){ code='WEB-ADS'; name='إعلان Google'; }
+    else if(/^(gbp|gmb|google_business|googlebusiness|maps)$/.test(u)){ code='WEB-GB'; name='Google Business'; }
+    else if(/google/.test(u)||/(^|\.)google\./.test(r)){ code='WEB-GG'; name='بحث Google'; }
+    else if(/instagram/.test(u)||u==='ig'||/(^|\.)instagram\.com$/.test(r)){ code='WEB-IG'; name='إنستغرام'; }
+    else if(/tiktok/.test(u)||u==='tt'||/(^|\.)tiktok\.com$/.test(r)){ code='WEB-TT'; name='تيك توك'; }
+    else if(/facebook/.test(u)||u==='fb'||p.get('fbclid')||/(^|\.)facebook\.com$/.test(r)){ code='WEB-FB'; name='فيسبوك'; }
+    else if(/bing|yahoo|duckduckgo|yandex/.test(u+' '+r)){ code='WEB-SE'; name='محرك بحث آخر'; }
+    else if(u||r){ code='WEB-OT'; name='أخرى: '+(u||r); }
+    var o={code:code, name:name, utm:p.toString(), ref:r};
+    try{ sessionStorage.setItem('cx_src', JSON.stringify(o)); }catch(e){}
+    return o;
+  }
+  
+  const CX_SRC = cxSource();
   /* --- WhatsApp links (pre-filled with the tapped item's name) --- */
   function waUrl(itemKey){
     const ar = isAr();
@@ -1560,6 +1581,7 @@ const UI_EN = { "form.error": "Please add your name, phone number and a few proj
     } else {
       msg = ar ? CONFIG.whatsappMessageAr : CONFIG.whatsappMessage;
     }
+    msg += ' [' + CX_SRC.code + ']';
     return 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(msg);
   }
   function refreshWa(){ $$('.js-wa').forEach(a => a.href = waUrl(a.dataset.waKey)); }
