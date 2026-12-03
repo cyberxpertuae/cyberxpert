@@ -42,7 +42,7 @@
     عنوان الموقع موجود في وسوم SEO بالأعلى: ابحث عن "cyberxpert.ae".
 
   LANGUAGE LINKS  /  روابط اللغة
-  - /ar  opens Arabic, /en opens English (folders ar/ and en/ redirect).
+  - /ar  opens Arabic, / is English. /en redirects (301) to / so Google sees no duplicate.
     Also works as ?lang=ar or #ar. The visitor's choice is remembered.
 ============================================================================
 -->
@@ -56,7 +56,7 @@
 <meta name="author" content="Cyber Xpert">
 <meta name="robots" content="index, follow">
 <link rel="canonical" id="canonicalLink" href="https://www.cyberxpert.ae/">
-<link rel="alternate" hreflang="en" href="https://www.cyberxpert.ae/en">
+<link rel="alternate" hreflang="en" href="https://www.cyberxpert.ae/">
 <link rel="alternate" hreflang="ar" href="https://www.cyberxpert.ae/ar">
 <link rel="alternate" hreflang="x-default" href="https://www.cyberxpert.ae/">
 
@@ -1732,7 +1732,9 @@ const UI_EN = { "form.error": "Please add your name, phone number and a few proj
     (function(){
       const base = CONFIG.siteUrl.replace(/\/+$/, '');
       const path = location.pathname.toLowerCase().replace(/\/+$/, '');
-      const self = /\/(ar|en)$/.test(path) ? base + '/' + path.split('/').pop() : base + '/';
+      // only two indexable URLs: / (English) and /ar (Arabic). No /en, no query strings.
+      const q = new URLSearchParams(location.search).get('lang');
+      const self = (/\/ar$/.test(path) || q === 'ar') ? base + '/ar' : base + '/';
       const c = document.getElementById('canonicalLink'); if(c) c.href = self;
       const o = document.getElementById('ogUrl');         if(o) o.content = self;
     })();
