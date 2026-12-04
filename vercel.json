@@ -73,21 +73,6 @@
       "source": "/ar/",
       "destination": "/ar",
       "permanent": true
-    },
-    {
-      "source": "/yasmeen",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/yasmeen/:path*",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/YASMEEN/:path*",
-      "destination": "/",
-      "permanent": false
     }
   ]
 }
