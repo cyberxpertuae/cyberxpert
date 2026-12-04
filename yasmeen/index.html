@@ -6,7 +6,7 @@
 <title>Maryam's Kitchen | Home-made Syrian Haurani Food — Ajman, Sharjah &amp; Dubai</title>
 <meta name="description" content="Home-made Syrian Haurani food: grape leaves (warak enab), mixed mahashi, kabsa, Jordanian mansaf, shish barak, kousa bi laban, butter chicken and fresh salads. Cooked to order, delivered to Ajman, Sharjah and Dubai, cash on delivery.">
 <meta name="keywords" content="home made food Ajman, home made food Sharjah, home food Dubai, Syrian food UAE, grape leaves Ajman, warak enab, stuffed vine leaves, mahashi, shish barak, Syrian kabsa, kousa bi laban, fattoush, tabbouleh, اكل بيتي عجمان, اكل بيتي الشارقة, اكل سوري بيتي دبي, ورق عنب, يالنجي, محاشي مشكلة, شيش برك, كبسة سورية, كوسا بلبن, فتوش, تبولة, اكل حوراني">
-<meta name="theme-color" content="#E3F1DC">
+<meta name="theme-color" content="#CFE6C3">
 <link rel="canonical" href="https://www.cyberxpert.ae/yasmeen/">
 <link rel="alternate" hreflang="en" href="https://www.cyberxpert.ae/yasmeen/en">
 <link rel="alternate" hreflang="ar" href="https://www.cyberxpert.ae/yasmeen/ar">
@@ -84,8 +84,8 @@ const CONFIG = {
   colors: {
     deep:     "#1F4A2C",  // الأخضر الغامق — خلفية الأقسام الغامقة
     deepSoft: "#2B5E3A",  // أفتح شوي من الغامق
-    sand:     "#F1F8EC",  // الخلفية الفاتحة
-    sandSoft: "#F8FCF5",  // أفتح من الفاتحة (للكروت)
+    sand:     "#E6F2DF",  // الخلفية الفاتحة
+    sandSoft: "#F1F8EC",  // أفتح من الفاتحة (للكروت)
     accent:   "#8DBF5B",  // أخضر ورق العنب — للزخارف والعناوين الصغيرة فقط
     ink:      "#1A2B1D"   // لون النص على الخلفية الفاتحة
   },
@@ -111,10 +111,10 @@ const CONFIG = {
   /* الأصناف: price بالدرهم أو null · unit: pc بالحبة · people حسب الأشخاص · portion طلب · meal وجبة
      opts = خيارات يختارها الزبون (price لكل إضافة، priceless = السعر يتأكد عالواتساب) */
   menu: [
-    { id:"warak-yalanji", cat:"grape", img:"dish1.jpg", price:1.5, unit:"pc", packs:[50,100],
+    { id:"warak-yalanji", cat:"grape", img:"dish1.jpg", price:3, unit:"pc", min:30, packs:[30,50,100], tiers:[{min:50,price:2}],
       en:"Grape leaves — Yalanji", ar:"ورق عنب يالنجي",
-      dEn:"Vine leaves stuffed with rice and vegetables, cooked in olive oil. Order by the piece or in packs of 50 and 100.",
-      dAr:"ورق عنب محشي بالرز والخضار، مطبوخ بزيت الزيتون. اطلبه بالحبة أو بباقات 50 و100." },
+      dEn:"Vine leaves stuffed with rice and vegetables, cooked in olive oil. Minimum 30 pieces, in steps of 10: under 50 pieces 3 AED each, 50 pieces and more 2 AED each.",
+      dAr:"ورق عنب محشي بالرز والخضار، مطبوخ بزيت الزيتون. أقل طلب 30 حبة، والزيادة كل 10 حبات: تحت الـ50 الحبة بـ3 دراهم، ومن 50 حبة وطالع الحبة بدرهمين." },
     { id:"mahashi-mix", cat:"mahashi", img:"dish4.jpg", price:null, unit:"portion",
       en:"Mixed mahashi", ar:"محاشي مشكلة",
       dEn:"Cabbage, red and green peppers, zucchini and eggplant, stuffed with rice and minced meat, with olive oil.",
@@ -355,7 +355,7 @@ p{margin:0}
 .add.done{background:var(--accent);color:var(--deep)}
 
 /* light-green theme: former dark areas become light green with dark green text */
-.dark,.hdr,.overlay,.drawer,.ncard,.fcta,.mchip i,.spec-i .circ{--deep:#E3F1DC;--deep-soft:#D2E9C8;--sand:#1F4A2C;--sand-soft:#2B5E3A;--accent:#3F7A25;--deep-rgb:227 241 220;--deep-soft-rgb:210 233 200;--sand-rgb:31 74 44;--sand-soft-rgb:43 94 58;--accent-rgb:63 122 37}
+.dark,.hdr,.overlay,.drawer,.ncard,.fcta,.mchip i,.spec-i .circ{--deep:#CFE6C3;--deep-soft:#BCDCAE;--sand:#1F4A2C;--sand-soft:#2B5E3A;--accent:#3F7A25;--deep-rgb:207 230 195;--deep-soft-rgb:188 220 174;--sand-rgb:31 74 44;--sand-soft-rgb:43 94 58;--accent-rgb:63 122 37}
 .hdr{background:linear-gradient(to bottom,rgba(255,255,255,.55),transparent)}
 .hero-bg::after{background:linear-gradient(to bottom,rgb(var(--deep-rgb) / 35%),rgb(var(--deep-rgb) / 0%) 40%,rgb(var(--deep-rgb) / 88%))}
 .hero .italic{font-size:1.5rem;color:var(--sand)}
@@ -632,7 +632,7 @@ footer{background:var(--sand);color:var(--ink);padding:96px 0 120px}
       <details class="rv"><summary><span data-i>How do I order?</span><i><svg class="ico"><use href="#i-plus"/></svg></i></summary><p data-i>Add dishes to your order, choose your emirate, day and time, then send everything to us on WhatsApp in one message. We reply to confirm.</p></details>
       <details class="rv"><summary><span data-i>Where do you deliver?</span><i><svg class="ico"><use href="#i-plus"/></svg></i></summary><p data-i>We deliver to Ajman, Sharjah and Dubai. The delivery fee depends on your emirate and is confirmed with your order.</p></details>
       <details class="rv"><summary><span data-i>How do I pay?</span><i><svg class="ico"><use href="#i-plus"/></svg></i></summary><p data-i>Cash on delivery. You pay when your food arrives.</p></details>
-      <details class="rv"><summary><span data-i>How are grape leaves priced?</span><i><svg class="ico"><use href="#i-plus"/></svg></i></summary><p data-i>By the piece, or in ready packs of 50 and 100 pieces. You can see the price on each card in the menu.</p></details>
+      <details class="rv"><summary><span data-i>How are grape leaves priced?</span><i><svg class="ico"><use href="#i-plus"/></svg></i></summary><p data-i>Minimum order is 30 pieces, then in steps of 10. Under 50 pieces it is 3 AED a piece; from 50 pieces and more it is 2 AED a piece.</p></details>
       <details class="rv"><summary><span data-i>How is kabsa priced?</span><i><svg class="ico"><use href="#i-plus"/></svg></i></summary><p data-i>Kabsa is priced by quantity and number of people. You can add carrot, onion, garlic or green pepper for 2 AED each. Tell us how many people and we confirm the price on WhatsApp.</p></details>
       <details class="rv"><summary><span data-i>Do I need to order in advance?</span><i><svg class="ico"><use href="#i-plus"/></svg></i></summary><p data-i>Everything is cooked fresh to order, so please tell us the day and time you need it when you order.</p></details>
     </div>
@@ -761,7 +761,7 @@ const I18N = {
   "How do I order?":"كيف بطلب؟","Add dishes to your order, choose your emirate, day and time, then send everything to us on WhatsApp in one message. We reply to confirm.":"ضيف الأصناف لطلبك، اختار الإمارة واليوم والوقت، وابعت كل شي عالواتساب برسالة وحدة. منرد عليك لنأكد.",
   "Where do you deliver?":"لوين بتوصلوا؟","We deliver to Ajman, Sharjah and Dubai. The delivery fee depends on your emirate and is confirmed with your order.":"منوصل لعجمان والشارقة ودبي. رسوم التوصيل حسب الإمارة ومنأكدها مع الطلب.",
   "How do I pay?":"كيف بدفع؟","Cash on delivery. You pay when your food arrives.":"كاش عند الاستلام. بتدفع لما يوصلك الأكل.",
-  "How are grape leaves priced?":"كيف سعر ورق العنب؟","By the piece, or in ready packs of 50 and 100 pieces. You can see the price on each card in the menu.":"بالحبة، أو بباقات جاهزة 50 و100 حبة. السعر مكتوب على كل صنف بالمنيو.",
+  "How are grape leaves priced?":"كيف سعر ورق العنب؟","Minimum order is 30 pieces, then in steps of 10. Under 50 pieces it is 3 AED a piece; from 50 pieces and more it is 2 AED a piece.":"أقل طلب 30 حبة، والزيادة كل 10 حبات. تحت الـ50 الحبة بـ3 دراهم، ومن 50 حبة وطالع الحبة بدرهمين.",
   "How is kabsa priced?":"كيف سعر الكبسة؟","Kabsa is priced by quantity and number of people. You can add carrot, onion, garlic or green pepper for 2 AED each. Tell us how many people and we confirm the price on WhatsApp.":"سعر الكبسة حسب الكمية وعدد الأشخاص، وفيك تزيد جزر أو بصل أو ثوم أو فليفلة خضرا بدرهمين لكل إضافة. قلّنا كم شخص ومنأكد لك السعر عالواتساب.",
   "Do I need to order in advance?":"لازم أطلب قبل بوقت؟","Everything is cooked fresh to order, so please tell us the day and time you need it when you order.":"كل شي بينطبخ طازة حسب الطلب، فقلّنا اليوم والوقت اللي بدك ياه فيه وقت تطلب.",
   "Let's talk food":"خلّينا نحكي أكل","Questions? Message us on WhatsApp or give us a call.":"عندك سؤال؟ ابعتلنا عالواتساب أو اتصل فينا.",
@@ -814,10 +814,13 @@ $$("[data-cfg-logo]").forEach(i=>{if(C.brand.logo){i.onerror=()=>i.remove();i.sr
 const money=n=>{const v=Number.isInteger(n)?n:n.toFixed(2).replace(/0$/,"");return lang==="ar"?`${v} ${C.currency.ar}`:`${v} ${C.currency.en}`};
 const unitName=(u,q)=>({pc:q===1?t("piece"):t("pieces"),people:t("people"),portion:q===1?t("portion"):t("portions"),meal:q===1?t("meal"):t("meals")}[u]||"");
 const stepOf=it=>it.unit==="pc"?10:1;
+const minOf=it=>it.min||stepOf(it);
+const unitPrice=(it,q)=>{let pr=it.price;(it.tiers||[]).forEach(tr=>{if(q>=tr.min)pr=tr.price});return pr};
+const priceFor=(it,q)=>it.price==null?null:unitPrice(it,q)*q;
 const defQty=it=>it.packs?it.packs[0]:(it.unit==="people"?4:1);
 const cat=id=>C.categories.find(c=>c.id===id);
 const item=id=>C.menu.find(m=>m.id===id);
-const priceLabel=it=>it.price!=null?`${money(it.price)} <small>/ ${unitName(it.unit,1)}</small>`:(it.noteEn?esc(L({en:it.noteEn,ar:it.noteAr})):t("Price on order"));
+const priceLabel=it=>it.price!=null?`${it.tiers?`${money(it.tiers[it.tiers.length-1].price)}–`:""}${money(it.price)} <small>/ ${unitName(it.unit,1)}</small>`:(it.noteEn?esc(L({en:it.noteEn,ar:it.noteAr})):t("Price on order"));
 
 /* --- state --- */
 const qty={},sel={};C.menu.forEach(m=>{qty[m.id]=defQty(m);sel[m.id]=[]});
@@ -826,7 +829,7 @@ const optsOf=(it,ids)=>{const os=optSet(it);return os?(ids||[]).map(i=>os.items.
 let cx={};try{cx=JSON.parse(store.get("yasmeen_cx")||"{}")||{}}catch(e){cx={}}
 function lineInfo(id){const it=item(id),q=cart[id],os=optsOf(it,cx[id]);
   const add=os.reduce((a,o)=>a+(o.price||0),0),frozen=os.some(o=>o.priceless);
-  const base=(it.price!=null&&!frozen)?it.price*q:null;
+  const base=(it.price!=null&&!frozen)?priceFor(it,q):null;
   return {it,q,os,add,base,names:os.map(o=>L(o)).join(lang==="ar"?"، ":", ")}}
 let cart={};try{cart=JSON.parse(store.get("yasmeen_cart")||"{}")||{}}catch(e){cart={}}
 Object.keys(cart).forEach(k=>{if(!item(k))delete cart[k]});
@@ -834,7 +837,7 @@ let filter="all";
 
 /* --- render menu --- */
 function ctrlHTML(it){
-  const packs=it.packs?`<div class="packs">${it.packs.map(p=>`<button class="pack${qty[it.id]===p?" on":""}" data-pack="${p}" data-id="${it.id}">${p} ${unitName("pc",p)} · ${money(p*it.price)}</button>`).join("")}</div>`:"";
+  const packs=it.packs?`<div class="packs">${it.packs.map(p=>`<button class="pack${qty[it.id]===p?" on":""}" data-pack="${p}" data-id="${it.id}">${p} ${unitName("pc",p)} · ${money(priceFor(it,p))}</button>`).join("")}</div>`:"";
   const os=optSet(it);
   const opts=os?`<div class="opts"><span class="label optl">${esc(L(os))}</span><div class="packs">${os.items.map(o=>`<button class="pack${sel[it.id].includes(o.id)?" on":""}" data-opt="${o.id}" data-id="${it.id}" aria-pressed="${sel[it.id].includes(o.id)}">${esc(L(o))}${o.price?` · +${money(o.price)}`:""}</button>`).join("")}</div><p class="note">${esc(L({en:os.noteEn,ar:os.noteAr}))}</p></div>`:"";
   return `<div class="ctrl">${packs}${opts}<div class="row-add">
@@ -976,14 +979,14 @@ function detect(){
 /* --- events (delegated) --- */
 document.addEventListener("click",e=>{
   const b=e.target.closest("button,a");if(!b)return;const d=b.dataset;
-  if(d.inc||d.dec){const id=d.inc||d.dec,it=item(id),s=stepOf(it);qty[id]=Math.max(s,qty[id]+(d.inc?s:-s));syncQty(id)}
+  if(d.inc||d.dec){const id=d.inc||d.dec,it=item(id),s=stepOf(it);qty[id]=Math.max(minOf(it),qty[id]+(d.inc?s:-s));syncQty(id)}
   else if(d.pack){qty[d.id]=+d.pack;syncQty(d.id)}
   else if(d.opt){const id=d.id,a=sel[id],k=a.indexOf(d.opt);if(k>-1)a.splice(k,1);else a.push(d.opt);
     $$(`[data-opt="${d.opt}"][data-id="${id}"]`).forEach(x=>{const on=a.includes(d.opt);x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)})}
   else if(d.add){const id=d.add;cart[id]=qty[id];cx[id]=[...sel[id]];save();renderCart();$$(`[data-add="${id}"]`).forEach(x=>{x.classList.add("done");x.querySelector("span").textContent=t("Added");setTimeout(()=>{x.classList.remove("done");x.querySelector("span").textContent=t("Add")},1400)})}
   else if(d.more){const p=$("#d-"+d.more),open=p.classList.toggle("clamp")===false;b.setAttribute("aria-expanded",open);b.querySelector("span").textContent=t(open?"View less":"View more")}
   else if(d.f){filter=d.f;$$("#filters .chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.f===filter));applyFilter()}
-  else if(d.cinc||d.cdec){const id=d.cinc||d.cdec,s=stepOf(item(id));cart[id]=cart[id]+(d.cinc?s:-s);if(cart[id]<s)delete cart[id];save();renderCart()}
+  else if(d.cinc||d.cdec){const id=d.cinc||d.cdec,s=stepOf(item(id));cart[id]=cart[id]+(d.cinc?s:-s);if(cart[id]<minOf(item(id)))delete cart[id];save();renderCart()}
   else if(d.rm){delete cart[d.rm];delete cx[d.rm];save();renderCart()}
   else if("openCart" in d){e.preventDefault();openCart()}
   else if("close" in d){closeCart()}
