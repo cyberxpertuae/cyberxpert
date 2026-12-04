@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Maryam's Kitchen | Home-made Syrian Haurani Food — Ajman, Sharjah &amp; Dubai</title>
-<meta name="description" content="Home-made Syrian Haurani food: grape leaves (warak enab), mixed mahashi, kabsa, Jordanian mansaf, shish barak, kousa bi laban, butter chicken and fresh salads. Cooked to order, delivered to Ajman, Sharjah and Dubai, cash on delivery.">
+<meta name="description" content="Home-made Syrian Haurani food: grape leaves (warak enab), meat and chicken kabsa trays and Jordanian mansaf. Cooked to order, delivered to Ajman, Sharjah and Dubai, cash on delivery.">
 <meta name="keywords" content="home made food Ajman, home made food Sharjah, home food Dubai, Syrian food UAE, grape leaves Ajman, warak enab, stuffed vine leaves, mahashi, shish barak, Syrian kabsa, kousa bi laban, fattoush, tabbouleh, اكل بيتي عجمان, اكل بيتي الشارقة, اكل سوري بيتي دبي, ورق عنب, يالنجي, محاشي مشكلة, شيش برك, كبسة سورية, كوسا بلبن, فتوش, تبولة, اكل حوراني">
-<meta name="theme-color" content="#CFE6C3">
+<meta name="theme-color" content="#93C47D">
 <link rel="canonical" href="https://www.cyberxpert.ae/yasmeen/">
 <link rel="alternate" hreflang="en" href="https://www.cyberxpert.ae/yasmeen/en">
 <link rel="alternate" hreflang="ar" href="https://www.cyberxpert.ae/yasmeen/ar">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Maryam's Kitchen">
 <meta property="og:title" content="مطبخ مريم | أكل حوراني بيتي">
-<meta property="og:description" content="ورق عنب، محاشي، كبسة، منسف أردني وشيش برك — اختار طلبك وابعته عالواتساب. توصيل عجمان والشارقة ودبي.">
+<meta property="og:description" content="ورق عنب، كبسة لحم ودجاج ومنسف أردني — اختار طلبك وابعته عالواتساب. توصيل عجمان والشارقة ودبي.">
 <meta property="og:image" content="https://www.cyberxpert.ae/yasmeen/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -100,12 +100,9 @@ const CONFIG = {
 
   // التصنيفات
   categories: [
-    { id: "grape",   en: "Grape Leaves",     ar: "ورق عنب" },
-    { id: "mahashi", en: "Mahashi",          ar: "محاشي" },
-    { id: "kabsa",   en: "Kabsa",            ar: "كبسة" },
-    { id: "mansaf",  en: "Jordanian Mansaf", ar: "منسف أردني" },
-    { id: "rice",    en: "With White Rice",  ar: "أطباق مع رز أبيض" },
-    { id: "salads",  en: "Salads",           ar: "سلطات" }
+    { id: "grape",  en: "Grape Leaves",     ar: "ورق عنب" },
+    { id: "kabsa",  en: "Kabsa",            ar: "كبسة" },
+    { id: "mansaf", en: "Jordanian Mansaf", ar: "منسف أردني" }
   ],
 
   /* الأصناف: price بالدرهم أو null · unit: pc بالحبة · people حسب الأشخاص · portion طلب · meal وجبة
@@ -115,60 +112,31 @@ const CONFIG = {
       en:"Grape leaves — Yalanji", ar:"ورق عنب يالنجي",
       dEn:"Vine leaves stuffed with rice and vegetables, cooked in pure olive oil. Order one day ahead.",
       dAr:"ورق عنب محشي بالرز والخضار، مطبوخ بزيت الزيتون الأصيل. بينطلب قبل بيوم." },
-    { id:"mahashi-mix", cat:"mahashi", img:"dish4.jpg", price:null, unit:"portion",
-      en:"Mixed mahashi", ar:"محاشي مشكلة",
-      dEn:"Cabbage, red and green peppers, zucchini and eggplant, stuffed with rice and minced meat, with olive oil.",
-      dAr:"ملفوف، وفليفلة حمرا وخضرا، وكوسا، وباذنجان، محشيين رز ولحمة مفرومة مع زيت الزيتون." },
-    { id:"kabsa-meat", cat:"kabsa", img:"dish6.jpg", price:null, unit:"people", opts:"veg",
-      en:"Kabsa with meat", ar:"كبسة لحم",
-      dEn:"Spiced rice with tender meat. Add vegetables if you like.",
-      dAr:"رز مبهّر مع لحم طري. وفيك تزيد خضار عليها." },
-    { id:"kabsa-chicken", cat:"kabsa", img:"dish7.jpg", price:null, unit:"people", opts:"veg",
-      en:"Kabsa with chicken", ar:"كبسة دجاج",
-      dEn:"Spiced rice with golden chicken. Add vegetables if you like.",
-      dAr:"رز مبهّر مع جاج محمّر. وفيك تزيد خضار عليها." },
-    { id:"mansaf", cat:"mansaf", img:"dish6.jpg", price:null, unit:"people",
-      en:"Jordanian mansaf", ar:"منسف أردني",
-      dEn:"Local lamb cooked in jameed, on rice and shrak bread, with pine nuts and parsley.",
-      dAr:"لحم بلدي مطبوخ بالجميد، على رز وخبز شراك، مع صنوبر وبقدونس." },
-    { id:"shishbarak", cat:"rice", img:"dish5.jpg", price:25, unit:"meal", opts:"frozen",
-      en:"Shish barak with rice", ar:"شيش برك مع رز",
-      dEn:"Dumplings stuffed with meat and onion, cooked in yoghurt, served with white rice.",
-      dAr:"شيش برك محشي لحمة وبصل، مطبوخ باللبن، مع رز أبيض." },
-    { id:"kousa-laban", cat:"rice", img:"dish8.jpg", price:null, unit:"meal",
-      en:"Kousa bi laban with rice", ar:"كوسا بلبن مع رز",
-      dEn:"Zucchini stuffed with meat, onion and pine nuts, cooked in yoghurt, served with white rice.",
-      dAr:"كوسا محشية لحمة وبصل وصنوبر، مطبوخة باللبن، مع رز أبيض." },
-    { id:"butter-chicken", cat:"rice", img:"dish7.jpg", price:null, unit:"meal",
-      en:"Butter chicken with rice", ar:"بتر تشيكن مع رز",
-      dEn:"Chicken in a butter, tomato, spice and cooking-cream sauce, served with white rice.",
-      dAr:"جاج بصلصة الزبدة والطماطم والبهارات وكريمة الطبخ، مع رز أبيض." },
-    { id:"fattoush", cat:"salads", img:"dish9.jpg", price:null, unit:"portion",
-      en:"Fattoush", ar:"فتوش",
-      dEn:"Crisp vegetables, fried bread and sumac dressing with pomegranate molasses.",
-      dAr:"خضار مقرمشة مع خبز محمّص وتتبيلة السماق ودبس الرمان." },
-    { id:"tabbouleh", cat:"salads", img:"dish10.jpg", price:null, unit:"portion",
-      en:"Tabbouleh", ar:"تبولة",
-      dEn:"Parsley, fine bulgur, tomato, onion, fresh mint and lemon.",
-      dAr:"بقدونس، وبرغل ناعم، وبندورة، وبصل، ونعنع أخضر، وليمون." }
+    { id:"kabsa-meat", cat:"kabsa", img:"dish6.jpg", price:150, unit:"tray", opts:"veg",
+      en:"Kabsa with meat — tray for 4", ar:"كبسة لحم — صينية لـ4 أشخاص",
+      dEn:"Spiced rice with tender meat, a tray for 4 people. Add vegetables if you like.",
+      dAr:"رز مبهّر مع لحم طري، صينية لـ4 أشخاص. وفيك تزيد خضار عليها." },
+    { id:"kabsa-chicken", cat:"kabsa", img:"dish7.jpg", price:100, unit:"tray", opts:"veg",
+      en:"Kabsa with chicken — tray for 4", ar:"كبسة دجاج — صينية لـ4 أشخاص",
+      dEn:"Spiced rice with golden chicken, a tray for 4 people. Add vegetables if you like.",
+      dAr:"رز مبهّر مع جاج محمّر، صينية لـ4 أشخاص. وفيك تزيد خضار عليها." },
+    { id:"mansaf", cat:"mansaf", img:"dish6.jpg", price:200, unit:"tray",
+      en:"Jordanian mansaf — tray for 4", ar:"منسف أردني — صينية لـ4 أشخاص",
+      dEn:"Local lamb cooked in jameed, on rice and shrak bread, with pine nuts and parsley. A tray for 4 people: 4 pieces of meat, one each.",
+      dAr:"لحم بلدي مطبوخ بالجميد، على رز وخبز شراك، مع صنوبر وبقدونس. صينية لـ4 أشخاص: 4 قطع لحمة، قطعة لكل شخص." }
   ],
 
   // الشريط اللي بيمشي
   marquee: [
-    { en:"Grape leaves", ar:"ورق عنب", icon:"leaf" }, { en:"Mahashi", ar:"محاشي" },
-    { en:"Kabsa with meat", ar:"كبسة لحم" }, { en:"Kabsa with chicken", ar:"كبسة دجاج" },
-    { en:"Jordanian mansaf", ar:"منسف أردني" }, { en:"Shish barak", ar:"شيش برك" },
-    { en:"Kousa bi laban", ar:"كوسا بلبن" }, { en:"Butter chicken", ar:"بتر تشيكن" },
-    { en:"Salads", ar:"سلطات", icon:"bowl" }
+    { en:"Grape leaves", ar:"ورق عنب", icon:"leaf" }, { en:"Kabsa with meat", ar:"كبسة لحم" },
+    { en:"Kabsa with chicken", ar:"كبسة دجاج" }, { en:"Jordanian mansaf", ar:"منسف أردني" }
   ],
 
   // مجموعات الخيارات
   optionSets: {
     veg: { en:"Add vegetables", ar:"زيد خضار", noteEn:"+2 AED for each addition", noteAr:"درهمين على كل إضافة",
       items: [ { id:"carrot", en:"Carrot", ar:"جزر", price:2 }, { id:"onion", en:"Onion", ar:"بصل", price:2 },
-               { id:"garlic", en:"Garlic", ar:"ثوم", price:2 }, { id:"gpepper", en:"Green pepper", ar:"فليفلة خضرا", price:2 } ] },
-    frozen: { en:"Option", ar:"خيار", noteEn:"Number of pieces and price agreed on WhatsApp", noteAr:"عدد الحبات والسعر منتفق عليهم عالواتساب",
-      items: [ { id:"frozen", en:"I want it frozen", ar:"بدي ياه مفرز", priceless:true } ] }
+               { id:"garlic", en:"Garlic", ar:"ثوم", price:2 }, { id:"gpepper", en:"Green pepper", ar:"فليفلة خضرا", price:2 } ] }
   }
 };
 </script>
@@ -355,7 +323,7 @@ p{margin:0}
 .add.done{background:var(--accent);color:var(--deep)}
 
 /* light-green theme: former dark areas become light green with dark green text */
-.dark,.hdr,.overlay,.drawer,.ncard,.fcta,.mchip i,.spec-i .circ{--deep:#CFE6C3;--deep-soft:#BCDCAE;--sand:#1F4A2C;--sand-soft:#2B5E3A;--accent:#3F7A25;--deep-rgb:207 230 195;--deep-soft-rgb:188 220 174;--sand-rgb:31 74 44;--sand-soft-rgb:43 94 58;--accent-rgb:63 122 37}
+.dark,.hdr,.overlay,.drawer,.ncard,.fcta,.mchip i,.spec-i .circ{--deep:#93C47D;--deep-soft:#82B76B;--sand:#14301B;--sand-soft:#2B5E3A;--accent:#2A5A18;--deep-rgb:147 196 125;--deep-soft-rgb:130 183 107;--sand-rgb:20 48 27;--sand-soft-rgb:43 94 58;--accent-rgb:42 90 24}
 .hdr{background:linear-gradient(to bottom,rgba(255,255,255,.55),transparent)}
 .hero-bg::after{background:linear-gradient(to bottom,rgb(var(--deep-rgb) / 35%),rgb(var(--deep-rgb) / 0%) 40%,rgb(var(--deep-rgb) / 88%))}
 .hero .italic{font-size:1.5rem;color:var(--sand)}
@@ -602,7 +570,7 @@ footer{background:var(--sand);color:var(--ink);padding:96px 0 120px}
       <div class="rule"></div>
     </div>
     <div class="cards4">
-      <div class="ncard rv"><span class="num">01</span><span class="orn"></span><h3 data-i>Pick your dishes</h3><p data-i>Add what you like from the menu: by the piece, by the pack or by the portion.</p></div>
+      <div class="ncard rv"><span class="num">01</span><span class="orn"></span><h3 data-i>Pick your dishes</h3><p data-i>Add what you like from the menu: grape leaves by the piece, kabsa and mansaf by the tray.</p></div>
       <div class="ncard rv"><span class="num">02</span><span class="orn"></span><h3 data-i>Choose day &amp; time</h3><p data-i>Tell us when you need it. Everything is cooked fresh for your order.</p></div>
       <div class="ncard rv"><span class="num">03</span><span class="orn"></span><h3 data-i>Choose your area</h3><p data-i>Pick your emirate so we can confirm the delivery fee with you.</p></div>
       <div class="ncard rv"><span class="num">04</span><span class="orn"></span><h3 data-i>Send on WhatsApp</h3><p data-i>Your full order arrives in one message, and we confirm it with you.</p></div>
@@ -633,7 +601,7 @@ footer{background:var(--sand);color:var(--ink);padding:96px 0 120px}
       <details class="rv"><summary><span data-i>Where do you deliver?</span><i><svg class="ico"><use href="#i-plus"/></svg></i></summary><p data-i>We deliver to Ajman, Sharjah and Dubai. The delivery fee depends on your emirate and is confirmed with your order.</p></details>
       <details class="rv"><summary><span data-i>How do I pay?</span><i><svg class="ico"><use href="#i-plus"/></svg></i></summary><p data-i>Cash on delivery. You pay when your food arrives.</p></details>
       <details class="rv"><summary><span data-i>How are grape leaves priced?</span><i><svg class="ico"><use href="#i-plus"/></svg></i></summary><p data-i>2 AED a piece. Orders start from 50 pieces and go up in steps of 10, and please order one day ahead.</p></details>
-      <details class="rv"><summary><span data-i>How is kabsa priced?</span><i><svg class="ico"><use href="#i-plus"/></svg></i></summary><p data-i>Kabsa is priced by quantity and number of people. You can add carrot, onion, garlic or green pepper for 2 AED each. Tell us how many people and we confirm the price on WhatsApp.</p></details>
+      <details class="rv"><summary><span data-i>How is kabsa priced?</span><i><svg class="ico"><use href="#i-plus"/></svg></i></summary><p data-i>Kabsa comes as a tray for 4 people: meat 150 AED, chicken 100 AED. You can add carrot, onion, garlic or green pepper for 2 AED each. For bigger gatherings, send us a special request.</p></details>
       <details class="rv"><summary><span data-i>Do I need to order in advance?</span><i><svg class="ico"><use href="#i-plus"/></svg></i></summary><p data-i>Everything is cooked fresh to order, so please tell us the day and time you need it when you order.</p></details>
     </div>
   </div>
@@ -750,7 +718,7 @@ const I18N = {
   "All":"الكل","Signature":"الصنف المميّز","Cooked to order":"طبخ حسب الطلب",
   "How it works":"كيف بتطلب","Order in<br>four easy steps":"اطلب بأربع<br>خطوات سهلة",
   "One clear message instead of a long chat, so we can confirm your order faster.":"رسالة وحدة واضحة بدل محادثة طويلة، لنأكد طلبك أسرع.",
-  "Pick your dishes":"اختار أصنافك","Add what you like from the menu: by the piece, by the pack or by the portion.":"ضيف اللي بدك ياه من المنيو: بالحبة، بالباقة أو بالطلب.",
+  "Pick your dishes":"اختار أصنافك","Add what you like from the menu: grape leaves by the piece, kabsa and mansaf by the tray.":"ضيف اللي بدك ياه من المنيو: ورق العنب بالحبة، والكبسة والمنسف بالصينية.",
   "Choose day &amp; time":"اختار اليوم والوقت","Tell us when you need it. Everything is cooked fresh for your order.":"قلّنا إيمتى بدك ياه. كل شي بينطبخ طازة لطلبك.",
   "Choose your area":"اختار منطقتك","Pick your emirate so we can confirm the delivery fee with you.":"اختار إمارتك لنأكد معك رسوم التوصيل.",
   "Send on WhatsApp":"ابعت عالواتساب","Your full order arrives in one message, and we confirm it with you.":"طلبك كامل بيوصلنا برسالة وحدة، ومنأكده معك.",
@@ -763,12 +731,12 @@ const I18N = {
   "How do I pay?":"كيف بدفع؟","Cash on delivery. You pay when your food arrives.":"كاش عند الاستلام. بتدفع لما يوصلك الأكل.",
   "How are grape leaves priced?":"كيف سعر ورق العنب؟","2 AED a piece. Orders start from 50 pieces and go up in steps of 10, and please order one day ahead.":"الحبة بدرهمين. الطلب بيبلّش من 50 حبة وبيزيد كل 10 حبات، ولازم ينطلب قبل بيوم.",
   "Grape leaves must be ordered one day ahead. Please choose a later day.":"ورق العنب لازم ينطلب قبل بيوم. اختار يوم بكرا أو بعدين لو سمحت.",
-  "How is kabsa priced?":"كيف سعر الكبسة؟","Kabsa is priced by quantity and number of people. You can add carrot, onion, garlic or green pepper for 2 AED each. Tell us how many people and we confirm the price on WhatsApp.":"سعر الكبسة حسب الكمية وعدد الأشخاص، وفيك تزيد جزر أو بصل أو ثوم أو فليفلة خضرا بدرهمين لكل إضافة. قلّنا كم شخص ومنأكد لك السعر عالواتساب.",
+  "How is kabsa priced?":"كيف سعر الكبسة؟","Kabsa comes as a tray for 4 people: meat 150 AED, chicken 100 AED. You can add carrot, onion, garlic or green pepper for 2 AED each. For bigger gatherings, send us a special request.":"الكبسة صينية لـ4 أشخاص: اللحم بـ150 درهم والدجاج بـ100. وفيك تزيد جزر أو بصل أو ثوم أو فليفلة خضرا بدرهمين لكل إضافة. وللعزايم الأكبر ابعتلنا طلب خاص.",
   "Do I need to order in advance?":"لازم أطلب قبل بوقت؟","Everything is cooked fresh to order, so please tell us the day and time you need it when you order.":"كل شي بينطبخ طازة حسب الطلب، فقلّنا اليوم والوقت اللي بدك ياه فيه وقت تطلب.",
   "Let's talk food":"خلّينا نحكي أكل","Questions? Message us on WhatsApp or give us a call.":"عندك سؤال؟ ابعتلنا عالواتساب أو اتصل فينا.",
   "Special requests":"طلبات خاصة","Have a gathering<br>or a special request?":"عندك عزيمة<br>أو طلب خاص؟",
   "Tell us what you need, for example mansaf for 10 people on Friday, and we reply on WhatsApp.":"قلّنا شو بدك، متل منسف لـ10 أشخاص يوم الجمعة، ومنرد عليك عالواتساب.",
-  "What do you need?":"شو بدك؟","Special request":"طلب خاص","meal":"وجبة","meals":"وجبة",
+  "What do you need?":"شو بدك؟","Special request":"طلب خاص","meal":"وجبة","meals":"وجبة","tray":"صينية","trays":"صينية",
   "Your name":"اسمك","Your area":"منطقتك","Message":"رسالتك","Address":"العنوان","Notes":"ملاحظات","Day":"اليوم","Time":"الوقت",
   "Home-made Syrian Haurani food, cooked fresh to order and delivered across the UAE.":"أكل سوري حوراني بيتي، بينطبخ طازة حسب الطلب ومنوصله بالإمارات.",
   "All rights reserved.":"جميع الحقوق محفوظة.","Privacy: your details are only used to deliver your order.":"الخصوصية: بياناتك بتُستخدم بس لتوصيل طلبك.",
@@ -784,7 +752,7 @@ const I18N = {
   "Hi, I'd like to ask about your food.":"مرحبا، بدي أستفسر عن الأكل.","Hi, I'd like to order":"مرحبا، بدي أطلب",
   "Pay when you receive":"بتدفع وقت الاستلام",
   "Home-made Syrian Haurani Food — Ajman, Sharjah & Dubai":"أكل سوري حوراني بيتي — عجمان، الشارقة ودبي",
-  "Home-made Syrian Haurani food: grape leaves, mixed mahashi, shish barak, Syrian kabsa, kousa bi laban and fresh salads. Cooked to order, delivered to Ajman, Sharjah and Dubai, cash on delivery.":"أكل حوراني بيتي: ورق عنب، محاشي مشكلة، كبسة، منسف أردني، شيش برك، كوسا بلبن، بتر تشيكن وسلطات طازة. بينطبخ حسب الطلب ومنوصله لعجمان والشارقة ودبي، والدفع كاش عند الاستلام."
+  "Home-made Syrian Haurani food: grape leaves, mixed mahashi, shish barak, Syrian kabsa, kousa bi laban and fresh salads. Cooked to order, delivered to Ajman, Sharjah and Dubai, cash on delivery.":"أكل حوراني بيتي: ورق عنب، صواني كبسة لحم ودجاج، ومنسف أردني. بينطبخ حسب الطلب ومنوصله لعجمان والشارقة ودبي، والدفع كاش عند الاستلام."
 };
 
 (function(){
@@ -813,7 +781,7 @@ $$("[data-cfg-logo]").forEach(i=>{if(C.brand.logo){i.onerror=()=>i.remove();i.sr
 
 /* --- money / units --- */
 const money=n=>{const v=Number.isInteger(n)?n:n.toFixed(2).replace(/0$/,"");return lang==="ar"?`${v} ${C.currency.ar}`:`${v} ${C.currency.en}`};
-const unitName=(u,q)=>({pc:q===1?t("piece"):t("pieces"),people:t("people"),portion:q===1?t("portion"):t("portions"),meal:q===1?t("meal"):t("meals")}[u]||"");
+const unitName=(u,q)=>({pc:q===1?t("piece"):t("pieces"),people:t("people"),portion:q===1?t("portion"):t("portions"),meal:q===1?t("meal"):t("meals"),tray:q===1?t("tray"):t("trays")}[u]||"");
 const stepOf=it=>it.unit==="pc"?10:1;
 const minOf=it=>it.min||stepOf(it);
 const unitPrice=(it,q)=>{let pr=it.price;(it.tiers||[]).forEach(tr=>{if(q>=tr.min)pr=tr.price});return pr};
