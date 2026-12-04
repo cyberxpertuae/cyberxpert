@@ -111,10 +111,10 @@ const CONFIG = {
   /* الأصناف: price بالدرهم أو null · unit: pc بالحبة · people حسب الأشخاص · portion طلب · meal وجبة
      opts = خيارات يختارها الزبون (price لكل إضافة، priceless = السعر يتأكد عالواتساب) */
   menu: [
-    { id:"warak-yalanji", cat:"grape", img:"dish1.jpg", price:3, unit:"pc", min:30, packs:[30,50,100], tiers:[{min:50,price:2}],
+    { id:"warak-yalanji", cat:"grape", img:"dish1.jpg", price:2, unit:"pc", min:50, leadDays:1,
       en:"Grape leaves — Yalanji", ar:"ورق عنب يالنجي",
-      dEn:"Vine leaves stuffed with rice and vegetables, cooked in olive oil. Minimum 30 pieces, in steps of 10: under 50 pieces 3 AED each, 50 pieces and more 2 AED each.",
-      dAr:"ورق عنب محشي بالرز والخضار، مطبوخ بزيت الزيتون. أقل طلب 30 حبة، والزيادة كل 10 حبات: تحت الـ50 الحبة بـ3 دراهم، ومن 50 حبة وطالع الحبة بدرهمين." },
+      dEn:"Vine leaves stuffed with rice and vegetables, cooked in pure olive oil. Order one day ahead.",
+      dAr:"ورق عنب محشي بالرز والخضار، مطبوخ بزيت الزيتون الأصيل. بينطلب قبل بيوم." },
     { id:"mahashi-mix", cat:"mahashi", img:"dish4.jpg", price:null, unit:"portion",
       en:"Mixed mahashi", ar:"محاشي مشكلة",
       dEn:"Cabbage, red and green peppers, zucchini and eggplant, stuffed with rice and minced meat, with olive oil.",
@@ -632,7 +632,7 @@ footer{background:var(--sand);color:var(--ink);padding:96px 0 120px}
       <details class="rv"><summary><span data-i>How do I order?</span><i><svg class="ico"><use href="#i-plus"/></svg></i></summary><p data-i>Add dishes to your order, choose your emirate, day and time, then send everything to us on WhatsApp in one message. We reply to confirm.</p></details>
       <details class="rv"><summary><span data-i>Where do you deliver?</span><i><svg class="ico"><use href="#i-plus"/></svg></i></summary><p data-i>We deliver to Ajman, Sharjah and Dubai. The delivery fee depends on your emirate and is confirmed with your order.</p></details>
       <details class="rv"><summary><span data-i>How do I pay?</span><i><svg class="ico"><use href="#i-plus"/></svg></i></summary><p data-i>Cash on delivery. You pay when your food arrives.</p></details>
-      <details class="rv"><summary><span data-i>How are grape leaves priced?</span><i><svg class="ico"><use href="#i-plus"/></svg></i></summary><p data-i>Minimum order is 30 pieces, then in steps of 10. Under 50 pieces it is 3 AED a piece; from 50 pieces and more it is 2 AED a piece.</p></details>
+      <details class="rv"><summary><span data-i>How are grape leaves priced?</span><i><svg class="ico"><use href="#i-plus"/></svg></i></summary><p data-i>2 AED a piece. Orders start from 50 pieces and go up in steps of 10, and please order one day ahead.</p></details>
       <details class="rv"><summary><span data-i>How is kabsa priced?</span><i><svg class="ico"><use href="#i-plus"/></svg></i></summary><p data-i>Kabsa is priced by quantity and number of people. You can add carrot, onion, garlic or green pepper for 2 AED each. Tell us how many people and we confirm the price on WhatsApp.</p></details>
       <details class="rv"><summary><span data-i>Do I need to order in advance?</span><i><svg class="ico"><use href="#i-plus"/></svg></i></summary><p data-i>Everything is cooked fresh to order, so please tell us the day and time you need it when you order.</p></details>
     </div>
@@ -761,7 +761,8 @@ const I18N = {
   "How do I order?":"كيف بطلب؟","Add dishes to your order, choose your emirate, day and time, then send everything to us on WhatsApp in one message. We reply to confirm.":"ضيف الأصناف لطلبك، اختار الإمارة واليوم والوقت، وابعت كل شي عالواتساب برسالة وحدة. منرد عليك لنأكد.",
   "Where do you deliver?":"لوين بتوصلوا؟","We deliver to Ajman, Sharjah and Dubai. The delivery fee depends on your emirate and is confirmed with your order.":"منوصل لعجمان والشارقة ودبي. رسوم التوصيل حسب الإمارة ومنأكدها مع الطلب.",
   "How do I pay?":"كيف بدفع؟","Cash on delivery. You pay when your food arrives.":"كاش عند الاستلام. بتدفع لما يوصلك الأكل.",
-  "How are grape leaves priced?":"كيف سعر ورق العنب؟","Minimum order is 30 pieces, then in steps of 10. Under 50 pieces it is 3 AED a piece; from 50 pieces and more it is 2 AED a piece.":"أقل طلب 30 حبة، والزيادة كل 10 حبات. تحت الـ50 الحبة بـ3 دراهم، ومن 50 حبة وطالع الحبة بدرهمين.",
+  "How are grape leaves priced?":"كيف سعر ورق العنب؟","2 AED a piece. Orders start from 50 pieces and go up in steps of 10, and please order one day ahead.":"الحبة بدرهمين. الطلب بيبلّش من 50 حبة وبيزيد كل 10 حبات، ولازم ينطلب قبل بيوم.",
+  "Grape leaves must be ordered one day ahead. Please choose a later day.":"ورق العنب لازم ينطلب قبل بيوم. اختار يوم بكرا أو بعدين لو سمحت.",
   "How is kabsa priced?":"كيف سعر الكبسة؟","Kabsa is priced by quantity and number of people. You can add carrot, onion, garlic or green pepper for 2 AED each. Tell us how many people and we confirm the price on WhatsApp.":"سعر الكبسة حسب الكمية وعدد الأشخاص، وفيك تزيد جزر أو بصل أو ثوم أو فليفلة خضرا بدرهمين لكل إضافة. قلّنا كم شخص ومنأكد لك السعر عالواتساب.",
   "Do I need to order in advance?":"لازم أطلب قبل بوقت؟","Everything is cooked fresh to order, so please tell us the day and time you need it when you order.":"كل شي بينطبخ طازة حسب الطلب، فقلّنا اليوم والوقت اللي بدك ياه فيه وقت تطلب.",
   "Let's talk food":"خلّينا نحكي أكل","Questions? Message us on WhatsApp or give us a call.":"عندك سؤال؟ ابعتلنا عالواتساب أو اتصل فينا.",
@@ -930,6 +931,8 @@ function closeCart(){document.body.classList.remove("cart-open");$("#drawer").se
 function sendOrder(){
   const date=$("#oDate").value,time=$("#oTime").value;
   if(!date||!time){$("#oErr").textContent=t("Please choose the day and time.");return}
+  const ahead=Math.max(0,...Object.keys(cart).map(id=>item(id).leadDays||0));
+  if(ahead){const t0=new Date();t0.setHours(0,0,0,0);const dd=new Date(date+"T00:00:00");if((dd-t0)/864e5<ahead){$("#oErr").textContent=t("Grape leaves must be ordered one day ahead. Please choose a later day.");return}}
   $("#oErr").textContent="";
   const d=C.delivery.find(x=>x.id===$("#oArea").value);
   let sub=0,unknown=false;
