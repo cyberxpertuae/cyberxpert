@@ -24,7 +24,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/articles/articles.css">
 <script type="application/ld+json">
 {
@@ -64,37 +64,29 @@
 </script>
 </head>
 <body>
-
+<div class="progress" aria-hidden="true"></div>
 <header class="hdr">
   <div class="wide">
-    <a class="logo" href="/ar" aria-label="سايبر إكسبرت — الرئيسية">
-      <img src="/assets/logo.png" alt="Cyber Xpert" width="640" height="81">
-      <span>سايبر إكسبرت</span>
-    </a>
+    <a class="logo" href="/ar" aria-label="سايبر إكسبرت — الرئيسية"><img src="/assets/logo.png" alt="Cyber Xpert" width="640" height="81"><span>المقالات</span></a>
     <nav aria-label="روابط">
-      <a class="hide-sm" href="/articles">المقالات</a>
-      <a class="hide-sm" href="/ar">الرئيسية</a>
-      <a class="btn" href="/start?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=app-cost-2026">ابدأ مشروعك</a>
+      <a class="hide-sm" href="/articles">كل المقالات</a>
+      <a class="call" href="tel:+971541323331">اتصل بنا</a>
     </nav>
   </div>
 </header>
 
-<main class="wrap">
-  <nav class="crumbs" aria-label="مسار التصفح">
-    <ol>
-      <li><a href="/ar">الرئيسية</a></li>
-      <li><a href="/articles">المقالات</a></li>
-      <li aria-current="page">تكلفة تطوير تطبيق في الإمارات</li>
-    </ol>
-  </nav>
-
-  <div class="art-head">
+<section class="hero">
+  <div class="lines" aria-hidden="true"></div>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="مسار التصفح"><ol><li><a href="/ar">الرئيسية</a></li><li><a href="/articles">المقالات</a></li><li aria-current="page">تكلفة تطوير تطبيق في الإمارات</li></ol></nav>
     <span class="kicker">دليل تطوير التطبيقات · الإمارات 2026</span>
     <h1>تكلفة تطوير تطبيق جوال في الإمارات 2026: المدة، وما يرفع السعر، وكيف تختار الشركة</h1>
     <p class="lead">لديك فكرة تطبيق لشركتك أو متجرك، وكل شركة تعطيك سعراً مختلفاً تماماً؟ هذا الدليل يشرح لك بلغة بسيطة من أين يأتي السعر، وكم يستغرق العمل، وما الأسئلة التي تحميك قبل أن توقّع أي عقد.</p>
-    <div class="meta"><span>سايبر إكسبرت · أبوظبي</span><span>نُشر: 5 ديسمبر 2026</span><span>وقت القراءة: 7 دقائق</span></div>
+    <div class="meta"><span>سايبر إكسبرت · أبوظبي</span><span>5 ديسمبر 2026</span><span>7 دقائق قراءة</span></div>
   </div>
+</section>
 
+<main class="wrap">
   <article class="post">
     <nav class="toc" aria-label="محتويات المقال">
       <b>محتويات المقال</b>
@@ -109,6 +101,8 @@
         <li><a href="#faq">أسئلة شائعة</a></li>
       </ol>
     </nav>
+
+    <p class="pull">السعر لا يحدّده التطبيق… بل ما يحتاجه عميلك فعلاً منه.</p>
 
     <h2 id="cost">كم تكلّف برمجة تطبيق جوال في الإمارات؟</h2>
     <p>لا يوجد سعر ثابت للتطبيق، كما لا يوجد سعر ثابت للبيت. السعر يتحدد بعدد الشاشات والمزايا، ونوع لوحة التحكم، وعدد الأنظمة (iOS وAndroid)، والربط مع أنظمة أخرى مثل الدفع والخرائط. لكن تقارير السوق المنشورة لعام 2026 تعطي صورة تقريبية مفيدة:</p>
@@ -187,11 +181,26 @@
 
     <section class="cta" aria-labelledby="cta-title">
       <h2 id="cta-title">عندك فكرة تطبيق؟</h2>
-      <p>احجز استشارة، ونساعدك تحدد المزايا الأساسية والمدة المتوقعة لتطبيقك.</p>
+      <p>اترك اسمك ورقمك، ونتصل بك لنساعدك تحدد المزايا الأساسية والمدة المتوقعة لتطبيقك قبل أي التزام.</p>
+      <form class="lead-form" id="leadForm" data-service="تطوير تطبيقات الجوال" novalidate>
+        <label class="f">الاسم<input type="text" name="name" autocomplete="name" maxlength="80" required></label>
+        <label class="f">رقم الهاتف<input type="tel" name="phone" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="05X XXX XXXX" required></label>
+        <label class="f full">نوع نشاطك (اختياري)
+          <select name="sector"><option value="">اختر</option><option>عيادة أو مركز طبي</option><option>مطعم أو مقهى</option><option>عقارات</option><option>صالون أو تجميل</option><option>متجر أو تجارة إلكترونية</option><option>مصنع أو صناعة</option><option>شركة خدمات</option><option>نشاط آخر</option></select>
+        </label>
+        <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <label class="consent full"><input type="checkbox" name="consent" required><span>أوافق على أن تتصل بي سايبر إكسبرت بخصوص طلبي. نستخدم اسمك ورقمك فقط للتواصل معك، ولا نبيعهما ولا نشاركهما، ويمكنك طلب حذفهما في أي وقت عبر info@cyberxpert.ae.</span></label>
+        <p class="err full" role="alert"></p>
+        <button class="btn gold full" type="submit">اطلب اتصالاً</button>
+      </form>
+      <div class="lead-ok" role="status">شكراً لك. وصلنا طلبك، وسيتصل بك فريق سايبر إكسبرت قريباً خلال ساعات العمل (السبت إلى الخميس، 9 صباحاً إلى 9 مساءً).</div>
+      <p class="or">أو تواصل مباشرة</p>
       <div class="actions">
-        <a class="btn" href="/start?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=app-cost-2026">احجز استشارة</a>
-        <a class="btn ghost" href="https://wa.me/971541323331?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D9%82%D8%B1%D8%A3%D8%AA%20%D8%AF%D9%84%D9%8A%D9%84%20%D8%AA%D9%83%D9%84%D9%81%D8%A9%20%D8%A7%D9%84%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D8%A7%D8%AA%20%D9%88%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%5BWEB%5D" target="_blank" rel="noopener">راسلنا على واتساب</a>
+        <a class="btn gold" href="tel:+971541323331">اتصل بنا الآن</a>
+        <a class="btn wa" href="https://wa.me/971541323331?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D9%82%D8%B1%D8%A3%D8%AA%20%D8%AF%D9%84%D9%8A%D9%84%20%D8%AA%D9%83%D9%84%D9%81%D8%A9%20%D8%A7%D9%84%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D8%A7%D8%AA%20%D9%88%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%5BWEB%5D" target="_blank" rel="noopener">واتساب</a>
+        <a class="btn line" href="/start?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=app-cost-2026">احجز استشارة</a>
       </div>
+      <small>سايبر إكسبرت · شركة مرخّصة في أبوظبي لخدمات تطوير الذكاء الاصطناعي</small>
     </section>
 
     <h2 id="faq">أسئلة شائعة</h2>
@@ -217,7 +226,10 @@
   </div>
 </footer>
 
-<a class="wa" href="https://wa.me/971541323331?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D9%82%D8%B1%D8%A3%D8%AA%20%D8%AF%D9%84%D9%8A%D9%84%20%D8%AA%D9%83%D9%84%D9%81%D8%A9%20%D8%A7%D9%84%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D8%A7%D8%AA%20%D9%88%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%5BWEB%5D" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3z"/></svg></a>
-
+<div class="bar" aria-label="تواصل سريع">
+  <a class="btn gold" href="tel:+971541323331">اتصل الآن</a>
+  <a class="btn wa" href="https://wa.me/971541323331?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D9%82%D8%B1%D8%A3%D8%AA%20%D8%AF%D9%84%D9%8A%D9%84%20%D8%AA%D9%83%D9%84%D9%81%D8%A9%20%D8%A7%D9%84%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D8%A7%D8%AA%20%D9%88%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%5BWEB%5D" target="_blank" rel="noopener">واتساب</a>
+</div>
+<script src="/articles/articles.js" defer></script>
 </body>
 </html>
