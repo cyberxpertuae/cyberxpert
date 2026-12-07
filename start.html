@@ -423,7 +423,7 @@ body{ color:var(--deep); min-height:100svh; background:linear-gradient(180deg, #
     const L = lead(f), text = waText(L);
     $('#waBtn').href = waLink(text);
     if(window.fbq) fbq('track','Lead');
-    if(window.gtag) gtag('event','generate_lead',{ method:'start_form' });
+    if(window.gtag){ gtag('event','generate_lead',{ method:'start_form' }); gtag('event','whatsapp_click',{ link_url:'start_form' }); }
     if(!CONFIG.leadEndpoint){ window.open(waLink(text), '_blank', 'noopener'); go(5); return; }
     const btn = $('#sendBtn'); btn.disabled = true;
     fetch(CONFIG.leadEndpoint, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: JSON.stringify(L) })

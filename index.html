@@ -1088,7 +1088,11 @@ document.addEventListener('click', function(e){
   if(!a) return;
   var kind = (a.href||'').indexOf('wa.me')>-1 ? 'whatsapp' : 'call';
   if(window.fbq) fbq('track', 'Contact');
-  if(window.gtag) gtag('event', 'generate_lead', { method: kind });
+  if(window.gtag){
+    gtag('event', 'generate_lead', { method: kind });
+    /* separate events so Google Ads can import WhatsApp and calls as two conversions */
+    gtag('event', kind === 'whatsapp' ? 'whatsapp_click' : 'call_click', { link_url: a.href || '' });
+  }
 }, true);
 </script>
 <!-- End Meta Pixel Code -->
