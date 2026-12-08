@@ -176,6 +176,20 @@ img{display:block;max-width:100%}
 /* single views for recording */
 body.only-phone .dash,body.only-dash .phone{display:none}
 body.rec .sectorbar,body.rec .demo-tag{display:none}
+body.rec .dash{width:600px}
+body.rec .kpis{grid-template-columns:1fr 1fr;padding:16px 20px;gap:10px}
+body.rec .kpis .kpi:last-child{grid-column:span 2}
+body.rec .orders{padding:0 20px}
+body.rec .kpi{padding:12px 14px}
+body.rec .kpi b{font-size:32px;margin-top:2px}
+body.rec .toast{top:auto;bottom:104px}
+body.rec{--muted:#E4DFD4;--text:#FFFFFF;--line:rgba(255,255,255,.16)}
+body.rec .dash,body.rec .screen{font-weight:700}
+body.rec .dash small,body.rec .dash span,body.rec .dash label,body.rec .screen small,body.rec .screen p,body.rec .screen span{font-weight:700}
+body.rec .tag{font-weight:800}
+body.rec .login{transition:opacity .25s}
+body.rec .bub{font-size:24px;max-width:540px}
+body.rec .wa-b{padding:22px}
 @media (max-width:860px){
   .stage{padding:70px 0 70px;gap:28px}
   .phone{width:100%;max-width:480px;height:auto;min-height:100vh;border-radius:0;padding:0;box-shadow:none;margin:0 auto}
