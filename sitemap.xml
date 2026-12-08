@@ -46,7 +46,13 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.cyberxpert.ae/articles/chatgpt-pos-salon-reports</loc>
+    <loc>https://www.cyberxpert.ae/articles/chatgpt-pos-restaurant-reports</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.cyberxpert.ae/articles/salon-whatsapp-booking-chatgpt</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
