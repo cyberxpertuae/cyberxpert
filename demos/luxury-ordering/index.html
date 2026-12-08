@@ -178,10 +178,11 @@ body.only-phone .dash,body.only-dash .phone{display:none}
 body.rec .sectorbar,body.rec .demo-tag{display:none}
 @media (max-width:860px){
   .stage{padding:70px 0 70px;gap:28px}
-  .phone{width:100%;height:auto;min-height:100vh;border-radius:0;padding:0;box-shadow:none}
+  .phone{width:100%;max-width:480px;height:auto;min-height:100vh;border-radius:0;padding:0;box-shadow:none;margin:0 auto}
   .screen{border-radius:0;height:100vh}
   .notch{display:none}
-  .dash{border-radius:0;height:844px}
+  .demo-tag{position:static;transform:none;display:table;margin:0 auto 24px;white-space:normal;text-align:center}
+  .dash{border-radius:0;height:844px;max-width:480px;margin:0 auto}
   .kpis{grid-template-columns:1fr 1fr}
   .o{grid-template-columns:1fr auto}
   .o .id,.o .amt{display:none}
