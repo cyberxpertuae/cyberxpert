@@ -16,3 +16,4 @@ Cause: `/` and `/en` served the same English page, so Google saw two copies.
 - [ ] New page has a self canonical
 - [ ] `sitemap.xml` updated
 - [ ] After deploy: URL Inspection in Search Console on the changed page
+- [ ] After deploy: open the page, press «أوافق» on the consent bar, reload, and check the console has NO "Content Security Policy" errors and a `g/collect` request is sent (added 2026-12-15 after GA4 was found blocked by CSP).
