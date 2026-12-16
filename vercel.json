@@ -3,7 +3,7 @@
   "rewrites": [
     {
       "source": "/ar",
-      "destination": "/index.html"
+      "destination": "/ar.html"
     },
     {
       "source": "/start",
@@ -59,6 +59,11 @@
     }
   ],
   "redirects": [
+    {
+      "source": "/ar.html",
+      "destination": "/ar",
+      "permanent": true
+    },
     {
       "source": "/en",
       "destination": "/",
