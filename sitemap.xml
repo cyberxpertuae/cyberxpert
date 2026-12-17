@@ -99,12 +99,4 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
-  <url>
-    <loc>https://www.cyberxpert.ae/government-solutions</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.cyberxpert.ae/government-solutions"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.cyberxpert.ae/government-solutions?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.cyberxpert.ae/government-solutions"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
 </urlset>
