@@ -44,6 +44,7 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
 .brand{ display:flex; flex-direction:column; line-height:1.2; }
 .brand b{ font-size:1.15rem; font-weight:800; color:#fff; }
 .brand small{ font-size:.75rem; color:var(--gold); }
+.brand small.tagl{ font-weight:700; font-size:.8rem; }
 .top-actions{ display:flex; gap:10px; align-items:center; }
 .chip-btn{ display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:0 14px; border-radius:999px; font-size:.8125rem; border:1px solid rgba(217,174,69,.45); color:var(--sand); }
 .chip-btn:hover{ border-color:var(--gold-hi); color:#fff; }
@@ -168,6 +169,7 @@ body{ color:var(--deep); min-height:100svh; background:linear-gradient(180deg, #
 <header class="top">
   <a class="brand" href="/" aria-label="Cyber Xpert">
     <b data-t="brand">سايبر اكسبرت</b>
+    <small data-t="tag" class="tagl">حلول ذكية</small>
     <small data-t="place">أبوظبي · الإمارات</small>
   </a>
   <div class="top-actions">
@@ -278,7 +280,7 @@ body{ color:var(--deep); min-height:100svh; background:linear-gradient(180deg, #
 <script>
 (function(){
   const T = {
-    ar:{ brand:"سايبر اكسبرت", place:"أبوظبي · الإمارات", homeShort:"الرئيسية", eyebrow:"ابدأ مشروعك",
+    ar:{ brand:"سايبر اكسبرت", tag:"حلول ذكية", place:"أبوظبي · الإمارات", homeShort:"الرئيسية", eyebrow:"ابدأ مشروعك",
       q1:"ما المشكلة التي تريد حلّها؟", q1sub:"اختر الأقرب لوضعك، ونحن نقترح الحل المناسب.",
       p1:"العملاء لا يجدونني على الإنترنت", p2:"رسائل وحجوزات العملاء تضيع أو تتأخر", p3:"أعمال يدوية متكررة تأخذ وقت فريقي", p4:"أحتاج تطبيقاً لعملائي أو لفريقي", p5:"مبيعاتي من الإنترنت أقل مما أريد", p6:"شيء آخر",
       q2:"ما نوع نشاطك؟", q2sub:"حتى نفهم طبيعة عملك وعملائك.",
@@ -296,7 +298,7 @@ body{ color:var(--deep); min-height:100svh; background:linear-gradient(180deg, #
       pv2:"نستخدمها للرد عليك وإعداد العروض وتقديم الخدمة التي تطلبها. لا نبيع بياناتك، ولا نشاركها إلا مع مزوّدي التقنية اللازمين لتشغيل الخدمة أو عندما يطلب القانون ذلك.",
       pv3:"يمكنك في أي وقت أن تطلب الاطلاع على بياناتك أو تصحيحها أو حذفها عبر واتساب أو البريد info@cyberxpert.ae.", close:"إغلاق",
       title:"ابدأ مشروعك | سايبر إكسبرت", lang:"English" },
-    en:{ brand:"Cyber Xpert", place:"Abu Dhabi · UAE", homeShort:"Home", eyebrow:"Start your project",
+    en:{ brand:"Cyber Xpert", tag:"Smart Solutions", place:"Abu Dhabi · UAE", homeShort:"Home", eyebrow:"Start your project",
       q1:"What problem do you want to solve?", q1sub:"Pick the closest one and we will suggest the right solution.",
       p1:"Customers can't find me online", p2:"Customer messages and bookings get lost or delayed", p3:"Repetitive manual work takes my team's time", p4:"I need an app for my customers or team", p5:"My online sales are lower than I want", p6:"Something else",
       q2:"What kind of business do you run?", q2sub:"So we understand your work and your customers.",

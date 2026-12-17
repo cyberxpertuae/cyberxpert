@@ -475,6 +475,9 @@ header.scrolled .logo-img, header.menu-open .logo-img{ filter:brightness(0) inve
 [dir="ltr"] .hero .hero-title{ font-size:clamp(1.9rem,3.1vw,2.7rem); max-width:40rem; }
 .hero .hero-lead{ margin:18px 0 0; max-width:34rem; font-size:clamp(1.05rem,1.5vw,1.25rem); line-height:1.7; color:var(--ink); opacity:.75; }
 .logo-place .pin{ flex:none; opacity:.9; }
+.logo-tag{ display:block; font-size:12px; font-weight:700; line-height:1.1; color:#A97E25; white-space:nowrap; letter-spacing:.04em; transition:color 300ms ease; }
+[dir="rtl"] .logo-tag{ letter-spacing:0; font-size:13px; }
+header.scrolled .logo-tag, header.menu-open .logo-tag{ color:#E2BC5E; }
 .hero-split .hero-agents{ margin-inline:0; text-align:start; }
 .hero-traces{ position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; }
 .hero-traces .tr-base path{ stroke-dasharray:100; stroke-dashoffset:0; animation:trDraw 2.4s cubic-bezier(.65,0,.35,1) .3s backwards; }
@@ -1111,6 +1114,7 @@ document.addEventListener('click', function(e){
     <a href="#top" class="logo" aria-label="Cyber Xpert home">
       <img src="assets/logo.png" alt="Cyber Xpert" class="logo-img js-logo" width="640" height="81" decoding="async">
       <span class="logo-ar" aria-hidden="true">سايبر اكسبرت</span>
+      <span class="logo-tag" data-i18n="logo.tag">Smart Solutions</span>
       <span class="logo-place"><svg class="pin" viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span data-i18n="logo.place">Abu Dhabi · UAE</span></span>
     </a>
     <nav class="nav-desktop" aria-label="Main">
@@ -1398,6 +1402,7 @@ const I18N_AR = {
   "agents.chip3": "عربي وإنجليزي",
   "hero.tagline": "أبوظبي · الإمارات",
   "logo.place": "أبوظبي · الإمارات",
+  "logo.tag": "حلول ذكية",
   "footer.legal": "سايبر اكسبرت خدمات تطوير الذكاء الاصطناعي - ذ.م.م - ش.ش.و",
   "hero.h1": "ذكاءٌ اصطناعي<br><span class=\"accent-txt\">بهندسة دقيقة.</span>",
   "hero.sub": "منظومات متطورة تعمل عن شركتك، من أول رسالة حتى إتمام الدفع.",
