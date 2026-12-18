@@ -60,16 +60,6 @@
   ],
   "redirects": [
     {
-      "source": "/government-solutions",
-      "destination": "/ar",
-      "permanent": false
-    },
-    {
-      "source": "/government-solutions/:path*",
-      "destination": "/ar",
-      "permanent": false
-    },
-    {
       "source": "/ar.html",
       "destination": "/ar",
       "permanent": true
