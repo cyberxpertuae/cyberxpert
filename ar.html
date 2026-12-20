@@ -1775,7 +1775,7 @@ const UI_EN = { "form.error": "Please add your name, phone number and a few proj
   $('#langToggleDesktop').addEventListener('click', toggleLang);
   $('#langToggleMobile').addEventListener('click', toggleLang);
 
-  // initial language: /ar or /en path → ?lang= → #ar/#en → remembered → browser
+  // initial language: /ar or /en path → ?lang= → #ar/#en → Arabic by default
   (function(){
     const path = location.pathname.toLowerCase().replace(/\/+$/, '');
     const q = new URLSearchParams(location.search).get('lang');
@@ -1784,7 +1784,7 @@ const UI_EN = { "form.error": "Please add your name, phone number and a few proj
     if(/\/ar$/.test(path)) lang = 'ar'; else if(/\/en$/.test(path)) lang = 'en';
     else if(q === 'ar' || q === 'en') lang = q;
     else if(h === '#ar' || h === '#en') lang = h.slice(1);
-    else lang = store.get() || ((navigator.language || '').toLowerCase().startsWith('ar') ? 'ar' : 'en');
+    else lang = 'ar'; // owner 2026-12-20: always open in Arabic unless English is asked for explicitly (/en, ?lang=en, #en)
     applyLang(lang);
   })();
 
