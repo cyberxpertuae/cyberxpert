@@ -165,3 +165,41 @@ footer a:hover{color:var(--gold-soft)}
 .hero.has-cover .lines{display:none}
 .cover-note{position:absolute;left:16px;bottom:12px;font-family:var(--f-head);font-size:12px;color:rgba(231,230,228,.6);background:rgba(18,18,20,.5);padding:2px 10px;border-radius:999px}
 @media (max-width:640px){.hero.has-cover::before{background:linear-gradient(0deg,rgba(18,18,20,.95) 25%,rgba(18,18,20,.72) 100%)}}
+
+/* ---------- 2026-12-20 light theme (site colours): light grey, charcoal text, gold accents ---------- */
+body{background:#F6F7F8}
+.hdr .logo{color:#161618}
+.hdr .logo img{filter:none;opacity:1}
+.hdr .logo span{border-inline-start-color:#DCDFE3}
+.hdr nav a{color:#3D4047}
+.hdr nav a:hover{background:rgba(22,22,24,.05)}
+.hdr nav a.call{color:#86601A;border-color:#D9AE45}
+.hero:not(.has-cover){background:radial-gradient(900px 520px at 85% 0%,#FFFFFF 0%,#ECEEF1 75%);color:#161618}
+.hero:not(.has-cover) .lines{background-image:linear-gradient(rgba(22,22,24,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(22,22,24,.05) 1px,transparent 1px)}
+.hero:not(.has-cover) h1{color:#161618}
+.hero:not(.has-cover) .lead{color:#3D4047}
+.hero:not(.has-cover) .crumbs,.hero:not(.has-cover) .meta{color:#5A5E66}
+.hero:not(.has-cover) .kicker{color:#86601A}.hero:not(.has-cover) .kicker::before{background:#D9AE45}
+.hero:not(.has-cover) .badge{color:#86601A;border-color:#D9AE45}
+.post p,.post li{color:#2B2D31}
+.toc,.note,.story,details,.card,.grid3 div,table{background:#FFFFFF;border-color:#DCDFE3}
+.cta{background:linear-gradient(160deg,#FBF3DF,#FFFFFF);color:#161618;border-color:#D9AE45}
+.cta h2{color:#161618}
+.cta p{color:#3D4047}
+.cta small{color:#5A5E66}
+.btn.line{color:#161618;border-color:#DCDFE3;background:#fff}
+.btn.line:hover{background:#F6F7F8}
+th{background:#161618}
+footer{background:#FFFFFF;color:#5A5E66;border-top:1px solid #DCDFE3}
+footer a:hover{color:#86601A}
+.bar{background:rgba(255,255,255,.94);border-top-color:#DCDFE3}
+.lead-form label.f,.lead-form .consent{color:#3D4047}
+.lead-form input[type=text],.lead-form input[type=tel],.lead-form select{background:#fff;color:#161618;border-color:#DCDFE3}
+.lead-form .consent a{color:#86601A}
+.lead-form .err{color:#B5442A}
+.lead-ok{color:#161618}
+.or{color:#5A5E66}.or::before,.or::after{background:#DCDFE3}
+/* articles with a cover photo keep the light header text over the photo */
+body:has(.hero.has-cover) .hdr .logo,body:has(.hero.has-cover) .hdr nav a{color:#E7E6E4}
+body:has(.hero.has-cover) .hdr .logo img{filter:brightness(0) invert(1);opacity:.92}
+body:has(.hero.has-cover) .hdr nav a.call{color:#E6CF97;border-color:rgba(201,162,77,.6)}
