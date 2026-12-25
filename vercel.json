@@ -64,6 +64,11 @@
   ],
   "redirects": [
     {
+      "source": "/((?!workshops/opc$)[wW][oO][rR][kK][sS][hH][oO][pP][sS]?(?:/(?:[oO][pP][cC](?:[^a-zA-Z0-9-].*)?)?)?)",
+      "destination": "/workshops/opc",
+      "permanent": false
+    },
+    {
       "source": "/ar.html",
       "destination": "/ar",
       "permanent": true
