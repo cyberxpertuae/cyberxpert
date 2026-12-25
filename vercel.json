@@ -10,6 +10,10 @@
       "destination": "/start.html"
     },
     {
+      "source": "/workshops/opc",
+      "destination": "/workshops/one-person-company/index.html"
+    },
+    {
       "source": "/services",
       "destination": "https://cyberxpert-services.vercel.app/"
     },
