@@ -21,7 +21,7 @@ const CONFIG = {
   cats: [["sambousa","سمبوسة"],["kibbeh","كبة"],["rolls","رولات"],["shish","شيش برك"]],
   items: [ // price = AED per piece; min = smallest order; step = +/- size
     {id:"s-veg",   cat:"sambousa",name:"سمبوسة خضار",   desc:"بحشوة الخضار",  price:2,min:20,step:10,img:"sambousa-veg"},
-    {id:"s-cheese",cat:"sambousa",name:"سمبوسة جبنة",   desc:"بحشوة الجبنة",  price:2,min:20,step:10,img:"sambousa"},
+    {id:"s-cheese",cat:"sambousa",name:"سمبوسة جبنة",   desc:"بحشوة الجبنة",  price:2,min:20,step:10,img:"sambousa-cheese"},
     {id:"k-fried", cat:"kibbeh",  name:"كبة مقلية",     desc:"كبة للقلي",     price:3,min:20,step:10,img:"kibbeh-fried"},
     {id:"k-laban", cat:"kibbeh",  name:"كبة لبنية",     desc:"كبة للطبخ باللبن",price:2,min:20,step:10,img:"kibbeh-laban"},
     {id:"rolls",   cat:"rolls",   name:"رولات مسخّن",   desc:"لفائف المسخّن", price:2,min:20,step:10,img:"rolls"},
@@ -116,6 +116,7 @@ input,select,textarea{width:100%;font:inherit;font-size:16px;min-height:50px;bor
 .nm{min-width:0}.row [data-c]{display:grid;justify-items:center}
 @media(max-width:430px){#menu{padding:10px 8px}.th,.row{grid-template-columns:minmax(0,1fr) 50px 72px 46px;gap:4px}.nm{font-size:14px;gap:4px;padding-inline:2px 6px;line-height:1.2}.ct,.pc{font-size:14px;padding:2px 4px}}
 @media(max-width:340px){.th,.row{grid-template-columns:minmax(0,1fr) 44px 62px 44px;gap:3px}.ct,.pc{font-size:12.5px;padding:2px}.add{width:44px;height:44px}.nm{font-size:12px}.zo{width:40px;height:44px}.nm img{width:34px;height:34px}}
+details.note{padding:0}details.note summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:8px 18px;font-weight:800;font-size:18px;color:var(--a)}details.note summary::-webkit-details-marker{display:none}details.note summary::after{content:"+";font-size:26px;line-height:1;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:var(--a);color:#fff}details.note[open] summary::after{content:"−"}details.note p{padding:0 18px 16px;margin:0}
 </style>
 </head>
 <body>
@@ -133,7 +134,7 @@ input,select,textarea{width:100%;font:inherit;font-size:16px;min-height:50px;bor
   </section>
   <p class="bk"><span>مفرزات رمضان… الحجز بدأ</span></p>
   <div id="menu"></div>
-  <section class="note"><h2>من هي الجدّة مريم؟</h2><p>في حوران، كان بيت الجدّة مريم يُعرف من رائحته: خبزٌ ساخن، وزيت زيتون، وقِدرٌ على النار. تعلّمت الطبخ من أمّها، وعلّمته لبناتها. واليوم يصلكم الطعم نفسه، من يديها إلى بيتكم.</p></section>
+  <details class="note"><summary>من هي الجدّة مريم؟</summary><p>في حوران، كان بيت الجدّة مريم يُعرف من رائحته: خبزٌ ساخن، وزيت زيتون، وقِدرٌ على النار. تعلّمت الطبخ من أمّها، وعلّمته لبناتها. واليوم يصلكم الطعم نفسه، من يديها إلى بيتكم.</p></details>
   <a class="sv" data-vc download="Maryam-Kitchen.vcf">احفظ رقمنا لطلبك القادم</a>
 </main>
 <footer><div class="w">نستخدم اسمك ورقمك وعنوانك لتجهيز الطلب وتوصيله فقط.</div></footer>
