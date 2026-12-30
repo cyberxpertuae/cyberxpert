@@ -18,7 +18,7 @@ const CONFIG = {
   // delivery fee in AED per emirate; null = not fixed yet (customer is told it is confirmed on WhatsApp)
   freeFrom: 200, // free delivery when the items total this or more, only for emirates that have a fee below
   delivery: {"عجمان":25,"الشارقة":30,"الذيد":30,"أم القيوين":25,"دبي":30,"أبوظبي":null,"رأس الخيمة":null,"الفجيرة":null},
-  cats: [["sambousa","سمبوسة"],["kibbeh","كبة"],["rolls","رولات"],["shish","شيش برك"],["yalanji","ورق عنب"]],
+  cats: [["sambousa","سمبوسة"],["kibbeh","كبة"],["rolls","رولات"],["shish","شيش برك"]],
   items: [ // price = AED per piece; min = smallest order; step = +/- size
     {id:"s-veg",   cat:"sambousa",name:"سمبوسة خضار",   desc:"بحشوة الخضار",  price:2,min:20,step:10,img:"sambousa"},
     {id:"s-cheese",cat:"sambousa",name:"سمبوسة جبنة",   desc:"بحشوة الجبنة",  price:2,min:20,step:10,img:"sambousa"},
@@ -26,7 +26,6 @@ const CONFIG = {
     {id:"k-laban", cat:"kibbeh",  name:"كبة لبنية",     desc:"كبة للطبخ باللبن",price:2,min:20,step:10,img:"kibbeh-laban"},
     {id:"rolls",   cat:"rolls",   name:"رولات مسخّن",   desc:"لفائف المسخّن", price:2,min:20,step:10,img:"rolls"},
     {id:"shish",   cat:"shish",   name:"شيش برك",       desc:"عجينة محشوة، للطبخ باللبن",price:1.5,min:50,step:10,img:"shish"},
-    {id:"yalanji", cat:"yalanji", name:"ورق عنب يالنجي",desc:"محشي بالأرز والخضار",price:1.5,min:50,step:10,img:"yalanji"}
   ]
 };
 </script>
@@ -77,7 +76,7 @@ input,select,textarea{width:100%;font:inherit;font-size:16px;min-height:50px;bor
 .lan{position:absolute;top:0;inset-inline-start:16px;width:34px}.mo{position:absolute;top:14px;inset-inline-end:16px;width:44px}
 .rk{font-family:"Aref Ruqaa",Tajawal,serif;font-size:38px;line-height:1.3;color:var(--a);margin:0}
 .hero h1{font-size:24px;margin:2px 0 0;font-weight:800;color:#3a1a12}.sb{margin:2px 0 12px;color:#6b4a2f}
-.phs{display:flex;justify-content:center;gap:6px}.phs img{width:18.5%;max-width:96px;height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 3px 10px #7a152633}
+.phs{display:flex;justify-content:center;gap:6px}.phs img{width:23%;max-width:96px;height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 3px 10px #7a152633}
 #menu{margin-top:16px;background:#fffaf0;border:2px solid #ecd7a6;border-radius:22px;padding:12px}
 #menu ul{list-style:none;margin:0;padding:0}
 .th,.row{display:grid;grid-template-columns:1fr 62px 84px 46px;gap:6px;align-items:center}
@@ -107,11 +106,11 @@ input,select,textarea{width:100%;font:inherit;font-size:16px;min-height:50px;bor
     <p class="rk">رمضان كريم</p>
     <h1>منيو مطبخ مريم</h1>
     <p class="sb">مفرزات بيتية حورانية لباب بيتك</p>
-    <div class="phs"><img src="/yasmeen/img/sambousa.webp" alt="سمبوسة" width="96" height="96"><img src="/yasmeen/img/kibbeh-fried.webp" alt="كبة مقلية" width="96" height="96"><img src="/yasmeen/img/rolls.webp" alt="رولات مسخّن" width="96" height="96"><img src="/yasmeen/img/shish.webp" alt="شيش برك" width="96" height="96"><img src="/yasmeen/img/yalanji.webp" alt="ورق عنب يالنجي" width="96" height="96"></div>
+    <div class="phs"><img src="/yasmeen/img/sambousa.webp" alt="سمبوسة" width="96" height="96"><img src="/yasmeen/img/kibbeh-fried.webp" alt="كبة مقلية" width="96" height="96"><img src="/yasmeen/img/rolls.webp" alt="رولات مسخّن" width="96" height="96"><img src="/yasmeen/img/shish.webp" alt="شيش برك" width="96" height="96"></div>
   </section>
   <div id="menu"></div>
   <p class="hint">السعر لأقل كمية. اضغط + لإضافة الصنف، ثم أرسل طلبك على واتساب.</p>
-  <section class="note"><h2>من هي مريم؟</h2><p>مريم هي الوالدة. تعلّمت الطبخ الحوراني من أمّها، وتطبخ منذ سنوات، وورّثته لبناتها. واليوم نُعدّ لكم الأصناف نفسها بالطعم الأصيل الذي تربّينا عليه.</p></section>
+  <section class="note"><h2>من هي مريم؟</h2><p>في حوران، كان بيت الجدّة مريم يُعرف من رائحته: خبزٌ ساخن، وزيت زيتون، وقِدرٌ على النار. تعلّمت الطبخ من أمّها، وعلّمته لبناتها. واليوم يصلكم الطعم نفسه، من يديها إلى بيتكم.</p></section>
   <a class="sv" data-vc download="Maryam-Kitchen.vcf">احفظ رقمنا لطلبك القادم</a>
 </main>
 <footer><div class="w">نستخدم اسمك ورقمك وعنوانك لتجهيز الطلب وتوصيله فقط.</div></footer>
