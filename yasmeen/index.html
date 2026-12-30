@@ -70,6 +70,7 @@ input,select,textarea{width:100%;font:inherit;font-size:16px;min-height:50px;bor
 .sumb{background:var(--soft);border-radius:14px;padding:12px 16px;margin-top:16px}.sumb>div{display:flex;justify-content:space-between}.tot{font-size:20px;font-weight:800;padding-top:8px;margin-top:8px;border-top:1px solid #e0d8cd}
 .nudge{color:var(--a);font-weight:700;font-size:15px;margin:4px 0 0}.nudge:empty{display:none}.err{color:#b3123f;font-weight:700;min-height:26px;margin:8px 0 0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.sv{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:14px;border:1.5px solid var(--a);color:var(--a);border-radius:14px;font-weight:800;text-decoration:none;background:#fff}
 </style>
 </head>
 <body>
@@ -83,6 +84,7 @@ input,select,textarea{width:100%;font:inherit;font-size:16px;min-height:50px;bor
   <div class="in"><h1>منيو المفرزات</h1><p>مفرزات بيتية حورانية، توصيل لباب بيتك. اختر الكمية وأرسل طلبك على واتساب.</p><span class="rm">مفرزات رمضان… الحجز بدأ</span></div>
   <div id="menu"></div>
   <section class="note"><h2>من هي مريم؟</h2><p>مريم جدّة من حوران، تطبخ لأهل بيتها منذ سنين طويلة، وتُعدّ لكم بيديها الأصناف نفسها بالطعم الحوراني الأصيل.</p></section>
+  <a class="sv" data-vc download="Maryam-Kitchen.vcf">احفظ رقمنا لطلبك القادم</a>
 </main>
 <footer><div class="w">نستخدم اسمك ورقمك وعنوانك لتجهيز الطلب وتوصيله فقط.</div></footer>
 <div class="go" id="go"><small class="fd">توصيل مجاني من 200 درهم لمناطق محددة</small><button data-open><span id="goN"></span><span id="goT"></span></button></div>
@@ -102,6 +104,7 @@ input,select,textarea{width:100%;font:inherit;font-size:16px;min-height:50px;bor
   <div class="sumb" aria-live="polite"><div><span>الأصناف</span><b id="sum"></b></div><div><span>التوصيل</span><b id="fee"></b></div><p id="nudge" class="nudge"></p><div class="tot"><span>المجموع</span><span id="all"></span></div></div>
   <p class="err" id="err" role="alert"></p>
   <button class="btn send">أرسل الطلب على واتساب</button>
+  <a class="sv" data-vc download="Maryam-Kitchen.vcf">احفظ رقمنا لطلبك القادم</a>
  </form></div></dialog>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],C=CONFIG,KEY="maryam_cart_v1";
@@ -140,6 +143,7 @@ $("#f").addEventListener("submit",e=>{e.preventDefault();const f=e.target,er=$("
   if(!/^(05\d{8}|(00)?9715\d{8})$/.test(ph)){er.textContent="رقم الهاتف غير صحيح. مثال: 0501234567";f.phone.focus();return}
   f.phone.value=ph;
   window.open(`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(message(f))}`,"_blank","noopener")});
+try{const u=URL.createObjectURL(new Blob(["BEGIN:VCARD\r\nVERSION:3.0\r\nN:;مطبخ مريم;;;\r\nFN:مطبخ مريم\r\nORG:مطبخ مريم\r\nTEL;TYPE=CELL:+"+C.whatsapp+"\r\nNOTE:مفرزات بيتية حورانية\r\nEND:VCARD\r\n"],{type:"text/vcard;charset=utf-8"}));$$("[data-vc]").forEach(a=>a.href=u)}catch(e){$$("[data-vc]").forEach(a=>a.hidden=true)}
 draw();sync();
 </script>
 </body></html>
