@@ -15,8 +15,8 @@
 const CONFIG = {
   whatsapp: "971581040384",
   preview: true,                      // false hides the "preview" note
-  deliveryNote: "رسوم التوصيل حسب المنطقة",
-  emirates: ["أبوظبي","دبي","الشارقة","عجمان","أم القيوين","رأس الخيمة","الفجيرة"],
+  // delivery fee in AED per emirate; null = not fixed yet (customer is told it is confirmed on WhatsApp)
+  delivery: {"عجمان":25,"الشارقة":null,"دبي":null,"أبوظبي":null,"أم القيوين":null,"رأس الخيمة":null,"الفجيرة":null},
   cats: [["all","الكل"],["sambousa","سمبوسة"],["kibbeh","كبة"],["rolls","رولات"],["shish","شيش برك"],["yalanji","ورق عنب"]],
   items: [ // price = AED per piece; min = smallest order; step = +/- size
     {id:"s-veg",   cat:"sambousa",name:"سمبوسة خضار",   desc:"بحشوة الخضار",  price:2,  min:20,step:10,top:1,img:"u:1747008624832-e068ee496908"},
@@ -111,7 +111,7 @@ dialog::backdrop{background:#0d2a08a6}
 .ln{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .ln b{font-weight:800}.ln span{color:var(--mut);font-size:15px}.ln .q{min-width:142px}
 .tot{display:flex;justify-content:space-between;font-size:20px;font-weight:900;color:var(--ink);padding-top:12px}
-.note{color:var(--mut);font-size:14px;margin-bottom:10px}
+.sumb{background:var(--mint);border-radius:14px;padding:12px 16px;margin-top:16px}.sumb>div:not(.tot){display:flex;justify-content:space-between}.sumb .tot{padding-top:6px;margin-top:6px;border-top:1px solid var(--mint2)}
 label{display:block;font-weight:700;margin-top:12px;font-size:15px}
 label i{font-style:normal;font-weight:400;color:var(--mut)}
 input,select,textarea{width:100%;font-size:16px;min-height:50px;border:1.5px solid #c4d3ba;border-radius:12px;padding:10px 14px;background:#fff;margin-top:4px}
@@ -162,7 +162,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--gd);outline:2px solid
 <dialog id="dlg" aria-labelledby="dT"><div class="dh"><h2 id="dT">طلبك</h2><button id="cls" aria-label="إغلاق">×</button></div>
  <div class="db"><div id="lines"></div>
  <form id="f" novalidate hidden>
-  <div class="tot"><span>المجموع</span><span id="sum"></span></div><p class="note" id="dn"></p>
+  
   <div class="two"><label>الاسم<input name="name" autocomplete="name" maxlength="60" required></label>
   <label>رقم الهاتف<input name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" maxlength="18" placeholder="05xxxxxxxx" required></label>
   <label>الإمارة<select name="em" required></select></label>
@@ -171,6 +171,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--gd);outline:2px solid
   <label>موعد التوصيل المناسب <i>(اختياري)</i><input name="when" maxlength="80" placeholder="مثال: الخميس بعد العصر"></label>
   <label>ملاحظات <i>(اختياري)</i><textarea name="notes" maxlength="300"></textarea></label>
   <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+  <div class="sumb" aria-live="polite"><div><span>الأصناف</span><b id="sum"></b></div><div><span>التوصيل</span><b id="fee"></b></div><div class="tot"><span>المجموع</span><span id="all"></span></div></div>
   <p class="err" id="err" role="alert"></p>
   <button class="btn send">أرسل الطلب على واتساب</button>
  </form></div></dialog>
@@ -196,19 +197,21 @@ function sync(){
   const ids=C.items.filter(i=>cart[i.id]),pcs=ids.reduce((a,i)=>a+cart[i.id],0);
   $("#go").classList.toggle("on",!!ids.length);$("#goN").textContent=`إتمام الطلب (${pcs} حبة)`;$("#goT").textContent=aed(total());
   $("#lines").innerHTML=ids.length?ids.map(i=>`<div class="ln"><div><b>${i.name}</b><br><span>${aed(cart[i.id]*i.price)}</span></div>${ctrl(i)}</div>`).join(""):`<p style="padding:26px 0;text-align:center">لم تختر أي صنف بعد.</p>`;
-  $("#f").hidden=!ids.length;$("#sum").textContent=aed(total());
+  $("#f").hidden=!ids.length;money();
 }
+const fee=()=>C.delivery[$("#f").em.value];
+function money(){const e=$("#f").em.value,d=fee();$("#sum").textContent=aed(total());$("#fee").textContent=!e?"اختر الإمارة":d==null?"نؤكده على واتساب":aed(d);$("#all").textContent=aed(total()+(d||0))}
 function change(id,d){const i=it(id),q=cart[id]||0;let v=d>0?(q?q+i.step:i.min):q-i.step;if(v<i.min)delete cart[id];else cart[id]=Math.min(v,2000);sync()}
 function pick(c){cat=c;draw();$("#menu").scrollIntoView()}
 $("#cats").innerHTML=C.cats.map(([id,l])=>{const i=C.items.find(x=>x.cat===id);return `<button data-cat="${id}"><i>${i?`<img src="${src(i.img,140)}" alt="" width="68" height="68">`:"الكل"}</i>${l}</button>`}).join("");
 $$("[data-img]").forEach(e=>e.src=src(it(e.dataset.img).img,260));$("#heroImg").src=src(C.hero,740);
-$("#pv").hidden=!C.preview;$("#dn").textContent=C.deliveryNote+"، وتُضاف إلى المجموع.";
-$("#f").em.innerHTML=`<option value="">اختر</option>`+C.emirates.map(e=>`<option>${e}</option>`).join("");
+$("#pv").hidden=!C.preview;
+$("#f").em.innerHTML=`<option value="">اختر</option>`+Object.keys(C.delivery).map(e=>`<option>${e}</option>`).join("");$("#f").em.addEventListener("change",money);
 document.addEventListener("click",e=>{const b=e.target.closest("[data-d]"),c=e.target.closest("[data-cat]");
   if(b){const id=b.dataset.id,d=b.dataset.d,box=b.closest("[data-c]")?`[data-c="${id}"]`:"#lines";change(id,+d);const nx=$(`${box} [data-id="${id}"][data-d="${d}"]`)||$(`${box} [data-id="${id}"]`);nx&&nx.focus({preventScroll:true})}
   else if(c)pick(c.dataset.cat);else if(e.target.closest("[data-open]"))$("#dlg").showModal();else if(e.target.id==="cls"||e.target===$("#dlg"))$("#dlg").close()});
 function message(f){const ids=C.items.filter(i=>cart[i.id]),v=k=>f[k].value.trim();
-  return ["*طلب جديد - مطبخ مريم*","",...ids.map((i,x)=>`${x+1}. ${i.name}: ${cart[i.id]} حبة × ${n(i.price)} = ${aed(cart[i.id]*i.price)}`),"",`*المجموع: ${aed(total())}* (بدون التوصيل)`,"","*التوصيل*",`الاسم: ${v("name")}`,`الهاتف: ${v("phone")}`,`العنوان: ${v("em")}، ${v("area")}، ${v("addr")}`,...(v("when")?[`الموعد المناسب: ${v("when")}`]:[]),...(v("notes")?[`ملاحظات: ${v("notes")}`]:[])].join("\n")}
+  return ["*طلب جديد - مطبخ مريم*","",...ids.map((i,x)=>`${x+1}. ${i.name}: ${cart[i.id]} حبة × ${n(i.price)} = ${aed(cart[i.id]*i.price)}`),"",`الأصناف: ${aed(total())}`,`التوصيل (${v("em")}): ${fee()==null?"يُحدد لاحقاً":aed(fee())}`,`*المجموع: ${aed(total()+(fee()||0))}*${fee()==null?" (بدون التوصيل)":""}`,"","*التوصيل*",`الاسم: ${v("name")}`,`الهاتف: ${v("phone")}`,`العنوان: ${v("em")}، ${v("area")}، ${v("addr")}`,...(v("when")?[`الموعد المناسب: ${v("when")}`]:[]),...(v("notes")?[`ملاحظات: ${v("notes")}`]:[])].join("\n")}
 $("#f").addEventListener("submit",e=>{e.preventDefault();const f=e.target,er=$("#err");er.textContent="";if(f.website.value)return;
   const bad=["name","phone","em","area","addr"].find(k=>!f[k].value.trim());
   if(bad){er.textContent="يرجى تعبئة: "+({name:"الاسم",phone:"رقم الهاتف",em:"الإمارة",area:"المنطقة",addr:"العنوان"})[bad];f[bad].focus();return}
