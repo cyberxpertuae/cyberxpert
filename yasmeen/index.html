@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#66a810">
 <link rel="icon" href="/yasmeen/img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
 <script>
 /* ===== CONFIG: edit prices, minimums and delivery here ===== */
 const CONFIG = {
@@ -42,13 +42,13 @@ header{background:#fff;border-bottom:1px solid var(--line)}
 .hd{display:flex;align-items:center;gap:12px;padding-block:12px}
 .hd img{width:52px;height:auto;flex:none}.hd div{flex:1;min-width:0}.hd b{display:block;font-size:22px;font-weight:800;line-height:1.3}.hd small{color:var(--mut);font-size:14px}
 .ic{width:46px;height:46px;border:1px solid var(--line);border-radius:12px;display:grid;place-items:center;flex:none;color:var(--a)}.ic svg{width:22px;height:22px}
-.in{padding-block:22px 4px}.in h1{font-size:26px;margin:0 0 4px;font-weight:800}.in p{margin:0;color:var(--mut)}
-.rm{display:inline-block;margin-top:12px;background:var(--soft);color:var(--a);font-weight:700;border-radius:8px;padding:4px 12px;font-size:15px}
-#menu h2{font-size:20px;margin:28px 0 4px;color:var(--a);font-weight:800}
-#menu ul{list-style:none;margin:0;padding:0}
-.row{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
-.row .tx{min-width:0;flex:1}.ph{width:96px;height:96px;border-radius:14px;object-fit:cover;flex:none;background:var(--soft)}.row h3{margin:0;font-size:18px;font-weight:700}.row p{margin:0;color:var(--mut);font-size:15px}
-.pr{font-weight:800;margin-inline-end:10px}.min{color:var(--mut);font-size:14px;white-space:nowrap}
+
+
+
+
+
+
+
 .add{min-width:70px;min-height:46px;border:1.5px solid var(--a);color:var(--a);border-radius:12px;font-weight:800;background:#fff}
 .q{display:flex;align-items:center;gap:6px;flex:none}.q button{width:46px;height:46px;border-radius:12px;background:var(--a);color:#fff;font-size:24px;font-weight:700;line-height:1}.q b{min-width:66px;text-align:center;font-size:15px;white-space:nowrap}
 .note{margin-top:26px;background:var(--soft);border-radius:14px;padding:16px 18px}.note h2{margin:0 0 4px;font-size:18px}.note p{margin:0;color:#44413c}
@@ -70,7 +70,27 @@ input,select,textarea{width:100%;font:inherit;font-size:16px;min-height:50px;bor
 .nudge{color:var(--a);font-weight:700;font-size:15px;margin:4px 0 0}.nudge:empty{display:none}.err{color:#b3123f;font-weight:700;min-height:26px;margin:8px 0 0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .sv{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:14px;border:1.5px solid var(--a);color:var(--a);border-radius:14px;font-weight:800;text-decoration:none;background:#fff}
-.pr{white-space:nowrap}@media(max-width:560px){.row{display:grid;grid-template-columns:88px 1fr;align-items:start;column-gap:12px;row-gap:8px}.ph{width:88px;height:88px;grid-row:1/3}.row [data-c]{grid-column:2}.min{display:block}.add{width:100%;min-height:44px}.q{justify-content:space-between}.q b{flex:1}}
+
+
+:root{--a:#7a1526;--gold:#c9962e;--bg:#fbf3e6;--soft:#f6e7cf;--line:#ecdcc0}
+.hero{position:relative;text-align:center;margin-top:16px;padding:22px 16px 18px;border-radius:22px;background:radial-gradient(circle at 50% 0,#fff7df 0,#f8e6c4 70%);border:2px solid #ecd7a6;overflow:hidden}
+.lan{position:absolute;top:0;inset-inline-start:16px;width:34px}.mo{position:absolute;top:14px;inset-inline-end:16px;width:44px}
+.rk{font-family:"Aref Ruqaa",Tajawal,serif;font-size:38px;line-height:1.3;color:var(--a);margin:0}
+.hero h1{font-size:24px;margin:2px 0 0;font-weight:800;color:#3a1a12}.sb{margin:2px 0 12px;color:#6b4a2f}
+.phs{display:flex;justify-content:center;gap:8px}.phs img{width:23%;max-width:96px;height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 3px 10px #7a152633}
+#menu{margin-top:16px;background:#fffaf0;border:2px solid #ecd7a6;border-radius:22px;padding:12px}
+#menu ul{list-style:none;margin:0;padding:0}
+.th,.row{display:grid;grid-template-columns:1fr 62px 84px 46px;gap:6px;align-items:center}
+.th span{background:var(--a);color:#fff;border-radius:999px;text-align:center;font-weight:800;padding:3px 0;font-size:15px}.th span:last-child{background:none}
+.row{padding:5px 0;border:0}
+.nm,.ct,.pc{background:#fff;border:1px solid var(--line);border-radius:999px;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:15px;line-height:1.25;padding:2px 8px}
+.nm{justify-content:flex-start;padding-inline-start:14px;font-size:16px}.pc{color:var(--a);font-weight:800;white-space:nowrap}.ct{white-space:nowrap}
+.add{min-width:0;width:46px;min-height:44px;border-radius:50%;font-size:24px;line-height:1;padding:0;background:var(--a);color:#fff;border:0}
+.row [data-c]:has(.q){grid-column:1/-1}.q{justify-content:center;gap:10px}.q b{flex:none;min-width:80px}.q button{width:44px;height:44px;border-radius:50%}
+.dv{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:8px 20px}
+.hint{text-align:center;color:#6b4a2f;font-size:14px;margin:10px 0 0}
+.note{border:2px solid #ecd7a6}
+@media(max-width:380px){.th,.row{grid-template-columns:1fr 54px 76px 44px;gap:4px}.nm{font-size:15px;padding-inline-start:10px}.rk{font-size:32px}}
 </style>
 </head>
 <body>
@@ -81,8 +101,16 @@ input,select,textarea{width:100%;font:inherit;font-size:16px;min-height:50px;bor
   <a class="ic" data-tel aria-label="اتصال بمطبخ مريم"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1Z"/></svg></a><a class="ic" data-wa target="_blank" rel="noopener" aria-label="واتساب مطبخ مريم"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.300 18.900L4 20Z"/><path d="M9 8.500c0 3.500 3 6.500 6.500 6.500l.8-1.800-2-1-1 .8a5 5 0 0 1-2.300-2.300l.8-1-1-2L9 8.500Z"/></svg></a>
 </div></header>
 <main class="w">
-  <div class="in"><h1>منيو المفرزات</h1><p>مفرزات بيتية حورانية، توصيل لباب بيتك. اختر الكمية وأرسل طلبك على واتساب.</p><span class="rm">مفرزات رمضان… الحجز بدأ</span></div>
+  <section class="hero">
+    <svg class="lan" viewBox="0 0 40 90" aria-hidden="true"><path d="M20 0v14" stroke="#c9962e" stroke-width="2"/><path d="M12 14h16l3 8H9z" fill="#c9962e"/><rect x="9" y="22" width="22" height="34" rx="6" fill="#ffe9a8" stroke="#c9962e" stroke-width="2.5"/><path d="M20 22v34M9 39h22" stroke="#c9962e" stroke-width="1.5"/><path d="M9 56h22l-4 9H13z" fill="#c9962e"/><path d="M20 65v10" stroke="#c9962e" stroke-width="2"/><circle cx="20" cy="78" r="3" fill="#c9962e"/></svg>
+    <svg class="mo" viewBox="0 0 60 60" aria-hidden="true"><path d="M44 46A24 24 0 1 1 38 8a19 19 0 1 0 6 38z" fill="#c9962e"/></svg>
+    <p class="rk">رمضان كريم</p>
+    <h1>منيو مطبخ مريم</h1>
+    <p class="sb">مفرزات بيتية حورانية لباب بيتك</p>
+    <div class="phs"><img src="/yasmeen/img/sambousa.webp" alt="سمبوسة" width="96" height="96"><img src="/yasmeen/img/kibbeh-fried.webp" alt="كبة مقلية" width="96" height="96"><img src="/yasmeen/img/rolls.webp" alt="رولات مسخّن" width="96" height="96"><img src="/yasmeen/img/yalanji.webp" alt="ورق عنب يالنجي" width="96" height="96"></div>
+  </section>
   <div id="menu"></div>
+  <p class="hint">السعر لأقل كمية. اضغط + لإضافة الصنف، ثم أرسل طلبك على واتساب.</p>
   <section class="note"><h2>من هي مريم؟</h2><p>مريم جدّة من حوران، تطبخ لأهل بيتها منذ سنين طويلة، وتُعدّ لكم بيديها الأصناف نفسها بالطعم الحوراني الأصيل.</p></section>
   <a class="sv" data-vc download="Maryam-Kitchen.vcf">احفظ رقمنا لطلبك القادم</a>
 </main>
@@ -113,9 +141,9 @@ const it=id=>C.items.find(x=>x.id===id),n=v=>String(+v.toFixed(2)),aed=v=>`${n(v
 let cart={};
 try{const s=JSON.parse(localStorage.getItem(KEY)||"{}");for(const k in s){const i=it(k);if(i&&Number.isInteger(s[k])&&s[k]>=i.min&&s[k]<=2000)cart[k]=s[k]}}catch(e){}
 const total=()=>Object.keys(cart).reduce((a,k)=>a+cart[k]*it(k).price,0);
-const ctrl=i=>cart[i.id]?`<div class="q"><button data-d="1" data-id="${i.id}" aria-label="زيادة ${i.name}">+</button><b>${cart[i.id]} حبة</b><button data-d="-1" data-id="${i.id}" aria-label="إنقاص ${i.name}">−</button></div>`:`<button class="add" data-d="1" data-id="${i.id}" aria-label="أضف ${i.name}">أضف</button>`;
-const row=i=>`<li class="row"><img class="ph" src="${src(i.img)}" alt="${i.name}" width="96" height="96" loading="lazy"><div class="tx"><h3>${i.name}</h3><p>${i.desc}</p><span class="pr">${n(i.price)} درهم للحبة</span><span class="min">أقل طلب ${i.min} حبة</span></div><div data-c="${i.id}">${ctrl(i)}</div></li>`;
-function draw(){$("#menu").innerHTML=C.cats.map(([id,l])=>`<section><h2>${l}</h2><ul>${C.items.filter(i=>i.cat===id).map(row).join("")}</ul></section>`).join("")}
+const ctrl=i=>cart[i.id]?`<div class="q"><button data-d="1" data-id="${i.id}" aria-label="زيادة ${i.name}">+</button><b>${cart[i.id]} حبة</b><button data-d="-1" data-id="${i.id}" aria-label="إنقاص ${i.name}">−</button></div>`:`<button class="add" data-d="1" data-id="${i.id}" aria-label="أضف ${i.name}">+</button>`;
+const row=i=>`<li class="row"><span class="nm">${i.name}</span><span class="ct">${i.min} حبة</span><span class="pc">${n(i.price*i.min)} درهم</span><div data-c="${i.id}">${ctrl(i)}</div></li>`;
+function draw(){$("#menu").innerHTML=`<div class="th"><span>النوع</span><span>العدد</span><span>السعر</span><span></span></div>`+C.cats.map(([id])=>`<ul>${C.items.filter(i=>i.cat===id).map(row).join("")}</ul>`).join(`<div class="dv" aria-hidden="true"></div>`)}
 function sync(){
   try{localStorage.setItem(KEY,JSON.stringify(cart))}catch(e){}
   $$("[data-c]").forEach(e=>e.innerHTML=ctrl(it(e.dataset.c)));
