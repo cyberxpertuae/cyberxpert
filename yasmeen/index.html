@@ -20,7 +20,7 @@ const CONFIG = {
   delivery: {"عجمان":25,"الشارقة":30,"الذيد":30,"أم القيوين":25,"دبي":30,"أبوظبي":null,"رأس الخيمة":null,"الفجيرة":null},
   cats: [["sambousa","سمبوسة"],["kibbeh","كبة"],["rolls","رولات"],["shish","شيش برك"]],
   items: [ // price = AED per piece; min = smallest order; step = +/- size
-    {id:"s-veg",   cat:"sambousa",name:"سمبوسة خضار",   desc:"بحشوة الخضار",  price:2,min:20,step:10,img:"sambousa"},
+    {id:"s-veg",   cat:"sambousa",name:"سمبوسة خضار",   desc:"بحشوة الخضار",  price:2,min:20,step:10,img:"sambousa-veg"},
     {id:"s-cheese",cat:"sambousa",name:"سمبوسة جبنة",   desc:"بحشوة الجبنة",  price:2,min:20,step:10,img:"sambousa"},
     {id:"k-fried", cat:"kibbeh",  name:"كبة مقلية",     desc:"كبة للقلي",     price:3,min:20,step:10,img:"kibbeh-fried"},
     {id:"k-laban", cat:"kibbeh",  name:"كبة لبنية",     desc:"كبة للطبخ باللبن",price:2,min:20,step:10,img:"kibbeh-laban"},
@@ -79,7 +79,7 @@ input,select,textarea{width:100%;font:inherit;font-size:16px;min-height:50px;bor
 
 #menu{margin-top:16px;background:#fffaf0;border:2px solid #ecd7a6;border-radius:22px;padding:12px}
 #menu ul{list-style:none;margin:0;padding:0}
-.th,.row{display:grid;grid-template-columns:1fr 62px 84px 46px;gap:6px;align-items:center}
+.th,.row{display:grid;grid-template-columns:minmax(0,1fr) 62px 84px 46px;gap:6px;align-items:center}
 .th span{background:var(--a);color:#fff;border-radius:999px;text-align:center;font-weight:800;padding:3px 0;font-size:15px}.th span:last-child{background:none}
 .row{padding:5px 0;border:0}
 .nm,.ct,.pc{background:#fff;border:1px solid var(--line);border-radius:999px;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:15px;line-height:1.25;padding:2px 8px}
@@ -89,7 +89,7 @@ input,select,textarea{width:100%;font:inherit;font-size:16px;min-height:50px;bor
 .dv{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:8px 20px}
 .hint{text-align:center;color:#6b4a2f;font-size:14px;margin:10px 0 0}
 .note{border:2px solid #ecd7a6}
-@media(max-width:380px){.th,.row{grid-template-columns:1fr 54px 76px 44px;gap:4px}.nm{font-size:15px;padding-inline-start:10px}}
+@media(max-width:380px){.th,.row{grid-template-columns:minmax(0,1fr) 54px 76px 44px;gap:4px}.nm{font-size:15px;padding-inline-start:10px}}
 
 .hero{position:relative;margin-top:14px;border-radius:24px;overflow:hidden;container-type:inline-size;box-shadow:0 10px 26px #7a152630,0 2px 0 #fff inset;border:3px solid #f1d9a0;aspect-ratio:1;direction:ltr}
 .hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -113,6 +113,9 @@ input,select,textarea{width:100%;font:inherit;font-size:16px;min-height:50px;bor
 @media(max-width:640px){#zm{margin:auto;width:92vw;border-radius:22px}}
 .yr{position:absolute;left:53%;top:33.6%;translate:-50% 0;margin:0;font-weight:800;font-size:5cqw;line-height:1;color:#b07a12;letter-spacing:.35em;padding-inline-start:.35em;text-shadow:0 .3cqw 0 #fff9}
 .bk{text-align:center;margin:14px 0 0}.bk span{display:inline-block;font-weight:800;font-size:17px;color:#7a1526;background:linear-gradient(#fff3c9,#f6d98a);border:2px solid #e2bd62;border-radius:999px;padding:5px 20px;box-shadow:0 3px 0 #cfa64a,0 6px 10px #7a15261f}#menu{margin-top:12px}
+.nm{min-width:0}.row [data-c]{display:grid;justify-items:center}
+@media(max-width:430px){#menu{padding:10px 8px}.th,.row{grid-template-columns:minmax(0,1fr) 50px 72px 46px;gap:4px}.nm{font-size:14px;gap:4px;padding-inline:2px 6px;line-height:1.2}.ct,.pc{font-size:14px;padding:2px 4px}}
+@media(max-width:340px){.th,.row{grid-template-columns:minmax(0,1fr) 44px 62px 44px;gap:3px}.ct,.pc{font-size:12.5px;padding:2px}.add{width:44px;height:44px}.nm{font-size:12px}.zo{width:40px;height:44px}.nm img{width:34px;height:34px}}
 </style>
 </head>
 <body>
