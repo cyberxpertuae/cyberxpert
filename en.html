@@ -42,32 +42,33 @@
     عنوان الموقع موجود في وسوم SEO بالأعلى: ابحث عن "cyberxpert.ae".
 
   LANGUAGE LINKS  /  روابط اللغة
-  - /ar  opens Arabic, / is English. /en redirects (301) to / so Google sees no duplicate.
-    Also works as ?lang=ar or #ar. The visitor's choice is remembered.
+  - /  is Arabic (index.html, GENERATED), /en is English (en.html, the source).
+    Edit en.html only, then run: node tools/make-home.mjs
+    /ar redirects (301) to /. ?lang=en and #en open /en.
 ============================================================================
 -->
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>سايبر إكسبرت | شركة ذكاء اصطناعي وتطبيقات في أبوظبي</title>
-<meta name="description" content="سايبر إكسبرت (CyberXpert) شركة مرخّصة في أبوظبي لتطوير حلول الذكاء الاصطناعي: منظومات متطورة ترد على عملائك في واتساب وإنستغرام، وتطبيقات الجوال، والمواقع والمتاجر، وأتمتة الأعمال، ومخططات لوحات التحكم. نخدم جميع إمارات الدولة.">
+<title>Cyber Xpert — Advanced AI Systems &amp; App Development, Abu Dhabi | سايبر إكسبرت</title>
+<meta name="description" content="Cyber Xpert is an Abu Dhabi AI development company building advanced AI systems for WhatsApp and Instagram, machine-learning solutions, mobile apps and websites for businesses across the UAE and the GCC.">
 <meta name="keywords" content="AI development company Abu Dhabi, AI systems UAE, WhatsApp AI automation, Instagram DM automation, chatbot development Abu Dhabi, machine learning UAE, mobile app development Abu Dhabi, app developers UAE, AI automation for business, شركة ذكاء اصطناعي أبو ظبي, تطوير تطبيقات الجوال أبو ظبي, منظومة متطورة واتساب, روبوت محادثة, أتمتة انستقرام, تعلم الآلة الإمارات, تصميم مواقع أبو ظبي">
 <meta name="author" content="Cyber Xpert">
 <meta name="robots" content="index, follow">
-<link rel="canonical" id="canonicalLink" href="https://www.cyberxpert.ae/ar">
-<link rel="alternate" hreflang="en" href="https://www.cyberxpert.ae/">
-<link rel="alternate" hreflang="ar" href="https://www.cyberxpert.ae/ar">
+<link rel="canonical" id="canonicalLink" href="https://www.cyberxpert.ae/en">
+<link rel="alternate" hreflang="en" href="https://www.cyberxpert.ae/en">
+<link rel="alternate" hreflang="ar" href="https://www.cyberxpert.ae/">
 <link rel="alternate" hreflang="x-default" href="https://www.cyberxpert.ae/">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cyber Xpert">
-<meta property="og:title" content="سايبر إكسبرت — منظومات متطورة وتطبيقات جوال ومواقع في الإمارات">
+<meta property="og:title" content="Cyber Xpert — Advanced AI Systems, AI Development &amp; Mobile Apps in the UAE">
 <meta property="og:description" content="Advanced AI systems that sell on WhatsApp and Instagram, machine learning, mobile apps and websites, built in the UAE. سايبر إكسبرت: منظومات متطورة وتطبيقات جوال ومواقع.">
-<meta property="og:locale" content="ar_AE">
-<meta property="og:locale:alternate" content="en_AE">
-<meta property="og:url" id="ogUrl" content="https://www.cyberxpert.ae/ar">
+<meta property="og:locale" content="en_AE">
+<meta property="og:locale:alternate" content="ar_AE">
+<meta property="og:url" id="ogUrl" content="https://www.cyberxpert.ae/en">
 <meta property="og:image" content="https://www.cyberxpert.ae/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -1109,7 +1110,6 @@ document.addEventListener('click', function(e){
 }, true);
 </script>
 <!-- End Meta Pixel Code -->
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://www.cyberxpert.ae/#org", "name": "سايبر إكسبرت", "alternateName": ["Cyber Xpert", "CyberXpert", "سايبر اكسبرت"], "legalName": "سايبر اكسبرت خدمات تطوير الذكاء الاصطناعي - ذ.م.م - ش.ش.و", "url": "https://www.cyberxpert.ae/ar", "logo": "https://www.cyberxpert.ae/assets/logo.png", "telephone": "+971541323331", "email": "info@cyberxpert.ae", "address": {"@type": "PostalAddress", "addressLocality": "أبوظبي", "addressCountry": "AE"}, "areaServed": "AE"}</script>
 </head>
 <body>
 
@@ -1131,12 +1131,12 @@ document.addEventListener('click', function(e){
       <a href="#contact" data-i18n="nav.contact">Contact</a>
       <a class="hdr-login js-agents" href="#" data-i18n="nav.login">Sign in</a>
       <a class="hdr-start js-agents" href="#" data-i18n="nav.try">Try the system</a>
-      <button class="lang-toggle" id="langToggleDesktop" type="button">العربية</button>
+      <a class="lang-toggle" id="langToggleDesktop" href="/" hreflang="ar">العربية</a>
     </nav>
     <div class="header-right">
       <a class="hdr-login-icon js-agents" href="#" aria-label="Sign in" title="Sign in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
       <a class="hdr-start js-agents" href="#" data-i18n="nav.try">Try the system</a>
-      <button class="lang-toggle" id="langToggleMobile" type="button" aria-label="Switch language">AR</button>
+      <a class="lang-toggle" id="langToggleMobile" href="/" hreflang="ar" aria-label="التبديل إلى العربية">AR</a>
       <button class="hamburger" id="hamburgerBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menuOverlay">
         <span></span><span></span><span></span>
       </button>
@@ -1764,34 +1764,22 @@ const UI_EN = { "form.error": "Please add your name, phone number and a few proj
       ? 'سايبر إكسبرت | شركة ذكاء اصطناعي وتطبيقات في أبوظبي'
       : 'Cyber Xpert — Advanced AI Systems & App Development, Abu Dhabi | سايبر إكسبرت';
     store.set(lang);
-    // self-canonical per language URL, so hreflang is honoured | رابط قانوني لكل لغة
-    (function(){
-      const base = CONFIG.siteUrl.replace(/\/+$/, '');
-      const path = location.pathname.toLowerCase().replace(/\/+$/, '');
-      // only two indexable URLs: / (English) and /ar (Arabic). No /en, no query strings.
-      const q = new URLSearchParams(location.search).get('lang');
-      const self = (/\/ar$/.test(path) || q === 'ar') ? base + '/ar' : base + '/';
-      const c = document.getElementById('canonicalLink'); if(c) c.href = self;
-      const o = document.getElementById('ogUrl');         if(o) o.content = self;
-    })();
     applyConfig();
     // keep open FAQ / card panels sized correctly after text swap
     $$('.faq-item.open .faq-a, .diff-card.open .more').forEach(p => p.style.maxHeight = p.scrollHeight + 'px');
   }
-  const toggleLang = () => applyLang(isAr() ? 'en' : 'ar');
-  $('#langToggleDesktop').addEventListener('click', toggleLang);
-  $('#langToggleMobile').addEventListener('click', toggleLang);
-
-  // initial language: /ar or /en path → ?lang= → #ar/#en → Arabic by default
+  // one URL per language: / is Arabic, /en is English | لكل لغة رابط واحد
+  $$('.lang-toggle').forEach(a => a.addEventListener('click', () => { a.href = a.getAttribute('href').split('#')[0] + (/^#(ar|en)$/i.test(location.hash) ? '' : location.hash); }));
   (function(){
-    const path = location.pathname.toLowerCase().replace(/\/+$/, '');
-    const q = new URLSearchParams(location.search).get('lang');
-    const h = location.hash.toLowerCase();
-    let lang = null;
-    if(/\/ar$/.test(path)) lang = 'ar'; else if(/\/en$/.test(path)) lang = 'en';
-    else if(q === 'ar' || q === 'en') lang = q;
-    else if(h === '#ar' || h === '#en') lang = h.slice(1);
-    else lang = 'ar'; // owner 2026-12-20: always open in Arabic unless English is asked for explicitly (/en, ?lang=en, #en)
+    const lang = isAr() ? 'ar' : 'en';
+    const p = new URLSearchParams(location.search);
+    const asked = (p.get('lang') || location.hash.slice(1)).toLowerCase();
+    if((asked === 'ar' || asked === 'en') && asked !== lang){
+      p.delete('lang');
+      const q = p.toString();
+      location.replace((asked === 'en' ? '/en' : '/') + (q ? '?' + q : ''));
+      return;
+    }
     applyLang(lang);
   })();
 

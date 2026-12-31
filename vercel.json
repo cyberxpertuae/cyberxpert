@@ -2,8 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
-      "source": "/ar",
-      "destination": "/ar.html"
+      "source": "/en",
+      "destination": "/en.html"
     },
     {
       "source": "/start",
@@ -69,23 +69,40 @@
       "permanent": false
     },
     {
-      "source": "/ar.html",
-      "destination": "/ar",
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en",
       "permanent": true
     },
     {
-      "source": "/en",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/en/",
+      "source": "/ar",
       "destination": "/",
       "permanent": true
     },
     {
       "source": "/ar/",
-      "destination": "/ar",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/ar.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/en/",
+      "destination": "/en",
+      "permanent": true
+    },
+    {
+      "source": "/en.html",
+      "destination": "/en",
       "permanent": true
     },
     {

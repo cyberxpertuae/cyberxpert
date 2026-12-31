@@ -135,7 +135,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <script>{const st=document.getElementById('sticky'),seen=new Set();const io=new IntersectionObserver(es=>{for(const e of es){e.isIntersecting?seen.add(e.target):seen.delete(e.target)}st.classList.toggle('on',seen.size===0)});io.observe(document.getElementById('heroBtn'));io.observe(document.getElementById('endBtn'));}</script>
 <div class="consent" id="consentBar" role="region" aria-label="ملفات تعريف الارتباط" hidden>
  <p>نستخدم إحصاءات جوجل وبكسل ميتا لقياس الزيارات وعرض إعلاناتنا لمن زار الموقع. هل توافق؟</p>
- <div><button type="button" class="c-yes" id="consentYes">أوافق</button> <button type="button" class="c-no" id="consentNo">لا أوافق</button> <a href="/ar">سياسة الخصوصية</a></div>
+ <div><button type="button" class="c-yes" id="consentYes">أوافق</button> <button type="button" class="c-no" id="consentNo">لا أوافق</button> <a href="/">سياسة الخصوصية</a></div>
 </div>
 <script>(function(){var bar=document.getElementById('consentBar'),v=null;try{v=localStorage.getItem('cx_consent');}catch(e){}if(!v)bar.hidden=false;function done(a){try{localStorage.setItem('cx_consent',a);}catch(e){}bar.hidden=true;if(a==='yes')window.cxLoadPixel();}document.getElementById('consentYes').onclick=function(){done('yes');};document.getElementById('consentNo').onclick=function(){done('no');};})();</script>
 </body></html>
